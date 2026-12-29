@@ -4,6 +4,8 @@ local Mesher = require("../shared/Mesher")
 local Physics = require("../shared/Physics")
 local Fluids = require("../shared/Fluids")
 local IslandGen = require("../shared/IslandGen")
+local FarMesher = require("../shared/FarMesher")
+local Lag = require("../shared/Lag")
 
 local function near(a, b, slack, what)
 	assert(math.abs(a - b) <= slack, `{what}: expected about {b}, got {a}`)
@@ -203,5 +205,69 @@ do -- the island world: spawn is safe and the part count is sane
 	end end end
 	print(`island: {sections} sections, {parts} boxes, {math.floor((os.clock() - start) * 1000)} ms, standing at y={s.y}`)
 	assert(parts < 15000)
+end
+do -- far land: faces are joined, close all gaps, and leave out what the near world covers
+	local function tile(height: (number, number) -> number, look: ((number, number) -> number)?): buffer
+		local data = buffer.create(18 * 18 * 2 + 512)
+		for z = -1, 16 do
+			for x = -1, 16 do
+				buffer.writeu16(data, ((z + 1) * 18 + x + 1) * 2, height(x, z) + 512)
+				if x >= 0 and z >= 0 and x < 16 and z < 16 then
+					buffer.writeu8(data, 648 + (z * 16 + x) * 2, if look then look(x, z) else 0)
+				end
+			end
+		end
+		return data
+	end
+	local function area(faces: { any }, dir: number): number
+		local sum = 0
+		for _, f in faces do
+			if f.dir == dir then
+				sum += if dir == 0 then (f.x1 - f.x0) * (f.z1 - f.z0) else (f.x1 - f.x0 + f.z1 - f.z0) * (f.y1 - f.y0)
+			end
+		end
+		return sum
+	end
+	local plain = FarMesher.build(tile(function() return 70 end), 0)
+	assert(#plain == 5, #plain) -- one top, and a short wall on every side
+	assert(plain[1].y0 == 70 and plain[1].x1 == 64 and plain[1].z1 == 64)
+	local striped = FarMesher.build(tile(function() return 70 end, function(x) return x % 2 end), 1)
+	assert(area(striped, 0) == 128 * 128)
+	local step = FarMesher.build(tile(function(x) return if x < 8 then 60 else 80 end), 0)
+	assert(area(step, 0) == 64 * 64 and area(step, 2) == 20 * 64 + 4 * 64, area(step, 2))
+	local rough = tile(function(x, z) return 60 + (x * 7 + z * 13) % 11 end)
+	assert(area(FarMesher.build(rough, 0), 0) == 64 * 64)
+	local cut = FarMesher.build(rough, 0, function(x, z) return x < 4 end)
+	assert(area(cut, 0) == 48 * 64)
+	for _, f in cut do
+		assert(f.x1 >= 16 and f.x0 >= 16)
+	end
+	assert(#FarMesher.build(rough, 0, function() return true end) == 0)
+	assert(#FarMesher.build(buffer.create(648 + 512), 0) == 0)
+end
+do -- the warning when seeing further makes the game slow
+	local lag, now = Lag.new(16), 0
+	local function play(seconds: number, rate: number, view: number, steady: boolean?): string?
+		local said = nil
+		for _ = 1, seconds * rate do
+			now += 1 / rate
+			said = Lag.step(lag, now, 1 / rate, view, steady ~= false) or said
+		end
+		return said
+	end
+	assert(play(12, 60, 16) == nil)
+	assert(play(20, 20, 48, false) == nil, "loading does not count")
+	local said = play(6, 30, 48)
+	assert(said and said:find("48 chunks run at 30") and said:find("16 chunks ran at 60"), said)
+	assert(play(30, 30, 48) == nil, "said once")
+	assert(play(12, 60, 32) == nil and play(12, 57, 64) == nil, "a small loss is fine")
+	assert(play(40, 20, 64) == nil, "not again so soon")
+	now += 400
+	assert((play(20, 20, 64) or ""):find("only 20 frames"))
+	-- Through several steps of the slider the first rate counts.
+	lag = Lag.new(8)
+	play(6, 60, 8)
+	play(1, 60, 12, false)
+	assert((play(6, 40, 24) or ""):find("8 chunks ran at 60"))
 end
 print("core tests passed")

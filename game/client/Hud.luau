@@ -436,9 +436,26 @@ end)
 slide(RIGHT, 42, 50, 110, 1, "fov", function(v)
 	return `Field of view: {v}`
 end)
-slide(LEFT, 66, 2, 4, 1, "far", function(v)
-	return `View: up to {v} chunks`
-end)
+local VIEWS = { 2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64 }
+do
+	local function step(): number
+		for i, chunks in VIEWS do
+			if chunks >= all.view then
+				return i
+			end
+		end
+		return #VIEWS
+	end
+	local set = Ui.slider(settingsColumn, LEFT, 66, 150, 1, #VIEWS, 1, step(), function(i)
+		local chunks = VIEWS[i]
+		return `View: {chunks} chunks` .. (if chunks >= 48 then ", may lag" elseif chunks > 16 then ", more memory" else "")
+	end, function(i)
+		Options.set("view", VIEWS[i])
+	end)
+	table.insert(refreshers, function()
+		set(step())
+	end)
+end
 slide(RIGHT, 66, 0, 1, 0.05, "volume", function(v)
 	return if v <= 0 then "Sound: off" else `Sound: {math.round(v * 100)}%`
 end)
@@ -707,9 +724,9 @@ function Hud.isBare(): boolean
 end
 
 local toastUntil = 0
-function Hud.toast(words: string)
+function Hud.toast(words: string, seconds: number?)
 	toast.Text = words
-	toastUntil = os.clock() + 3
+	toastUntil = os.clock() + (seconds or 3)
 end
 
 local heldUntil = 0

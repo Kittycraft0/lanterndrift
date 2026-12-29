@@ -10,6 +10,7 @@ const skins = require('./skins')
 const { problem, plain } = require('./safe')
 const { soundFor } = require('./sounds')
 const { breakTime, level } = require('./digging')
+const { FarView } = require('./horizon')
 
 const FACES = [new Vec3(0, -1, 0), new Vec3(0, 1, 0), new Vec3(0, 0, -1), new Vec3(0, 0, 1), new Vec3(-1, 0, 0), new Vec3(1, 0, 0)]
 const REACH = 6.5
@@ -68,12 +69,14 @@ const HELD_DOWN = /^(bow|crossbow|trident|shield|spyglass|goat_horn|brush|.*_spe
 const at = (x, y, z) => `${x},${y},${z}`
 
 class Session {
-  constructor (config, userId, robloxName, kindsFor, visit) {
+  constructor (config, userId, robloxName, kindsFor, visit, horizon = null) {
     this.visit = visit
     this.config = config
     this.userId = userId
     this.robloxName = robloxName
     this.kindsFor = kindsFor
+    this.horizon = horizon
+    this.sight = 0 // how many chunks far the player wants to see
     this.events = [['clr']]
     this.closed = false
     this.attempt = 0
@@ -97,6 +100,7 @@ class Session {
     this.heard = 0 // sounds since the last answer
     this.last = {}
     this.terrain = null
+    this.farView = null
     this.playing = false
     this.mining = null // the block being dug
     this.nextDig = null // the block to dig after it
@@ -159,6 +163,8 @@ class Session {
       return
     }
     this.bot = bot
+    this.worldName = ''
+    bot._client.on('login', packet => { this.worldName = (packet.worldState || packet).name || packet.worldName || '' })
     const mine = fn => (...args) => { if (this.bot === bot && !this.closed) fn(...args) }
 
     bot.on('error', mine(err => { this.kickReason ??= this.explain(err) }))
@@ -170,6 +176,15 @@ class Session {
   onLogin (bot, mine) {
     this.terrain = new Terrain(bot, this.kindsFor(bot.registry), this.config.viewDistance)
     const { terrain } = this
+    if (this.horizon) {
+      const table = this.kindsFor(bot.registry)
+      this.farView = new FarView(this.horizon, name => {
+        const block = bot.registry.blocksByName[name]
+        return block ? table.of(block.defaultState) : table.of(bot.registry.blocksByName.stone.defaultState)
+      })
+      this.farView.setChunks(this.sight)
+      this.farView.setDimension(this.worldName || 'minecraft:overworld')
+    }
     const teleported = () => {
       // Moves made before this teleport are stale, so they carry an old epoch and get dropped.
       this.epoch++
@@ -178,8 +193,9 @@ class Session {
       this.push('tp', this.epoch, e.position.x, e.position.y, e.position.z, e.yaw, e.pitch)
     }
     bot._client.on('position', mine(teleported))
-    bot._client.on('respawn', mine(() => {
+    bot._client.on('respawn', mine(packet => {
       terrain.clear()
+      this.farView?.setDimension((packet.worldState || packet).name || packet.worldName || '')
       this.entities.clear()
       this.worn.clear()
       this.push('clr')
@@ -380,6 +396,11 @@ class Session {
     const [type, ...a] = message
     if (type === 'retry') {
       if (!this.bot && !this.attemptId) { this.attempt = 0; this.connect() }
+      return
+    }
+    if (type === 'see') {
+      this.sight = a[0]
+      this.farView?.setChunks(a[0])
       return
     }
     const { bot } = this
@@ -641,6 +662,8 @@ class Session {
       this.collectEntities()
       this.collectDisplay()
       for (const event of this.terrain.collect(budgetBytes, budgetMs)) this.events.push(event)
+      const { x, z } = this.bot.entity.position
+      if (this.farView && Number.isFinite(x + z)) for (const event of this.farView.collect(x, z, this.config.viewDistance)) this.events.push(event)
     }
     const events = this.events
     this.events = []

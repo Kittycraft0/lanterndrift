@@ -7,6 +7,7 @@ const { Session } = require('./session')
 const { KindTable } = require('./kinds')
 const { banList } = require('./bans')
 const { reportBox } = require('./reports')
+const { Horizon } = require('./horizon')
 
 const MAX_BODY = 1024 * 1024
 const SERVER_TIMEOUT = 20000
@@ -16,6 +17,7 @@ function createBridge (config) {
   const rooms = new Map() // Roblox server id -> { sessions, lastNo, lastReply, seen }
   let kinds = null
   const bans = banList(config.bansFile)
+  const horizon = config.worldFolder ? new Horizon(config.worldFolder, config.horizonFolder) : null
   const keepReport = reportBox(config.reportsFile, config.key)
 
   function kindsFor (registry) {
@@ -58,7 +60,7 @@ function createBridge (config) {
       if (!session) {
         if (config.allowedUserIds.length && !config.allowedUserIds.map(String).includes(userId)) continue
         if (total() >= config.maxPlayers) { full.add(userId); continue }
-        session = new Session(config, userId, String(player.name || 'Player').slice(0, 30), kindsFor, player.visit)
+        session = new Session(config, userId, String(player.name || 'Player').slice(0, 30), kindsFor, player.visit, horizon)
         room.sessions.set(userId, session)
       }
       for (const message of Array.isArray(player.out) ? player.out.slice(0, 200) : []) {
@@ -129,6 +131,7 @@ function createBridge (config) {
       clearInterval(sweeper)
       for (const room of rooms.values()) for (const session of room.sessions.values()) session.close()
       rooms.clear()
+      horizon?.stop()
       server.close()
       server.closeAllConnections()
     }

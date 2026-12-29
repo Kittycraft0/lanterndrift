@@ -15,6 +15,7 @@ const DEFAULTS = {
   allowedUserIds: [], // empty = anyone in your Roblox game
   maxPlayers: 40, // Roblox players at once, over all Roblox servers together
   viewDistance: 4, // in chunks
+  worldFolder: '', // the Minecraft server's world folder, if it is on this computer: lets players see far land
   listenHost: '127.0.0.1',
   listenPort: 8787,
   key: ''

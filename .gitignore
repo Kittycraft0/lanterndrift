@@ -33,3 +33,5 @@ game/secret.json
 bridge/reports.jsonl
 tools/reports.json
 tools/reports-decided.json
+# Far land, read from the world
+bridge/horizon/

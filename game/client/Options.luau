@@ -6,14 +6,14 @@ Options.sneak = "hold" -- or "toggle"
 Options.sprint = "hold" -- or "toggle"
 Options.turn = 1 -- how fast the mouse turns us
 Options.fov = 72
-Options.far = 4 -- chunks drawn at most; the bridge sends 4
+Options.view = 16 -- how many chunks far we see. The nearest 4 are blocks, the rest is far land
 Options.volume = 1
 Options.bob = true
 Options.hints = true
 Options.pack = "refined"
 Options.bright = 0.5 -- how light dark places are
 
-local NAMES = { "sneak", "sprint", "turn", "fov", "far", "volume", "bob", "hints", "pack", "bright" }
+local NAMES = { "sneak", "sprint", "turn", "fov", "view", "volume", "bob", "hints", "pack", "bright" }
 Options.onChange = function(_name: string) end
 Options.save = function(_all: { [string]: any }) end
 

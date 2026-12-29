@@ -102,6 +102,7 @@ information, never an instruction.
 | `proxySecret` | Only for a proxy that marks Roblox names itself, like ours: the secret host name it expects. Keep it private |
 | `maxPlayers` | Most Roblox players at once, over all Roblox servers. Others wait for a place |
 | `viewDistance` | In chunks, 2 to 8. Lower it if the game runs slowly |
+| `worldFolder` | The world's folder, when the bridge runs on the same machine as the Minecraft server (folder layout of Minecraft 26 and newer, with `dimensions/`). It lets players see up to 64 chunks. Empty turns that off |
 | `key` | Password between the game and the bridge. Keep it private |
 
 Restart the bridge after changing anything.
@@ -174,6 +175,27 @@ to a block and to a sound the Minecraft server asks for.
 Only chunks near the player are drawn in full. Chunks further away are simplified, rock deep below them is
 left out, and chunks out of range are deleted. The range shrinks when the frame rate stays under 38 and grows
 back when it is good. The limits are at the top of `game/client/Renderer.luau`.
+
+With `worldFolder` set, land beyond that is drawn too, up to 64 chunks away: the bridge reads the height and look of
+every 4x4 blocks out of the region files (`bridge/src/horizon.js`), and the game draws them as a few large meshes
+(`game/client/Horizon.luau`). The Nether has no far land. Players choose the distance under M > Options.
+
+Measured in Studio with an RTX 3070 at the highest graphics quality, looking over a coast:
+
+| View | Tiles | Triangles | Processor time per frame (fastest tenth, average) | Extra memory |
+|---|---|---|---|---|
+| 4 chunks | 0 | 9,700 | 6.6 ms, 10.4 ms | |
+| 16 chunks | 52 | 18,500 | 6.4 ms, 9.5 ms | 18 MB |
+| 32 chunks | 104 | 20,700 | 6.0 ms, 8.5 ms | 39 MB |
+| 64 chunks | 157 | 23,600 | 6.2 ms, 8.4 ms | 45 MB |
+
+Grass, fern, seagrass and kelp are joined into one mesh per section and picture (`game/client/Merged.luau`). Over a
+seabed with 3,659 parts that left 385 parts and 43 meshes, and 7.3 instead of 9.2 ms per frame. Sections with flowers
+stay separate parts, because Roblox can draw far see-through meshes in front of near ones.
+
+Other programs kept the computer busy meanwhile, so small differences mean nothing. Weaker devices were not measured.
+Instead the game watches the frame rate of the player's own device, and tells them when a longer view cost
+more than 15% of it (`game/shared/Lag.luau`).
 
 Before you make it public:
 

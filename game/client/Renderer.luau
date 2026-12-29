@@ -3,11 +3,13 @@
 -- Only the chunks around the player are drawn in full. Further chunks are simplified, deep rock below
 -- them is left out, and chunks out of range are removed. The range follows the frame rate.
 local Workspace = game:GetService("Workspace")
+local UserInputService = game:GetService("UserInputService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local VoxelWorld = require(ReplicatedStorage.Shared.VoxelWorld)
 local Mesher = require(ReplicatedStorage.Shared.Mesher)
 local Fluids = require(ReplicatedStorage.Shared.Fluids)
 local Textures = require(ReplicatedStorage.Shared.Textures)
+local Merged = require(script.Parent.Merged)
 local MaterialService = game:GetService("MaterialService")
 local ContentProvider = game:GetService("ContentProvider")
 
@@ -15,7 +17,7 @@ local Renderer = {}
 
 Renderer.BLOCK = 3
 local BLOCK = Renderer.BLOCK
-local farthest, NEAREST = 6, 2 -- chunks drawn in each direction
+local farthest, NEAREST = 4, 2 -- chunks drawn as blocks in each direction; what is further away is in Horizon.luau
 local GLOWING = Color3.new(2.4, 2.3, 2)
 -- Where the picture of a small thing keeps the part for one side of a box, when that is not where the box
 -- stands in its block. Without this, lanterns, chains, candles and rods show an empty corner.
@@ -71,6 +73,13 @@ local grounds: { [number]: { number } } = {}
 local here = { cx = 0, cz = 0, under = false, deep = false, radius = 4 }
 -- Roblox positions lose precision far from zero, so everything is drawn relative to this.
 local origin = { x = 0, y = 0, z = 0 }
+
+-- Plants that may be drawn as one mesh per section. Roblox draws see-through meshes one after the other, so what
+-- stands behind can end up in front. Among these nobody sees that; flowers would vanish behind far grass.
+local ALIKE: { [string]: boolean } = {}
+for _, name in { "Short Grass", "Tall Grass", "Fern", "Large Fern", "Seagrass", "Tall Seagrass", "Kelp", "Kelp Plant" } do
+	ALIKE[name] = true
+end
 
 function Renderer.world(): VoxelWorld.World
 	return world
@@ -253,6 +262,50 @@ local function look(id: number): Look
 	return made
 end
 
+-- The average colour of a block's top or side, for land that is too far away for pictures.
+local farColours: { [number]: Color3 } = {}
+function Renderer.farColour(id: number, up: boolean): Color3
+	local key = id * 2 + (if up then 1 else 0)
+	local known = farColours[key]
+	if not known then
+		local kind = world.kinds[id]
+		local base, sides = Textures.sides(kind and kind.x)
+		local name = if sides then sides[if up then 3 else 1] else base
+		known = Color3.fromHex(name and Textures.colour(name) or kind and kind.c or "8580a0")
+		farColours[key] = known
+	end
+	return known
+end
+
+-- Keeps a list of the chunks that are drawn here. Returns whether it changed.
+function Renderer.covering(set: { [number]: boolean }): boolean
+	local changed = false
+	for key in set do
+		if not levels[key] or not world.columns[key] then
+			set[key] = nil
+			changed = true
+		end
+	end
+	for key in levels do
+		local column = world.columns[key]
+		if column and not set[key] then
+			local cx, cz = key // 4194304 - 2097152, key % 4194304 - 2097152
+			local whole = true
+			for sy in column.sections do
+				if waiting[`{cx},{sy},{cz}`] then
+					whole = false
+					break
+				end
+			end
+			if whole then
+				set[key] = true
+				changed = true
+			end
+		end
+	end
+	return changed
+end
+
 -- A large section is drawn over several frames. This is the one that is not finished yet.
 local job: { key: string, thread: thread }? = nil
 local deadline = 0
@@ -265,6 +318,7 @@ local function erase(key: string)
 	local drawing = drawn[key]
 	if drawing then
 		drawn[key] = nil
+		Merged.drop(key)
 		drawing.folder:Destroy()
 	end
 end
@@ -520,9 +574,28 @@ local function draw(key: string, at: { number })
 			end
 		end)
 	end
+	local plants: Merged.Groups = {}
+	local together = Merged.works
+	for _, s in specials do
+		if together and look(s.kind).plant and not ALIKE[world.kinds[s.kind].n] then
+			together = false
+		end
+	end
 	for _, s in specials do
 		local x, y, z = bx + s.x, by + s.y, bz + s.z
 		local style = look(s.kind)
+		local picture = if together and style.form == "cross" and style.clear and style.plant and not style.glow then Textures.asset(style.base :: string) else nil
+		if picture then
+			local group = plants[picture]
+			if not group then
+				group = {}
+				plants[picture] = group
+			end
+			table.insert(group, (s.x - 7.5) * BLOCK)
+			table.insert(group, (s.y - 7.5) * BLOCK)
+			table.insert(group, (s.z - 7.5) * BLOCK)
+			continue
+		end
 		if style.form == "cross" and style.clear then
 			local ox, oy, oz = 0, 0, 0
 			if not style.plant then -- a torch on a wall is not in the middle
@@ -668,6 +741,7 @@ local function draw(key: string, at: { number })
 			end
 		end
 	end
+	Merged.set(key, plants, Renderer.toStuds(bx + 8, by + 8, bz + 8), drawing.folder)
 	for i = #parts, count + 1, -1 do
 		parts[i]:Destroy()
 		parts[i] = nil
@@ -759,6 +833,7 @@ function Renderer.setPack(id: string)
 	if id ~= Textures.current then
 		Textures.current = id
 		table.clear(looks)
+		table.clear(farColours)
 		-- Everything is styled again when its section is redrawn.
 		for _, drawing in drawn do
 			table.clear(drawing.kinds)
@@ -834,11 +909,18 @@ local function follow(x: number, y: number, z: number)
 end
 
 -- Draws less far when the game runs slowly, and further again when there is room.
+local focused = true
+UserInputService.WindowFocusReleased:Connect(function()
+	focused = false
+end)
+UserInputService.WindowFocused:Connect(function()
+	focused = true
+end)
 local pace = { time = 0, frames = 0, good = 0, hold = 0 }
 local function adapt(dt: number)
 	pace.hold -= dt
-	if dt > 0.5 or next(waiting) then
-		pace.time, pace.frames = 0, 0 -- loading, or the window was in the background
+	if dt > 0.5 or not focused or next(waiting) then
+		pace.time, pace.frames = 0, 0 -- loading, or the window is in the background, where Roblox draws less often
 		return
 	end
 	pace.time += dt
@@ -871,6 +953,7 @@ function Renderer.setKinds(from: number, list: { VoxelWorld.Kind })
 	if from == 0 then
 		table.clear(world.kinds)
 		table.clear(looks)
+		table.clear(farColours)
 	end
 	for i, kind in list do
 		world.kinds[from + i - 1] = kind

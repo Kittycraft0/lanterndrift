@@ -34,7 +34,7 @@ GhostMode.start()
 Reports.start()
 
 local ALLOWED = {}
-for _, name in { "mv", "ctl", "fly", "dig", "undig", "use", "useitem", "release", "atk", "usee", "swing", "slot", "drop", "click", "swap", "toss", "hands", "close", "respawn", "retry", "say" } do
+for _, name in { "mv", "ctl", "fly", "dig", "undig", "use", "useitem", "release", "atk", "usee", "swing", "slot", "drop", "click", "swap", "toss", "hands", "close", "respawn", "retry", "see", "say" } do
 	ALLOWED[name] = true
 end
 

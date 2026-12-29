@@ -9,7 +9,9 @@ local Workspace = game:GetService("Workspace")
 local Physics = require(ReplicatedStorage.Shared.Physics)
 local VoxelWorld = require(ReplicatedStorage.Shared.VoxelWorld)
 local Textures = require(ReplicatedStorage.Shared.Textures)
+local Lag = require(ReplicatedStorage.Shared.Lag)
 local Renderer = require(script.Parent.Renderer)
+local Horizon = require(script.Parent.Horizon)
 local EntityView = require(script.Parent.EntityView)
 local Hud = require(script.Parent.Hud)
 local Hand = require(script.Parent.Hand)
@@ -75,6 +77,16 @@ local function setSky(time: number, raining: boolean, place: string, speed: numb
 end
 
 -- Options --------------------------------------------------------------------
+local lag = Lag.new(Options.view)
+local farTiles, farSince = 0, 0 -- how many tiles of far land there are, and since when
+local focused = true
+UserInputService.WindowFocusReleased:Connect(function()
+	focused = false
+end)
+UserInputService.WindowFocused:Connect(function()
+	focused = true
+end)
+local askView: number? = nil -- when to tell the bridge how far we want to see
 Options.onChange = function(name: string)
 	if name == "pack" then
 		local known = false
@@ -83,13 +95,15 @@ Options.onChange = function(name: string)
 		end
 		if known and Options.pack ~= Textures.current then
 			Renderer.setPack(Options.pack)
+			Horizon.repaint()
 			Sky.fry(Options.pack == "fried")
 			Sounds.fry(Options.pack == "fried")
 			Hud.repaint()
 			refreshHand()
 		end
-	elseif name == "far" then
-		Renderer.setFarthest(Options.far)
+	elseif name == "view" then
+		Renderer.setFarthest(math.min(Options.view, 4))
+		askView = os.clock() + 0.5
 	elseif name == "bright" then
 		Sky.setBright(Options.bright)
 	elseif name == "volume" then
@@ -144,6 +158,7 @@ end
 local function resetPlace()
 	Hud.titleClear()
 	Renderer.clear()
+	Horizon.clear()
 	Ghost.clear()
 	EntityView.clear()
 	Effects.clear()
@@ -210,7 +225,12 @@ function on.crk(who: number, x: number, y: number, z: number, stage: number)
 	end
 	Effects.crackFor(who, stage, Renderer.toStuds(x, y, z) + (low + high) / 2 * B, (high - low) * B + Vector3.one * 0.03)
 end
-on.clr = resetPlace
+on.clr = function()
+	resetPlace()
+	askView = 0
+end
+on.far = Horizon.add
+on.farx = Horizon.drop
 on.name = EntityView.rename
 on.skin = EntityView.skin
 on.act = EntityView.act
@@ -285,6 +305,7 @@ function on.tp(newEpoch: number, x: number, y: number, z: number, newYaw: number
 	table.clear(samples)
 	lastSample = nil
 	if Renderer.recentre(x, z) then
+		Horizon.moved()
 		Ghost.clear() -- the balls would be somewhere else now
 	end
 	dead = false
@@ -415,7 +436,7 @@ Hud.onReport = function(kind: string, words: string): (boolean, string)
 	if not remote then
 		return false, "Reports do not work right now."
 	end
-	return remote:InvokeServer(kind, words, { x = me.x, y = me.y, z = me.z, fps = 1 / smoothStep, mode = if mode == "" then "menu" else mode, pack = Options.pack, far = Options.far })
+	return remote:InvokeServer(kind, words, { x = me.x, y = me.y, z = me.z, fps = 1 / smoothStep, mode = if mode == "" then "menu" else mode, pack = Options.pack, far = Options.view })
 end
 Hud.onRetry = function()
 	Hud.screen("wait", "Trying again...")
@@ -827,6 +848,19 @@ RunService.RenderStepped:Connect(function(dt)
 	smoothStep += (dt - smoothStep) * 0.05
 	local around = if Ghost.on then Ghost.state else me
 	Renderer.step(0.004, dt, around.x, around.y, around.z)
+	Horizon.step(0.002)
+	if askView and playing and os.clock() > askView then
+		askView = nil
+		say("see", Options.view)
+	end
+	local tiles = Horizon.count()
+	if tiles ~= farTiles or Horizon.busy() or askView then
+		farTiles, farSince = tiles, os.clock()
+	end
+	local warning = Lag.step(lag, os.clock(), dt, Options.view, playing and focused and os.clock() - farSince > 4)
+	if warning then
+		Hud.toast(warning, 8)
+	end
 	Hud.step(dt)
 	Sounds.step(dt)
 	local free = active()
@@ -861,7 +895,7 @@ RunService.RenderStepped:Connect(function(dt)
 	end
 
 	EntityView.step(dt)
-	Sky.setFar(Renderer.radius())
+	Sky.setFar(if Horizon.count() > 0 then Options.view else Renderer.radius())
 	Sky.step(dt, under and playing, roofed and playing)
 	frameRate += (1 / math.max(dt, 0.001) - frameRate) * 0.05
 	if not playing then
