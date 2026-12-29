@@ -20,6 +20,10 @@ Hud.onHotbar = function(_index: number) end
 Hud.onRespawn = function() end
 Hud.onRetry = function() end
 Hud.onMenu = function() end
+-- Sends a report. Returns whether it was taken, and what to tell the player.
+Hud.onReport = function(_kind: string, _words: string): (boolean, string)
+	return false, ""
+end
 
 type Item = any -- { name, label, count, colour, wear, use, enchanted }, or 0 for an empty slot
 
@@ -333,6 +337,7 @@ local function earth(props: { [string]: any }): any
 end
 local CREDIT = "Created by kittycraft0"
 local showOptions: (boolean) -> ()
+local showReport: (boolean) -> ()
 
 local menu = earth({})
 local menuColumn = column(menu, 170)
@@ -344,8 +349,11 @@ end)
 button(menuColumn, "Practice isles (offline)", 155, 88, 200).Activated:Connect(function()
 	Hud.onPlay("island")
 end)
-button(menuColumn, "Options...", 155, 120, 200).Activated:Connect(function()
+button(menuColumn, "Options...", 105, 120, 98).Activated:Connect(function()
 	showOptions(true)
+end)
+button(menuColumn, "Report...", 206, 120, 98).Activated:Connect(function()
+	showReport(true)
 end)
 text(menu, "Unofficial. Not made by or connected with Mojang or Microsoft.", 10, { Size = UDim2.new(1, 0, 0, 16), Position = UDim2.new(0, 0, 1, -28), TextTransparency = 0.25 })
 
@@ -363,7 +371,7 @@ end)
 
 -- The game menu (M). Escape belongs to Roblox.
 local rest = make("TextButton", gui, { Text = "", AutoButtonColor = false, Size = UDim2.fromScale(1, 1), BackgroundColor3 = Color3.fromHex("0c0c10"), BackgroundTransparency = 0.35, Visible = false, Modal = true, ZIndex = 10 })
-local restColumn = column(rest, 130)
+local restColumn = column(rest, 150)
 line(restColumn, "Game Menu", 8, 0)
 button(restColumn, "Back to Game", 155, 22, 200).Activated:Connect(function()
 	rest.Visible = false
@@ -375,7 +383,10 @@ button(restColumn, "Chat", 206, 46, 98).Activated:Connect(function()
 	rest.Visible = false
 	ChatBox.open("")
 end)
-button(restColumn, "Disconnect", 155, 78, 200).Activated:Connect(function()
+button(restColumn, "Report a Problem...", 155, 70, 200).Activated:Connect(function()
+	showReport(true)
+end)
+button(restColumn, "Disconnect", 155, 102, 200).Activated:Connect(function()
 	rest.Visible = false
 	Hud.onMenu()
 end)
@@ -461,8 +472,84 @@ enlarged(creditsColumn)
 button(creditsColumn, "Done", 100, 0, 200, { ZIndex = 12 }).Activated:Connect(function()
 	credits.Visible = false
 end)
+
+-- The report form -------------------------------------------------------------
+local LONGEST = 400
+local TOPICS = { { "bug", "Something is broken" }, { "slow", "The game is slow" }, { "idea", "An idea" }, { "other", "Something else" } }
+local report = earth({ Visible = false, ZIndex = 12 })
+report.Active = true
+local reportColumn = column(report, 200)
+line(reportColumn, "Report a Problem", 8, 0)
+local topic = 1
+local topicButton = button(reportColumn, "", 155, 14, 300)
+local function showTopic()
+	Ui.write(topicButton, `About: {TOPICS[topic][2]}`, 300)
+end
+topicButton.Activated:Connect(function()
+	topic = topic % #TOPICS + 1
+	showTopic()
+end)
+showTopic()
+local reportBox = make("TextBox", reportColumn, {
+	Size = UDim2.fromOffset(300, 92), Position = UDim2.fromOffset(5, 38), BackgroundColor3 = Color3.new(0, 0, 0), BackgroundTransparency = 0.35,
+	Font = Ui.PIXELS, TextSize = 7, TextColor3 = PAPER, Text = "", PlaceholderText = "What happened, and what did you do just before?", PlaceholderColor3 = MUTED,
+	TextXAlignment = Enum.TextXAlignment.Left, TextYAlignment = Enum.TextYAlignment.Top, TextWrapped = true, MultiLine = true, ClearTextOnFocus = false, ClipsDescendants = true,
+})
+make("UIStroke", reportBox, { Color = MUTED, Thickness = 1, ApplyStrokeMode = Enum.ApplyStrokeMode.Border })
+make("UIPadding", reportBox, { PaddingLeft = UDim.new(0, 4), PaddingRight = UDim.new(0, 4), PaddingTop = UDim.new(0, 4), PaddingBottom = UDim.new(0, 4) })
+local reportNote = line(reportColumn, "", 6, 134, { Size = UDim2.fromOffset(310, 26) })
+local HINT = "Goes to the makers of the game with your place in the world. Leave out names, ages and addresses."
+local function hint()
+	reportNote.TextColor3 = MUTED
+	reportNote.Text = `{utf8.len(reportBox.Text) or 0}/{LONGEST}  {HINT}`
+end
+reportBox:GetPropertyChangedSignal("Text"):Connect(function()
+	local cut = utf8.offset(reportBox.Text, LONGEST + 1)
+	if cut and cut <= #reportBox.Text then
+		reportBox.Text = string.sub(reportBox.Text, 1, cut - 1)
+	end
+	hint()
+end)
+local sending = false
+local sendButton = button(reportColumn, "Send", 104, 168, 98)
+sendButton.Activated:Connect(function()
+	if sending then
+		return
+	end
+	local words = string.match(reportBox.Text, "^%s*(.-)%s*$") or ""
+	if (utf8.len(words) or 0) < 8 then
+		reportNote.TextColor3 = ROSE
+		reportNote.Text = "Please write a little more, so we can find it."
+		return
+	end
+	sending = true
+	reportNote.TextColor3 = PAPER
+	reportNote.Text = "Sending..."
+	local ok, taken, answer = pcall(Hud.onReport, TOPICS[topic][1], words)
+	sending = false
+	if ok and taken then
+		reportBox.Text = ""
+	end
+	reportNote.TextColor3 = if ok and taken then TEAL else ROSE
+	reportNote.Text = if ok then answer else "The report did not get through. Try again in a moment."
+end)
+button(reportColumn, "Back", 206, 168, 98).Activated:Connect(function()
+	showReport(false)
+end)
+showReport = function(on: boolean)
+	report.Visible = on
+	if on then
+		if not sending then
+			hint()
+		end
+	else
+		reportBox:ReleaseFocus()
+	end
+end
+
 showOptions = function(on: boolean)
 	settings.Visible = on
+	showReport(false)
 	credits.Visible = false
 	for _, refresh in refreshers do
 		refresh()
@@ -499,7 +586,7 @@ function Hud.fallen(on: boolean)
 end
 
 function Hud.needsMouse(): boolean
-	return menu.Visible or veil.Visible or fallen.Visible or shade.Visible or rest.Visible or settings.Visible or ChatBox.isOpen()
+	return menu.Visible or veil.Visible or fallen.Visible or shade.Visible or rest.Visible or settings.Visible or report.Visible or ChatBox.isOpen()
 end
 
 -- Choosing how blocks look. Shown whenever the mouse is free, except over the options and the chat.
@@ -693,7 +780,7 @@ end
 function Hud.repaint()
 	showPack()
 	local earthPicture = Textures.asset("dirt") or ""
-	for _, back in { menu, veil, settings, credits } do
+	for _, back in { menu, veil, settings, credits, report } do
 		back.Image = earthPicture
 	end
 	for i, c in bar do
@@ -713,7 +800,7 @@ function Hud.step(dt: number)
 	fitScreen()
 	ChatBox.step()
 	PlayerList.step()
-	packs.Visible = Hud.needsMouse() and not settings.Visible and not ChatBox.isOpen()
+	packs.Visible = Hud.needsMouse() and not settings.Visible and not report.Visible and not ChatBox.isOpen()
 	lower.Visible = not bare
 	cross.Visible = not bare
 	keysHint.Visible = not bare and Options.hints

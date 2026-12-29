@@ -409,6 +409,14 @@ Hud.onPlay = function(which: string)
 	up:FireServer("play", which)
 end
 Hud.onMenu = toMenu
+local smoothStep = 1 / 60 -- how long a picture takes lately
+Hud.onReport = function(kind: string, words: string): (boolean, string)
+	local remote = ReplicatedStorage:WaitForChild("Report", 5) :: RemoteFunction?
+	if not remote then
+		return false, "Reports do not work right now."
+	end
+	return remote:InvokeServer(kind, words, { x = me.x, y = me.y, z = me.z, fps = 1 / smoothStep, mode = if mode == "" then "menu" else mode, pack = Options.pack, far = Options.far })
+end
 Hud.onRetry = function()
 	Hud.screen("wait", "Trying again...")
 	say("retry")
@@ -816,6 +824,7 @@ local function ready_(): boolean
 end
 
 RunService.RenderStepped:Connect(function(dt)
+	smoothStep += (dt - smoothStep) * 0.05
 	local around = if Ghost.on then Ghost.state else me
 	Renderer.step(0.004, dt, around.x, around.y, around.z)
 	Hud.step(dt)

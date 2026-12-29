@@ -6,6 +6,7 @@ const crypto = require('crypto')
 const { Session } = require('./session')
 const { KindTable } = require('./kinds')
 const { banList } = require('./bans')
+const { reportBox } = require('./reports')
 
 const MAX_BODY = 1024 * 1024
 const SERVER_TIMEOUT = 20000
@@ -15,6 +16,7 @@ function createBridge (config) {
   const rooms = new Map() // Roblox server id -> { sessions, lastNo, lastReply, seen }
   let kinds = null
   const bans = banList(config.bansFile)
+  const keepReport = reportBox(config.reportsFile, config.key)
 
   function kindsFor (registry) {
     // A server that changed version mid-run numbers its blocks differently: start a new table.
@@ -88,7 +90,7 @@ function createBridge (config) {
     // Some clients send the whole address here, and a trailing slash in the settings doubles one up.
     const route = req.url.replace(/^https?:\/\/[^/]*/i, '').replace(/\/+/g, '/') || '/'
     if (req.method === 'GET' && route === '/') return reply(200, '{"ok":true,"name":"Lanterndrift bridge"}')
-    if (req.method !== 'POST' || route !== '/sync') return reply(404, '{"error":"not found"}')
+    if (req.method !== 'POST' || (route !== '/sync' && route !== '/report')) return reply(404, '{"error":"not found"}')
     if (!authorised(req)) return reply(401, '{"error":"wrong bridge key"}')
     const parts = []
     let size = 0
@@ -100,6 +102,10 @@ function createBridge (config) {
       let body
       try { body = JSON.parse(Buffer.concat(parts).toString()) } catch { return reply(400, '{"error":"bad json"}') }
       try {
+        if (route === '/report') {
+          const why = bans().has(String(body?.user)) ? 'banned' : keepReport(body)
+          return reply(200, JSON.stringify({ ok: !why, why }))
+        }
         const text = sync(body)
         reply(text ? 200 : 400, text || '{"error":"bad request"}')
       } catch (err) {

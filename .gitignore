@@ -29,3 +29,7 @@ bot/memory/
 bot/logs/
 .env
 game/secret.json
+# What players reported, and where it is kept
+bridge/reports.jsonl
+tools/reports.json
+tools/reports-decided.json

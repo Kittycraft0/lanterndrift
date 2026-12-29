@@ -6,6 +6,7 @@ local BridgeLink = require(script.Parent.BridgeLink)
 local GhostMode = require(script.Parent.GhostMode)
 local IslandMode = require(script.Parent.IslandMode)
 local OptionStore = require(script.Parent.OptionStore)
+local Reports = require(script.Parent.Reports)
 local Settings = require(script.Parent.Settings)
 
 Players.CharacterAutoLoads = false -- the client draws and moves its own character
@@ -30,6 +31,7 @@ OptionStore.start()
 BridgeLink.start(send)
 IslandMode.start(send)
 GhostMode.start()
+Reports.start()
 
 local ALLOWED = {}
 for _, name in { "mv", "ctl", "fly", "dig", "undig", "use", "useitem", "release", "atk", "usee", "swing", "slot", "drop", "click", "swap", "toss", "hands", "close", "respawn", "retry", "say" } do

@@ -326,6 +326,23 @@ function BridgeLink.start(sendTo: (Player, { any }) -> ())
 	task.spawn(run)
 end
 
+-- One request apart from the others. Returns the answer, or nil when it did not get through.
+function BridgeLink.post(route: string, body: { [string]: any }): any
+	local ok, response = pcall(function()
+		return HttpService:RequestAsync({
+			Url = Settings.BridgeUrl .. route,
+			Method = "POST",
+			Headers = { ["Content-Type"] = "application/json", ["x-bridge-key"] = key },
+			Body = HttpService:JSONEncode(body),
+		})
+	end)
+	if not ok or not response.Success then
+		return nil
+	end
+	local decoded, reply = pcall(HttpService.JSONDecode, HttpService, (response :: any).Body)
+	return if decoded and type(reply) == "table" then reply else nil
+end
+
 function BridgeLink.join(player: Player)
 	visits += 1
 	links[player] = { out = {}, name = player.Name, visit = visits, knowsKinds = false, minecraftName = nil, statusNo = 0, waiting = false, lastStatus = "", confirming = "", confirmBy = 0, clean = {}, cleaned = 0, newest = {}, mayChat = nil }
