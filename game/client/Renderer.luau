@@ -6,6 +6,7 @@ local Workspace = game:GetService("Workspace")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local VoxelWorld = require(ReplicatedStorage.Shared.VoxelWorld)
 local Mesher = require(ReplicatedStorage.Shared.Mesher)
+local Fluids = require(ReplicatedStorage.Shared.Fluids)
 local Textures = require(ReplicatedStorage.Shared.Textures)
 local MaterialService = game:GetService("MaterialService")
 local ContentProvider = game:GetService("ContentProvider")
@@ -15,7 +16,26 @@ local Renderer = {}
 Renderer.BLOCK = 3
 local BLOCK = Renderer.BLOCK
 local farthest, NEAREST = 6, 2 -- chunks drawn in each direction
-local LIGHTS = 6 -- at most this many lamps per section really shine
+local GLOWING = Color3.new(2.4, 2.3, 2)
+-- Where the picture of a small thing keeps the part for one side of a box, when that is not where the box
+-- stands in its block. Without this, lanterns, chains, candles and rods show an empty corner.
+local function sheet(name: string, side: number, wide: number): (number?, number?)
+	local ends = side == 3 or side == 4
+	if name:find("lantern$") and name ~= "sea_lantern" and name ~= "jack_o_lantern" then
+		if wide > 0.3 then
+			return 0, if ends then 9 / 16 else 2 / 16
+		end
+		return 1 / 16, if ends then 10 / 16 else 0
+	elseif name:find("candle") then
+		return 0, if ends then 6 / 16 else 8 / 16
+	elseif name:find("lightning_rod") then
+		return 0, if wide > 0.2 or ends then 0 else 4 / 16
+	elseif name:find("chain$") or name == "end_rod" then
+		return 0, 0
+	end
+	return nil, nil
+end
+local LIGHTS = 8 -- at most this many lamps per section really shine
 -- How a column is drawn.
 local FULL, TRIMMED, SIMPLE, SIMPLE_DEEP = 1, 2, 3, 4
 
@@ -37,7 +57,9 @@ folder.Parent = Workspace
 
 local looks: { [number]: Look } = {}
 type Drawing = { folder: Folder, parts: { Part }, kinds: { number }, shadows: { boolean }, marks: { string }, lights: { PointLight },
-	waves: { Part } } -- the surface of water, which moves
+	waves: { Wave } } -- the pictures of water and lava that move
+-- u, v: how fast the picture on top runs; down: how fast those on the sides fall.
+type Wave = { part: Part, u: number, v: number, down: number }
 local drawn: { [string]: Drawing } = {}
 local waiting: { [string]: { number } } = {}
 local order: { string } = {} -- what is waiting, nearest last
@@ -56,6 +78,24 @@ end
 
 function Renderer.toStuds(x: number, y: number, z: number): Vector3
 	return Vector3.new((x - origin.x) * BLOCK, (y - origin.y) * BLOCK, (z - origin.z) * BLOCK)
+end
+
+function Renderer.toBlocks(studs: Vector3): Vector3
+	return studs / BLOCK + Vector3.new(origin.x, origin.y, origin.z)
+end
+
+-- Whether Roblox's physics can touch the blocks. Only needed while balls fly about.
+local touchable = false
+function Renderer.setTouchable(on: boolean)
+	if touchable == on then
+		return
+	end
+	touchable = on
+	for _, drawing in drawn do
+		for i, part in drawing.parts do
+			part.CanCollide = on and world:has(drawing.kinds[i], VoxelWorld.SOLID)
+		end
+	end
 end
 
 -- Materials that show a picture once per block cost no extra parts. Scripts may not make them, so
@@ -286,15 +326,15 @@ local function draw(key: string, at: { number })
 	local bx, by, bz = at[1] * 16, at[2] * 16, at[3] * 16
 	local cuboids: { Mesher.Cuboid }, specials: { Mesher.Special }
 	local floorAt = if level == FULL then nil elseif level == SIMPLE_DEEP then NOTHING else floors(at[1], at[3], if level == SIMPLE then 5 else 7)
-	local sheets = Mesher.water(world, section, bx, by, bz, floorAt, level >= SIMPLE)
+	local sheets, slopes = Mesher.water(world, section, bx, by, bz, floorAt, level >= SIMPLE)
 	if level >= SIMPLE then
 		cuboids, specials = Mesher.buildFar(world, section, by, floorAt or NOTHING), {}
 	else
-		cuboids, specials = Mesher.build(world, section, column.sections[at[2] + 1], by, floorAt, function(id: number): boolean
+		cuboids, specials = Mesher.build(world, section, by, floorAt, function(id: number): boolean
 			return not look(id).noisy
 		end)
 	end
-	if #cuboids + #specials + #sheets == 0 then
+	if #cuboids + #specials + #sheets + #slopes == 0 then
 		erase(key)
 		return
 	end
@@ -309,7 +349,10 @@ local function draw(key: string, at: { number })
 		drawn[key] = drawing
 	end
 	for _, light in drawing.lights do
-		light:Destroy()
+		local spot = light.Parent
+		if spot then
+			spot:Destroy()
+		end
 	end
 	table.clear(drawing.lights)
 	local count = 0
@@ -347,6 +390,10 @@ local function draw(key: string, at: { number })
 			shadows[count] = shadow
 			part.CastShadow = shadow
 		end
+		local hard = touchable and world:has(id, VoxelWorld.SOLID)
+		if part.CanCollide ~= hard then
+			part.CanCollide = hard
+		end
 		if fresh then
 			part.Parent = drawing.folder
 		end
@@ -374,6 +421,10 @@ local function draw(key: string, at: { number })
 			picture.Texture = asset
 			picture.ResampleMode = Enum.ResamplerMode.Pixelated
 			picture.Transparency = see or 0
+			-- Lamps look lit: a colour above 1 makes a picture brighter than the light that falls on it.
+			if look(kinds[count]).glow then
+				picture.Color3 = GLOWING
+			end
 			if u then
 				local tiled = picture :: Texture
 				tiled.StudsPerTileU, tiled.StudsPerTileV = BLOCK, BLOCK
@@ -384,11 +435,32 @@ local function draw(key: string, at: { number })
 	end
 	local function shine(id: number, part: Part)
 		if look(id).glow and #drawing.lights < LIGHTS then
+			-- Lamps side by side, and the many blocks of a lava lake, share their light.
+			for _, other in drawing.lights do
+				if (((other.Parent :: Instance).Parent :: BasePart).Position - part.Position).Magnitude < BLOCK * 3.5 then
+					return
+				end
+			end
 			local light = Instance.new("PointLight")
-			light.Color = Color3.fromHex(world.kinds[id].c or "ffc977")
-			light.Range = 22
-			light.Brightness = 1.1
-			light.Parent = part
+			-- As far as in Minecraft, where light loses one level a block. The last few hardly show.
+			local kind = world.kinds[id]
+			local level = kind.l or 14
+			light.Color = Color3.fromHex(kind.h or kind.c or "ffc27a")
+			light.Range = math.min(60, level * BLOCK * 1.15)
+			light.Brightness = 0.35 + level * 0.045
+			-- A lamp on a wall lights that wall only when its light stands a little way into the room.
+			local spot = Instance.new("Attachment")
+			local where, size = part.Position / BLOCK, part.Size
+			if math.min(size.X, size.Z) < 0.5 then
+				local off = Vector3.new(where.X - math.floor(where.X) - 0.5, 0, where.Z - math.floor(where.Z) - 0.5)
+				spot.CFrame = CFrame.new(0, 0.45 * BLOCK, 0)
+				if off.Magnitude > 0.1 then
+					local out: Vector3 = part.CFrame:VectorToObjectSpace(off.Unit * -0.9 * BLOCK + Vector3.new(0, 0.2 * BLOCK, 0))
+					spot.CFrame = CFrame.new(out)
+				end
+			end
+			light.Parent = spot
+			spot.Parent = part
 			table.insert(drawing.lights, light)
 		end
 	end
@@ -475,6 +547,15 @@ local function draw(key: string, at: { number })
 			continue
 		end
 		for i, b in world:shapeBoxes(s.kind) do
+			if style.base == "end_rod" and b[4] - b[1] + b[6] - b[3] + b[5] - b[2] < 1.6 then
+				-- What stops us is thicker than what we see: the stick is two pixels wide.
+				b = table.clone(b)
+				for axis = 1, 3 do
+					if b[axis + 3] - b[axis] < 0.5 then
+						b[axis], b[axis + 3] = 7 / 16, 9 / 16
+					end
+				end
+			end
 			local centre = Renderer.toStuds(x + (b[1] + b[4] - 1 + s.sx) / 2, y + (b[2] + b[5]) / 2, z + (b[3] + b[6] - 1 + s.sz) / 2)
 			local size = Vector3.new(math.max(b[4] - b[1] + s.sx - 1, 0.03), math.max(b[5] - b[2], 0.03), math.max(b[6] - b[3] + s.sz - 1, 0.03)) * BLOCK
 			local part = put(s.kind, size, CFrame.new(centre))
@@ -486,9 +567,10 @@ local function draw(key: string, at: { number })
 					local name = if sides then sides[side] else style.base :: string
 					if (style.clear or name ~= style.base or not style.noisy and not fits(side, (b[1] + b[4] - 1 + s.sx) / 2, (b[2] + b[5]) / 2, (b[3] + b[6] - 1 + s.sz) / 2)) and (not flat or side == 3) then
 						-- The picture belongs to the whole block; a smaller box shows its part of it.
-						local u = if side == 1 then 1 - b[6] elseif side == 2 then b[3] elseif side == 6 then 1 - b[4] else b[1]
-						local v = if side == 3 then b[3] elseif side == 4 then 1 - b[6] else 1 - b[5]
-						stick(part, side, name, u, v)
+						local u = if side == 1 then 1 - b[6] elseif side == 2 then b[3] elseif side == 6 or side == 3 then 1 - b[4] else b[1]
+						local v = if side == 3 then 1 - b[6] elseif side == 4 then 1 - b[6] else 1 - b[5]
+						local su, sv = sheet(name, side, b[4] - b[1])
+						stick(part, side, name, su or u, sv or v)
 					end
 				end
 			end)
@@ -527,8 +609,63 @@ local function draw(key: string, at: { number })
 				end
 			end
 		end)
-		if style.base and surface and level < SIMPLE then
-			table.insert(drawing.waves, part)
+		if style.base and style.water and level < SIMPLE then
+			local falls = world.kinds[s.kind].d == 1
+			if surface then
+				table.insert(drawing.waves, { part = part, u = 0, v = 0, down = 0 })
+			elseif falls then
+				table.insert(drawing.waves, { part = part, u = 0, v = 0, down = 5 })
+			end
+		end
+		if surface then
+			shine(s.kind, part)
+		end
+	end
+	-- Running water and lava: a tilted plate for the surface (a hair too wide, so that no gap shows), and upright ones where a side is open.
+	for _, s in slopes do
+		local style = look(s.kind)
+		local x, y, z = bx + s.x, by + s.y, bz + s.z
+		local dx, dz = (s.b + s.d - s.a - s.c) / 2, (s.c + s.d - s.a - s.b) / 2
+		local right, back = Vector3.new(1, dx, 0).Unit, Vector3.new(0, dz, 1).Unit
+		local up = back:Cross(right).Unit
+		local middle = Renderer.toStuds(x + s.sx / 2, y + (s.a + s.b + s.c + s.d) / 4, z + s.sz / 2)
+		local part = put(s.kind, Vector3.new(s.sx * math.sqrt(1 + dx * dx) * BLOCK + 0.03, 0.012, s.sz * math.sqrt(1 + dz * dz) * BLOCK + 0.03), CFrame.fromMatrix(middle, right, up, right:Cross(up)))
+		dress(part, if style.clear and style.base then `{s.kind}:s` else "", function()
+			for side = 3, 4 do
+				stick(part, side, style.base :: string, 0, 0, 0.28)
+			end
+		end)
+		if style.clear and style.base then
+			table.insert(drawing.waves, { part = part, u = s.fx * 2.4, v = s.fz * 2.4, down = 0 })
+		end
+		shine(s.kind, part)
+		for side, step in STEP do
+			if side == 3 or side == 4 or not bit32.btest(s.open, bit32.lshift(1, side - 1)) then
+				continue
+			end
+			-- The heights at both ends of this side, from low to high x or z.
+			local from = if side == 1 then s.b elseif side == 5 then s.c else s.a
+			local to = if side == 2 then s.c elseif side == 6 then s.b else s.d
+			local along = if side <= 2 then s.sz else s.sx
+			-- A steep edge is made of a few steps.
+			local strips = if math.abs(from - to) > 0.25 then 4 else 1
+			for i = 1, strips do
+				local at_ = (i - 0.5) / strips
+				local tall = from + (to - from) * at_
+				if tall < 0.02 then
+					continue
+				end
+				local px = if side == 1 then s.sx - 0.004 elseif side == 2 then 0.004 else along * at_
+				local pz = if side == 5 then s.sz - 0.004 elseif side == 6 then 0.004 else along * at_
+				local wide = along / strips * BLOCK
+				local wall = put(s.kind, if side <= 2 then Vector3.new(0.012, tall * BLOCK, wide) else Vector3.new(wide, tall * BLOCK, 0.012), CFrame.new(Renderer.toStuds(x + px, y + tall / 2, z + pz)))
+				dress(wall, if style.clear and style.base then `{s.kind}:e{side}` else "", function()
+					stick(wall, side, style.base :: string, 0, 0, 0.28)
+				end)
+				if style.clear and style.base then
+					table.insert(drawing.waves, { part = wall, u = 0, v = 0, down = 2.4 })
+				end
+			end
 		end
 	end
 	for i = #parts, count + 1, -1 do
@@ -785,12 +922,12 @@ function Renderer.setBlocks(flat: { number })
 		local before = world:get(x, y, z)
 		if world:set(x, y, z, flat[i + 3]) then
 			-- Water at the edge of the next section may show another side now.
-			if world:waterIn(before or 0) ~= 0 or world:waterIn(flat[i + 3]) ~= 0 or world:has(before or 0, VoxelWorld.OPAQUE) then
-				for _, step in STEP do
-					local nx, ny, nz = x + step[1], y + step[2], z + step[3]
+			if Fluids.of(world, before) ~= 0 or Fluids.of(world, flat[i + 3]) ~= 0 or world:has(before or 0, VoxelWorld.OPAQUE) then
+				-- The corners of its surface depend on the blocks all around.
+				for at = 0, 26 do
+					local nx, ny, nz = x + at % 3 - 1, y + at // 9 - 1, z + at // 3 % 3 - 1
 					if nx // 16 ~= x // 16 or ny // 16 ~= y // 16 or nz // 16 ~= z // 16 then
-						local beside = world:get(nx, ny, nz)
-						if beside and world:waterIn(beside) ~= 0 then
+						if Fluids.of(world, world:get(nx, ny, nz)) ~= 0 then
 							enqueue(nx // 16, ny // 16, nz // 16, true)
 						end
 					end
@@ -846,8 +983,44 @@ local function sortWaiting()
 	end)
 end
 
--- Spends a few milliseconds a frame on drawing, nearest first, so loading never freezes the game.
--- Lets the water around the player drift, all of it alike so that no seams show.
+-- The lamps nearest to us throw shadows, so their light stays in its room. More would cost too much.
+local SHADED = 6
+local nextShade = 0
+local shaded: { [PointLight]: boolean } = {}
+local function shade(x: number, y: number, z: number)
+	if os.clock() < nextShade then
+		return
+	end
+	nextShade = os.clock() + 0.5
+	local here_ = Renderer.toStuds(x, y, z)
+	local list: { { any } } = {}
+	for _, drawing in drawn do
+		for _, light in drawing.lights do
+			local far = (((light.Parent :: Instance).Parent :: BasePart).Position - here_).Magnitude
+			if far < 60 then
+				table.insert(list, { light, far })
+			end
+		end
+	end
+	table.sort(list, function(a: { any }, b: { any })
+		return (a[2] :: number) < (b[2] :: number)
+	end)
+	local now: { [PointLight]: boolean } = {}
+	for i = 1, math.min(SHADED, #list) do
+		now[list[i][1]] = true
+	end
+	for light in shaded do
+		if not now[light] and light.Parent then
+			light.Shadows = false
+		end
+	end
+	for light in now do
+		light.Shadows = true
+	end
+	shaded = now
+end
+
+-- Lets still water drift, all of it alike so that no seams show, and running water run.
 local drift = 0
 local function flow(dt: number)
 	local last = drift // 0.1
@@ -857,19 +1030,28 @@ local function flow(dt: number)
 	end
 	local u, v = drift * 0.35 % BLOCK, math.sin(drift * 0.6) * 0.35
 	for _, drawing in drawn do
-		for _, part in drawing.waves do
-			for _, picture in part:GetChildren() do
+		for _, wave in drawing.waves do
+			for _, picture in wave.part:GetChildren() do
 				if picture:IsA("Texture") then
-					picture.OffsetStudsU, picture.OffsetStudsV = u, v
+					if picture.Face ~= Enum.NormalId.Top and picture.Face ~= Enum.NormalId.Bottom then
+						picture.OffsetStudsV = -drift * wave.down % BLOCK
+					elseif wave.u ~= 0 or wave.v ~= 0 then
+						-- On a top side a picture runs towards -X and -Z, so a larger offset moves it to +X and +Z.
+						picture.OffsetStudsU, picture.OffsetStudsV = drift * wave.u % BLOCK, drift * wave.v % BLOCK
+					elseif wave.down == 0 then
+						picture.OffsetStudsU, picture.OffsetStudsV = u, v
+					end
 				end
 			end
 		end
 	end
 end
 
+-- Spends a few milliseconds a frame on drawing, nearest first, so loading never freezes the game.
 function Renderer.step(seconds: number, dt: number, x: number, y: number, z: number)
 	unveil()
 	flow(dt)
+	shade(x, y, z)
 	local begin = os.clock()
 	follow(x, y, z)
 	adapt(dt)

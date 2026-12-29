@@ -53,6 +53,33 @@ function decorBoxes (name, now) {
   return null
 }
 
+// How brightly a block shines, 0 to 15. Many blocks only do so while they are lit or carry something.
+function lightOf (block, now, emits) {
+  const { name } = block
+  const lit = now.lit === undefined ? null : String(now.lit) === 'true'
+  if (lit === false) return 0
+  if (/candle/.test(name)) return lit ? 3 * Number(now.candles ?? 1) : 0
+  if (/redstone_lamp|copper_bulb/.test(name)) return lit ? 15 : 0
+  if (/^(furnace|smoker|blast_furnace)$/.test(name)) return lit ? 13 : 0
+  if (/redstone_ore/.test(name)) return lit ? 9 : 0
+  if (name === 'respawn_anchor') return [0, 3, 7, 11, 15][Number(now.charges ?? 0)] ?? 0
+  if (/^cave_vines/.test(name)) return String(now.berries) === 'true' ? 14 : 0
+  if (name === 'glow_lichen') return 7
+  if (name === 'sea_pickle') return String(now.waterlogged) === 'true' ? 3 + 3 * Number(now.pickles ?? 1) : 0
+  return emits ?? 0
+}
+// The colour of light that is not simply warm.
+function hueOf (name) {
+  if (/^soul_/.test(name)) return '7fdcf0'
+  if (/redstone/.test(name)) return 'ff6a4a'
+  if (/copper_(wall_)?torch|copper_lantern/.test(name)) return 'a8f0a0'
+  if (/^lava/.test(name)) return 'ff9a4c'
+  if (/sea_lantern|conduit|beacon|sea_pickle/.test(name)) return 'c8f0f0'
+  if (/end_rod|end_gateway/.test(name)) return 'f4e8ff'
+  if (/portal|crying|respawn|amethyst/.test(name)) return 'b070ff'
+  return 'ffc27a'
+}
+
 class KindTable {
   constructor (registry) {
     this.registry = registry
@@ -83,11 +110,13 @@ class KindTable {
     let flags = 0
     let collide = null
     let render = null
+    let falls = false
 
     if (look.fluid) {
       const level = Number(block.getProperties().level ?? block.metadata ?? 0)
       const height = level === 0 || level >= 8 ? 1 : round(Math.max(0.12, (8 - level) / 9))
       flags = FLAG.FLUID
+      falls = level >= 8
       if (height === 1) flags |= FLAG.CUBE
       else render = [[0, 0, 0, 1, height, 1]]
     } else {
@@ -107,7 +136,8 @@ class KindTable {
       }
       if (/ladder|vine|scaffolding/.test(block.name)) flags |= FLAG.CLIMB
     }
-    if (look.glow) flags |= FLAG.GLOW
+    const light = lightOf(block, block.getProperties(), this.registry.blocksByName[block.name]?.emitLight)
+    if (light > 2) flags |= FLAG.GLOW
 
     // Kelp, seagrass, waterlogged stairs...: the client draws the water too, and lets players swim in it.
     let water = null
@@ -118,7 +148,7 @@ class KindTable {
     }
 
     const x = pictures(block)
-    const key = JSON.stringify([block.name, flags, collide, render, x])
+    const key = JSON.stringify([block.name, flags, collide, render, x, light, falls])
     const known = this.byKey.get(key)
     if (known !== undefined) return known
     const kind = { n: block.displayName || block.name, c: look.c, m: look.m, f: flags }
@@ -127,6 +157,8 @@ class KindTable {
     if (render) kind.r = render
     if (x) kind.x = x
     if (water) kind.w = water
+    if (falls) kind.d = 1 // runs straight down
+    if (light > 2) { kind.l = light; kind.h = hueOf(block.name) }
     const sound = material(block.name)
     if (sound && sound !== 'stone') kind.s = sound // what it sounds like; stone when left out
     const id = this.list.push(kind) - 1

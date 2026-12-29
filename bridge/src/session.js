@@ -9,6 +9,7 @@ const { detectVersion } = require('./version')
 const skins = require('./skins')
 const { problem, plain } = require('./safe')
 const { soundFor } = require('./sounds')
+const { breakTime, level } = require('./digging')
 
 const FACES = [new Vec3(0, -1, 0), new Vec3(0, 1, 0), new Vec3(0, 0, -1), new Vec3(0, 0, 1), new Vec3(-1, 0, 0), new Vec3(1, 0, 0)]
 const REACH = 6.5
@@ -522,11 +523,21 @@ class Session {
   // How long a block takes, in ms.
   digTime (block) {
     const { bot } = this
-    const held = bot.heldItem
-    const enchantments = this.enchantments(held)
+    const effect = name => {
+      const id = bot.registry.effectsByName[name]?.id
+      const now = bot.entity.effects?.[id]
+      return now ? now.amplifier + 1 : 0
+    }
     const head = bot.blockAt(bot.entity.position.offset(0, 1.62, 0))
-    const wet = head?.name === 'water' && !this.enchantments(bot.inventory.slots[5]).some(e => e.name === 'aqua_affinity')
-    return block.digTime(held?.type ?? null, bot.game.gameMode === 'creative', wet, !bot.entity.onGround, enchantments, bot.entity.effects)
+    return breakTime(block, bot.heldItem?.name, {
+      creative: bot.game.gameMode === 'creative',
+      enchantments: this.enchantments(bot.heldItem),
+      haste: Math.max(effect('Haste'), effect('ConduitPower')),
+      fatigue: effect('MiningFatigue'),
+      wet: head?.name === 'water',
+      aqua: level(this.enchantments(bot.inventory.slots[5]), 'aqua_affinity'),
+      ground: bot.entity.onGround
+    })
   }
 
   // name, label, count, colour, what is left of it, how it is used ("eat" or "hold"), enchanted

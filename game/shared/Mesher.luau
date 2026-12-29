@@ -2,6 +2,7 @@
 --!optimize 2
 -- Merges the visible blocks of a 16x16x16 section into as few boxes as possible.
 local VoxelWorld = require("./VoxelWorld")
+local Fluids = require("./Fluids")
 
 local Mesher = {}
 
@@ -9,6 +10,9 @@ export type Cuboid = { x: number, y: number, z: number, sx: number, sy: number, 
 export type Special = { x: number, y: number, z: number, kind: number, sx: number, sz: number }
 -- A box of water. open: which sides can be seen, one bit each, in the order east, west, up, down, south, north.
 export type Sheet = { x: number, y: number, z: number, sx: number, sy: number, sz: number, kind: number, open: number }
+-- A sloping surface. The heights are those of its corners: at low x and z, high x, high z, and both high.
+-- fx, fz: which way it runs. open: the sides that can be seen, as above.
+export type Slope = { x: number, y: number, z: number, sx: number, sz: number, kind: number, a: number, b: number, c: number, d: number, fx: number, fz: number, open: number }
 
 -- The height of the ground in every block column, ignoring trees. A cave far below it cannot be seen.
 function Mesher.ground(world: VoxelWorld.World, column: VoxelWorld.Column): { number }
@@ -51,13 +55,15 @@ function Mesher.ground(world: VoxelWorld.World, column: VoxelWorld.Column): { nu
 end
 
 local STEPS = { { 1, 0, 0 }, { -1, 0, 0 }, { 0, 1, 0 }, { 0, -1, 0 }, { 0, 0, 1 }, { 0, 0, -1 } }
-local STILL = 0.88 -- open water lies a little lower than the blocks around it
+local STILL = Fluids.STILL
 
--- Water is drawn only where it can be seen: the surface, the walls of falls, and drops between flowing
--- water of different heights.
--- far: only the surface.
-function Mesher.water(world: VoxelWorld.World, section: buffer, bx: number, by: number, bz: number, floorAt: { number }?, far: boolean): { Sheet }
+-- Water and lava are drawn only where they can be seen: the surface, and the sides of falls. Still water
+-- becomes wide flat sheets, running water a slope for every block.
+-- far: only the surface of water, and all of it flat.
+function Mesher.water(world: VoxelWorld.World, section: buffer, bx: number, by: number, bz: number, floorAt: { number }?, far: boolean): ({ Sheet }, { Slope })
 	local out: { Sheet } = {}
+	local slopes: { Slope } = {}
+	local slopeAt: { [number]: Slope } = {}
 	local read = buffer.readu16
 	local waters: { [number]: number } = {}
 	local walls: { [number]: boolean } = {}
@@ -65,6 +71,9 @@ function Mesher.water(world: VoxelWorld.World, section: buffer, bx: number, by: 
 		local known = waters[id]
 		if not known then
 			known = world:waterIn(id)
+			if known == 0 and not far and world:has(id, VoxelWorld.FLUID) then
+				known = id
+			end
 			waters[id] = known
 			walls[id] = world:has(id, VoxelWorld.OPAQUE)
 		end
@@ -83,6 +92,16 @@ function Mesher.water(world: VoxelWorld.World, section: buffer, bx: number, by: 
 			return 1
 		end
 		return math.min(world:depth(id), STILL)
+	end
+	local heights: { [number]: number } = {} -- of the blocks around the one looked at, by fluid
+	local function stands(fluid: number, x: number, y: number, z: number): number
+		local key = ((y * 18 + z + 1) * 18 + x + 1) * 2 + fluid
+		local known = heights[key]
+		if not known then
+			known = Fluids.height(world, fluid, bx + x, by + y, bz + z)
+			heights[key] = known
+		end
+		return known
 	end
 
 	-- What is seen of each block of water: its kind, its height, and one bit for every open side.
@@ -106,19 +125,28 @@ function Mesher.water(world: VoxelWorld.World, section: buffer, bx: number, by: 
 				continue
 			end
 			local wet = water(other) ~= 0
-			if walls[other] or (wet and (face == 3 or face == 4)) then
+			-- The corners of fluids always meet, so there is never a side between them.
+			if walls[other] or wet then
 				continue
 			end
-			if wet then
-				-- Flowing water goes down in small steps. Only a real drop needs a side.
-				if mine < 0 then
-					mine = level(id, x, y, z)
-				end
-				if mine - level(other, nx, ny, nz) < 0.3 then
-					continue
-				end
-			end
 			open += bit32.lshift(1, face - 1)
+		end
+		if not far and bit32.btest(open, 4) then
+			local fluid = Fluids.of(world, id)
+			local own = stands(fluid, x, y, z)
+			local w, e, n, s = stands(fluid, x - 1, y, z), stands(fluid, x + 1, y, z), stands(fluid, x, y, z - 1), stands(fluid, x, y, z + 1)
+			local a = Fluids.corner(own, w, n, stands(fluid, x - 1, y, z - 1))
+			local b = Fluids.corner(own, e, n, stands(fluid, x + 1, y, z - 1))
+			local c = Fluids.corner(own, w, s, stands(fluid, x - 1, y, z + 1))
+			local d = Fluids.corner(own, e, s, stands(fluid, x + 1, y, z + 1))
+			if math.max(a, b, c, d) - math.min(a, b, c, d) > 0.004 then
+				local fx, fz = Fluids.flow(world, bx + x, by + y, bz + z)
+				local slope: Slope = { x = x, y = y, z = z, sx = 1, sz = 1, kind = kind, a = a, b = b, c = c, d = d, fx = fx, fz = fz, open = bit32.band(open, 51) }
+				slopeAt[i] = slope
+				table.insert(slopes, slope)
+				continue
+			end
+			mine = a
 		end
 		if open ~= 0 then
 			if mine < 0 then
@@ -129,9 +157,36 @@ function Mesher.water(world: VoxelWorld.World, section: buffer, bx: number, by: 
 			buffer.writeu32(list, i * 4, kind * 16384 + math.round(mine * 255) * 64 + open)
 		end
 	end
+	-- Slopes side by side that go down the same way become one.
+	if #slopes > 1 then
+		local kept: { Slope } = {}
+		local function alike(p: Slope, q: Slope?): boolean
+			return q ~= nil and q.kind == p.kind and q.open == p.open and math.abs(q.a - p.a) + math.abs(q.b - p.b) + math.abs(q.c - p.c) + math.abs(q.d - p.d) < 0.004 and math.abs(q.fx - p.fx) + math.abs(q.fz - p.fz) < 0.01
+		end
+		for _, s in slopes do
+			local i = s.y * 256 + s.z * 16 + s.x
+			if slopeAt[i] ~= s then
+				continue
+			end
+			slopeAt[i] = nil :: any
+			if math.abs(s.a - s.b) + math.abs(s.c - s.d) < 0.004 and bit32.band(s.open, 3) == 0 then
+				while s.x + s.sx < 16 and alike(s, slopeAt[i + s.sx]) do
+					slopeAt[i + s.sx] = nil :: any
+					s.sx += 1
+				end
+			elseif math.abs(s.a - s.c) + math.abs(s.b - s.d) < 0.004 and bit32.band(s.open, 48) == 0 then
+				while s.z + s.sz < 16 and alike(s, slopeAt[i + s.sz * 16]) do
+					slopeAt[i + s.sz * 16] = nil :: any
+					s.sz += 1
+				end
+			end
+			table.insert(kept, s)
+		end
+		slopes = kept
+	end
 	local left = seen
 	if not left then
-		return out
+		return out, slopes
 	end
 	for i = 0, 4095 do
 		local code = buffer.readu32(left, i * 4)
@@ -188,34 +243,21 @@ function Mesher.water(world: VoxelWorld.World, section: buffer, bx: number, by: 
 		end
 		table.insert(out, { x = x, y = y, z = z, sx = sx, sy = sy - 1 + height / 255, sz = sz, kind = code // 16384, open = open })
 	end
-	return out
+	return out, slopes
 end
 
--- above: the section on top of this one, if there is one.
 -- odd: which solid blocks get boxes 1, 3, 5... long, because only then a material lines up with the blocks.
 -- floorAt: for each of the 256 block columns, the height below which nothing is drawn.
-function Mesher.build(world: VoxelWorld.World, section: buffer, above: buffer?, bottom: number?, floorAt: { number }?, odd: ((number) -> boolean)?): ({ Cuboid }, { Special })
+function Mesher.build(world: VoxelWorld.World, section: buffer, bottom: number?, floorAt: { number }?, odd: ((number) -> boolean)?): ({ Cuboid }, { Special })
 	local cuboids: { Cuboid } = {}
 	local specials: { Special } = {}
 	local done = buffer.create(4096)
 	local read, readDone, writeDone = buffer.readu16, buffer.readu8, buffer.writeu8
 
-	-- Lava below its surface is left out. Water is drawn by Mesher.water.
-	local function submerged(x: number, y: number, z: number): boolean
-		local function wet(id: number, sideways: boolean): boolean
-			return world:has(id, VoxelWorld.FLUID) or (sideways and world:has(id, VoxelWorld.OPAQUE))
-		end
-		local over = if y < 15 then read(section, ((y + 1) * 256 + z * 16 + x) * 2) elseif above then read(above, (z * 16 + x) * 2) else 0
-		local i = y * 256 + z * 16 + x
-		return wet(over, true)
-			and (x == 0 or wet(read(section, (i - 1) * 2), true))
-			and (x == 15 or wet(read(section, (i + 1) * 2), true))
-			and (z == 0 or wet(read(section, (i - 16) * 2), true))
-			and (z == 15 or wet(read(section, (i + 16) * 2), true))
-	end
+	-- Water and lava are drawn by Mesher.water.
 	for i = 0, 4095 do
 		local id = read(section, i * 2)
-		if id > 1 and world:has(id, VoxelWorld.FLUID) and (world:waterIn(id) ~= 0 or submerged(i % 16, i // 256, i // 16 % 16)) then
+		if id > 1 and world:has(id, VoxelWorld.FLUID) then
 			writeDone(done, i, 1)
 		end
 	end

@@ -28,3 +28,4 @@ __pycache__/
 bot/memory/
 bot/logs/
 .env
+game/secret.json

@@ -25,7 +25,7 @@ type Entity = {
 	x: number, y: number, z: number, yaw: number, pitch: number, tx: number, ty: number, tz: number, tyaw: number, tpitch: number,
 	body: number, -- where the body points; the head can look elsewhere
 	stride: number, pace: number, -- how far the legs are and how wide they swing
-	attack: number, sneak: boolean, flash: number, still: boolean, flat: boolean, debt: number, holds: boolean, root: Vector3?, colour: { Color3 },
+	attack: number, sneak: boolean, flash: number, still: boolean, flat: boolean, debt: number, holds: boolean, kx: number, kz: number, root: Vector3?, colour: { Color3 },
 }
 
 local B = Renderer.BLOCK
@@ -276,7 +276,7 @@ function EntityView.add(id: number, kind: string, label: string, w: number, h: n
 	local entity: Entity = {
 		id = id, kind = kind, w = w, h = h, pieces = pieces, label = nil, model = model,
 		x = x, y = y, z = z, yaw = yaw, pitch = pitch or 0, tx = x, ty = y, tz = z, tyaw = yaw, tpitch = pitch or 0,
-		body = yaw, stride = 0, pace = 0, attack = 1, sneak = false, flash = 0, still = false, flat = false, debt = 0, holds = false, root = nil, colour = colours,
+		body = yaw, stride = 0, pace = 0, attack = 1, sneak = false, flash = 0, still = false, flat = false, debt = 0, holds = false, kx = 0, kz = 0, root = nil, colour = colours,
 	}
 	if kind == "player" then
 		plain(entity, label)
@@ -335,6 +335,26 @@ function EntityView.hurt(id: number)
 	if entities[id] then
 		entities[id].flash = 0.3
 	end
+end
+
+-- Something hit it: it is pushed aside on the screen and comes back. Minecraft knows nothing of this.
+function EntityView.knock(id: number, x: number, z: number)
+	local e = entities[id]
+	if e then
+		e.kx, e.kz = math.clamp(e.kx + x, -1.5, 1.5), math.clamp(e.kz + z, -1.5, 1.5)
+		e.still = false
+	end
+end
+
+-- Whoever a ball at this place touches. r: how big it is.
+function EntityView.near(x: number, y: number, z: number, r: number): number?
+	for id, e in entities do
+		local half = e.w / 2 + r
+		if id >= 0 and e.kind ~= "item" and math.abs(e.x - x) < half and math.abs(e.z - z) < half and y > e.y - r and y < e.y + e.h + r then
+			return id
+		end
+	end
+	return nil
 end
 
 function EntityView.remove(id: number)
@@ -511,6 +531,14 @@ function EntityView.step(dt: number)
 			e.attack = math.min(1, e.attack + dt / 0.3)
 		end
 		local place = Renderer.toStuds(e.x, e.y, e.z)
+		if e.kx ~= 0 or e.kz ~= 0 then
+			place += Vector3.new(e.kx, math.sqrt(e.kx * e.kx + e.kz * e.kz) * 0.4, e.kz) * B
+			local calm = math.exp(-dt * 4)
+			e.kx, e.kz = e.kx * calm, e.kz * calm
+			if math.abs(e.kx) + math.abs(e.kz) < 0.02 then
+				e.kx, e.kz = 0, 0
+			end
+		end
 		local alive = moving or e.pace > 0.01 or e.flash > 0 or e.attack < 1 or math.abs(off) > 0.002 or e.kind == "player" or e.kind == "item" or math.abs(e.tpitch - e.pitch) > 0.002
 		-- Creatures that stand still cost nothing.
 		if not alive and e.still and e.root and place:FuzzyEq(e.root, 0.0005) then

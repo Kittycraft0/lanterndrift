@@ -437,7 +437,10 @@ local looks: { { any } } = {}
 for _, pack in Textures.packs do
 	table.insert(looks, { pack.id, pack.title })
 end
-choice(155, 114, "Textures", "pack", looks)
+choice(LEFT, 114, "Textures", "pack", looks)
+slide(RIGHT, 114, 0, 1, 0.05, "bright", function(v)
+	return if v <= 0 then "Brightness: moody" elseif v >= 1 then "Brightness: bright" else `Brightness: {math.round(v * 100)}%`
+end)
 local credits = earth({ Visible = false, ZIndex = 12 })
 credits.Active = true
 button(settingsColumn, "Credits...", 104, 146, 98).Activated:Connect(function()

@@ -21,6 +21,7 @@ local Options = require(script.Parent.Options)
 local ChatBox = require(script.Parent.ChatBox)
 local PlayerList = require(script.Parent.PlayerList)
 local Ui = require(script.Parent.Ui)
+local Ghost = require(script.Parent.Ghost)
 
 local down = ReplicatedStorage:WaitForChild("Down") :: RemoteEvent
 local up = ReplicatedStorage:WaitForChild("Up") :: RemoteEvent
@@ -89,6 +90,8 @@ Options.onChange = function(name: string)
 		end
 	elseif name == "far" then
 		Renderer.setFarthest(Options.far)
+	elseif name == "bright" then
+		Sky.setBright(Options.bright)
 	elseif name == "volume" then
 		Sounds.volume = Options.volume
 	end
@@ -141,6 +144,7 @@ end
 local function resetPlace()
 	Hud.titleClear()
 	Renderer.clear()
+	Ghost.clear()
 	EntityView.clear()
 	Effects.clear()
 end
@@ -280,7 +284,9 @@ function on.tp(newEpoch: number, x: number, y: number, z: number, newYaw: number
 	end
 	table.clear(samples)
 	lastSample = nil
-	Renderer.recentre(x, z)
+	if Renderer.recentre(x, z) then
+		Ghost.clear() -- the balls would be somewhere else now
+	end
 	dead = false
 	Hud.fallen(false)
 end
@@ -378,8 +384,15 @@ ChatBox.onSay = function(words: string)
 	end
 end
 
+ChatBox.onSecret = function(words: string)
+	if playing then
+		Ghost.try(words)
+	end
+end
+
 -- Menu -----------------------------------------------------------------------
 local function toMenu()
+	Ghost.leave(true)
 	mode = ""
 	playing, dead = false, false
 	epoch = nil
@@ -566,6 +579,28 @@ UserInputService.InputBegan:Connect(function(input, taken)
 	if taken or not active() then
 		return
 	end
+	if Ghost.on then
+		-- Out of our body: the keys fly us, and the mouse throws balls.
+		if MOVES[key] then
+			held[MOVES[key]] = true
+		elseif input.UserInputType == Enum.UserInputType.MouseButton1 then
+			Ghost.trigger(true)
+			Ghost.fire(false)
+		elseif input.UserInputType == Enum.UserInputType.MouseButton2 then
+			Ghost.fire(true)
+		elseif key == Enum.KeyCode.T then
+			ChatBox.open("")
+		elseif key == Enum.KeyCode.Slash then
+			ChatBox.open("/")
+		elseif key == Enum.KeyCode.F1 then
+			Hud.toggleBare()
+		elseif key == Enum.KeyCode.F3 then
+			showFacts = not showFacts
+		elseif key == Enum.KeyCode.C then
+			zoomed = true
+		end
+		return
+	end
 	local name = MOVES[key]
 	if name then
 		held[name] = true
@@ -657,6 +692,7 @@ UserInputService.InputEnded:Connect(function(input)
 		zoomed = false
 	elseif input.UserInputType == Enum.UserInputType.MouseButton1 then
 		held.dig = false
+		Ghost.trigger(false)
 		stopDigging()
 	elseif input.UserInputType == Enum.UserInputType.MouseButton2 then
 		held.use = false
@@ -669,7 +705,7 @@ UserInputService.InputEnded:Connect(function(input)
 end)
 
 UserInputService.InputChanged:Connect(function(input, taken)
-	if input.UserInputType == Enum.UserInputType.MouseWheel and not taken and active() then
+	if input.UserInputType == Enum.UserInputType.MouseWheel and not taken and active() and not Ghost.on then
 		Hud.onHotbar((Hud.selected() - math.sign(input.Position.Z)) % 9)
 	end
 end)
@@ -678,6 +714,7 @@ UserInputService.WindowFocusReleased:Connect(function()
 	zoomed = false
 	usingSince = nil
 	PlayerList.show(false)
+	Ghost.trigger(false)
 	table.clear(held) -- keys let go while another window is in front are never reported
 	stopDigging()
 end)
@@ -690,7 +727,7 @@ local nextLook, frameRate = 0, 60
 
 local function tick()
 	before.x, before.y, before.z = me.x, me.y, me.z
-	local free = active()
+	local free = active() and not Ghost.on
 	local forward = (if free and held.w then 1 else 0) - (if free and held.s then 1 else 0)
 	local side = (if free and held.d then 1 else 0) - (if free and held.a then 1 else 0)
 	local length = math.max(1, math.sqrt(forward * forward + side * side))
@@ -774,8 +811,13 @@ local function send()
 	end
 end
 
+local function ready_(): boolean
+	return playing and epoch ~= nil and not dead
+end
+
 RunService.RenderStepped:Connect(function(dt)
-	Renderer.step(0.004, dt, me.x, me.y, me.z)
+	local around = if Ghost.on then Ghost.state else me
+	Renderer.step(0.004, dt, around.x, around.y, around.z)
 	Hud.step(dt)
 	Sounds.step(dt)
 	local free = active()
@@ -783,9 +825,16 @@ RunService.RenderStepped:Connect(function(dt)
 	UserInputService.MouseIconEnabled = not free
 	if free then
 		local move = UserInputService:GetMouseDelta() * (if zoomed then 0.0012 else 0.004) * Options.turn
-		yaw = (yaw - move.X) % TURN
-		pitch = math.clamp(pitch - move.Y, -1.55, 1.55)
+		if Ghost.on then
+			Ghost.yaw = (Ghost.yaw - move.X) % TURN
+			Ghost.pitch = math.clamp(Ghost.pitch - move.Y, -1.5, 1.5)
+		else
+			yaw = (yaw - move.X) % TURN
+			pitch = math.clamp(pitch - move.Y, -1.55, 1.55)
+		end
 	end
+	Ghost.step(dt, free, held, me, lastSneak, ready_())
+	free = free and not Ghost.on
 
 	-- Wait for the ground before moving, or everyone would fall through it on arrival.
 	local ready = playing and epoch ~= nil and world:get(math.floor(me.x), math.floor(me.y), math.floor(me.z)) ~= nil
@@ -848,7 +897,11 @@ RunService.RenderStepped:Connect(function(dt)
 	eye += (wanted - eye) * math.min(1, dt * 14)
 	local frame = CFrame.new(Renderer.toStuds(x, y + eye, z)) * CFrame.Angles(0, yaw, 0) * CFrame.Angles(pitch, 0, 0)
 	local look = frame
-	if view > 0 then
+	if Ghost.on then
+		EntityView.move(SELF, x, y, z, yaw, pitch)
+		frame, x, y, z = Ghost.camera()
+		eye = 1.7
+	elseif view > 0 then
 		local back = if view == 1 then -frame.LookVector else frame.LookVector
 		local wall = world:raycast(x, y + eye, z, back.X, back.Y, back.Z, 4)
 		frame += back * ((if wall then math.max(0.3, wall.distance - 0.3) else 4) * B)
@@ -869,7 +922,7 @@ RunService.RenderStepped:Connect(function(dt)
 		camera.FieldOfView += ((if zoomed then 22 elseif lastSprint then Options.fov * 1.1 else Options.fov) - camera.FieldOfView) * math.min(1, dt * 8)
 	end
 	local using = if usingSince and itemUse() == "eat" or itemUse() == "hold" and usingSince then os.clock() - usingSince else nil
-	Hand.step(frame, dt, view == 0 and not dead and not Hud.isBare(), walked, if Options.bob then pace else 0, using, itemUse() == "eat")
+	Hand.step(frame, dt, view == 0 and not Ghost.on and not dead and not Hud.isBare(), walked, if Options.bob then pace else 0, using, itemUse() == "eat")
 
 	-- What is around our head only needs a look now and then.
 	if os.clock() > nextLook then
@@ -904,7 +957,7 @@ end)
 local lastPose = "stand"
 -- Our own body only exists while it can be seen.
 RunService.Heartbeat:Connect(function()
-	local want = view > 0 and playing and not dead
+	local want = (view > 0 or Ghost.on) and playing and not dead
 	if want and not EntityView.has(SELF) then
 		EntityView.add(SELF, "player", Players.LocalPlayer.Name, 0.6, 1.8, "5fc2ac", me.x, me.y, me.z, yaw, pitch)
 		if ownSkin then
@@ -925,6 +978,13 @@ RunService.Heartbeat:Connect(function()
 	end
 end)
 
+Ghost.onChange = function(_on: boolean)
+	table.clear(held)
+	stopDigging()
+end
+Ghost.start(function()
+	return me, yaw, pitch
+end)
 Effects.start()
 Sounds.start()
 ChatBox.start()

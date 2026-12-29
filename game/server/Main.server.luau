@@ -3,6 +3,7 @@ local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local BridgeLink = require(script.Parent.BridgeLink)
+local GhostMode = require(script.Parent.GhostMode)
 local IslandMode = require(script.Parent.IslandMode)
 local OptionStore = require(script.Parent.OptionStore)
 local Settings = require(script.Parent.Settings)
@@ -28,6 +29,7 @@ ReplicatedStorage:SetAttribute("SharesChat", Settings.ShareChat == "always" or S
 OptionStore.start()
 BridgeLink.start(send)
 IslandMode.start(send)
+GhostMode.start()
 
 local ALLOWED = {}
 for _, name in { "mv", "ctl", "fly", "dig", "undig", "use", "useitem", "release", "atk", "usee", "swing", "slot", "drop", "click", "swap", "toss", "hands", "close", "respawn", "retry", "say" } do

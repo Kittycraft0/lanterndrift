@@ -11,8 +11,9 @@ Options.volume = 1
 Options.bob = true
 Options.hints = true
 Options.pack = "refined"
+Options.bright = 0.5 -- how light dark places are
 
-local NAMES = { "sneak", "sprint", "turn", "fov", "far", "volume", "bob", "hints", "pack" }
+local NAMES = { "sneak", "sprint", "turn", "fov", "far", "volume", "bob", "hints", "pack", "bright" }
 Options.onChange = function(_name: string) end
 Options.save = function(_all: { [string]: any }) end
 

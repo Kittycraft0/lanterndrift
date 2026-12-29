@@ -21,7 +21,7 @@ end
 local air = add("Atmosphere", Lighting, { Density = 0.24, Haze = 0.5, Offset = 0.1 })
 local bloom = add("BloomEffect", Lighting, { Intensity = 0.25, Size = 20, Threshold = 1.3 })
 local rays = add("SunRaysEffect", Lighting, { Intensity = 0.06, Spread = 0.6 })
-local grade = add("ColorCorrectionEffect", Lighting, { Saturation = 0.1, Contrast = 0.06 })
+local grade = add("ColorCorrectionEffect", Lighting, { Saturation = 0.1, Contrast = 0.03 })
 -- Deepfried: far too much colour, contrast and glow over the whole world.
 local fry = add("ColorCorrectionEffect", Lighting, { Name = "Deepfried", Enabled = false, Saturation = 1.6, Contrast = 0.75, Brightness = 0.04, TintColor = hex("ffd79a") })
 local grease = add("BloomEffect", Lighting, { Name = "Grease", Enabled = false, Intensity = 0.9, Size = 10, Threshold = 0.9 })
@@ -39,8 +39,8 @@ pcall(function()
 end)
 Lighting.GlobalShadows = true
 Lighting.GeographicLatitude = 18
-Lighting.ShadowSoftness = 0.15
-Lighting.EnvironmentDiffuseScale = 0.35
+Lighting.ShadowSoftness = 0.25
+Lighting.EnvironmentDiffuseScale = 0.5
 Lighting.EnvironmentSpecularScale = 0.1
 
 local time, rate, at = 6000, 0, 0 -- in ticks, as the server told us
@@ -96,6 +96,16 @@ function Sky.setFar(chunks: number)
 	far = chunks
 end
 
+-- How light the player wants dark places to be: 0 moody, 1 bright.
+local gamma = 0.5
+function Sky.setBright(value: number)
+	gamma = value
+end
+
+function Sky.place(): string
+	return place
+end
+
 function Sky.raining(): boolean
 	return rain and not string.find(place, "nether", 1, true) and not string.find(place, "the_end", 1, true)
 end
@@ -130,17 +140,22 @@ function Sky.step(dt: number, under: boolean, roofed: boolean)
 	local cloudy = if rain then 1 else 0
 
 	Lighting.ClockTime = clock
-	Lighting.Brightness = (0.7 + 2 * day) * (1 - 0.5 * cloudy)
-	local outdoor, indoor = hex("3b4568"):Lerp(hex("a3a8b4"), day):Lerp(hex("a88a86"), dusk * 0.5), hex("2c3047"):Lerp(hex("76797f"), day)
+	Lighting.Brightness = (1 + 1.7 * day) * (1 - 0.5 * cloudy)
+	local outdoor, indoor = hex("636d92"):Lerp(hex("a9adb8"), day):Lerp(hex("a88a86"), dusk * 0.5), hex("4b526e"):Lerp(hex("83868d"), day)
 	local tone = hex("16203c"):Lerp(hex("bdd6f5"), day):Lerp(hex("f3a672"), dusk * 0.8):Lerp(hex("8b939e"), cloudy * 0.7 * day)
 	if nether then
 		outdoor, indoor, tone = hex("8a5a50"), hex("7a4c44"), hex("6e2420")
 	elseif ending then
 		outdoor, indoor, tone = hex("8478a4"), hex("6c628a"), hex("2a2140")
 	end
-	local dark = 1 - roof * 0.5
-	Lighting.OutdoorAmbient = Color3.new(outdoor.R * dark, outdoor.G * dark, outdoor.B * dark)
-	Lighting.Ambient = Color3.new(indoor.R * dark, indoor.G * dark, indoor.B * dark)
+	local dark = 1 - roof * 0.45
+	local lift = math.max(0, gamma - 0.5) * 0.7 * (1 - 0.6 * day)
+	dark *= 1 - math.max(0, 0.5 - gamma) * 0.9
+	Lighting.ExposureCompensation = (gamma - 0.5) * 0.7
+	local function shine(c: Color3): Color3
+		return Color3.new((c.R + (1 - c.R) * lift) * dark, (c.G + (1 - c.G) * lift) * dark, (c.B + (1 - c.B) * lift) * dark)
+	end
+	Lighting.OutdoorAmbient, Lighting.Ambient = shine(outdoor), shine(indoor)
 	Lighting.ColorShift_Top = Color3.new(0, 0, 0):Lerp(hex("ff9a4a"), dusk * 0.5)
 	air.Color = tone:Lerp(hex("1f57b8"), wet)
 	air.Decay = hex("0d1428"):Lerp(hex("8fb2dc"), day):Lerp(hex("e07a4a"), dusk):Lerp(hex("10306e"), wet)
@@ -150,8 +165,8 @@ function Sky.step(dt: number, under: boolean, roofed: boolean)
 	air.Glare = dusk * 0.35
 	rays.Intensity = (0.04 + 0.12 * dusk) * (1 - cloudy)
 	bloom.Intensity = 0.2 + 0.25 * dusk + (1 - day) * 0.2
-	grade.TintColor = Color3.new(1, 1, 1):Lerp(hex("d4defc"), (1 - day) * 0.6):Lerp(hex("6fa4ee"), wet)
-	grade.Saturation = 0.12 + dusk * 0.08 - cloudy * 0.15
+	grade.TintColor = Color3.new(1, 1, 1):Lerp(hex("d4defc"), (1 - day) * 0.35):Lerp(hex("6fa4ee"), wet)
+	grade.Saturation = 0.12 + dusk * 0.08 - cloudy * 0.15 - (1 - day) * 0.14
 	if clouds then
 		clouds.Enabled = not nether and not ending
 		clouds.Cover = 0.5 + cloudy * 0.4

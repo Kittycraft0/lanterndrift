@@ -2,6 +2,7 @@
 -- Player movement at 20 steps a second. The speeds match what Minecraft servers expect, because
 -- they reject players who move any other way.
 local VoxelWorld = require("./VoxelWorld")
+local Fluids = require("./Fluids")
 
 local Physics = {}
 
@@ -174,6 +175,17 @@ local function wetAt(world: VoxelWorld.World, s: State, up: number): boolean
 	return id ~= nil and floor(y) + world:depth(id) > y
 end
 
+-- Running water takes us along.
+local function current(world: VoxelWorld.World, s: State)
+	local fx, fz = Fluids.flow(world, floor(s.x), floor(s.y + 0.05), floor(s.z))
+	if fx == 0 and fz == 0 and s.height > 1 then
+		fx, fz = Fluids.flow(world, floor(s.x), floor(s.y + 1), floor(s.z))
+	end
+	local push = if Fluids.of(world, world:get(floor(s.x), floor(s.y + 0.05), floor(s.z))) == 2 then 0.0023 else 0.014
+	s.vx += fx * push
+	s.vz += fz * push
+end
+
 -- mx, mz: wished direction in world space, length 0 to 1.
 function Physics.step(world: VoxelWorld.World, s: State, input: Input)
 	if world:get(floor(s.x), floor(s.y), floor(s.z)) == nil then
@@ -219,6 +231,7 @@ function Physics.step(world: VoxelWorld.World, s: State, input: Input)
 			s.flying = false
 		end
 	elseif fluid then
+		current(world, s)
 		s.vx += ix * 0.02
 		s.vz += iz * 0.02
 		if s.swimming then

@@ -6,7 +6,7 @@ local Players = game:GetService("Players")
 local OptionStore = {}
 type Kept = { [string]: any }
 local CHOICES: { [string]: { string } } = { sneak = { "hold", "toggle" }, sprint = { "hold", "toggle" } }
-local RANGES: { [string]: { number } } = { turn = { 0.2, 3 }, fov = { 50, 110 }, far = { 2, 4 }, volume = { 0, 1 } }
+local RANGES: { [string]: { number } } = { turn = { 0.2, 3 }, fov = { 50, 110 }, far = { 2, 4 }, volume = { 0, 1 }, bright = { 0, 1 } }
 local latest: { [Player]: Kept } = {}
 local stored: { [Player]: Kept } = {}
 local store: any = nil

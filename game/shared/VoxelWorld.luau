@@ -16,7 +16,9 @@ VoxelWorld.WET = 128 -- something that stands in water, such as kelp
 
 export type Box = { number }
 export type Kind = { n: string, s: string?, c: string?, m: string?, t: number?, f: number, b: { Box }?, r: { Box }?, x: any,
-	w: number? } -- the kind of the water it stands in
+	w: number?, -- the kind of the water it stands in
+	d: number?, -- 1 for water and lava that fall
+	l: number?, h: string? } -- how brightly it shines, up to 15, and in which colour
 export type Column = { min: number, sections: { [number]: buffer } }
 export type Hit = { x: number, y: number, z: number, face: number, distance: number, cx: number, cy: number, cz: number, kind: number }
 export type World = typeof(setmetatable({} :: { kinds: { [number]: Kind }, columns: { [number]: Column } }, VoxelWorld))

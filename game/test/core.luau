@@ -2,6 +2,7 @@
 local VoxelWorld = require("../shared/VoxelWorld")
 local Mesher = require("../shared/Mesher")
 local Physics = require("../shared/Physics")
+local Fluids = require("../shared/Fluids")
 local IslandGen = require("../shared/IslandGen")
 
 local function near(a, b, slack, what)
@@ -53,7 +54,7 @@ end
 
 do -- only the top of a lake is drawn, but a waterfall is drawn all the way down
 	local world = flat()
-	for x = 0, 15 do for z = 0, 15 do for y = 10, 13 do world:set(x, y, z, 21) end end end
+	for x = -1, 16 do for z = -1, 16 do for y = 10, 13 do world:set(x, y, z, 21) end end end
 	local function sheets()
 		return Mesher.water(world, world.columns[VoxelWorld.columnKey(0, 0)].sections[0], 0, 0, 0, nil, false)
 	end
@@ -67,11 +68,10 @@ do -- only the top of a lake is drawn, but a waterfall is drawn all the way down
 	local area = 0
 	for _, s in top do near(s.y + s.sy, 13.88, 0.005, "surface"); area += s.sx * s.sz end
 	assert(area == 256, "surface area " .. area)
-	-- The lake ends on all four sides of the section: a surface, 4 edges and 4 corners, and 8 walls below.
-	assert(#sheets() == 17, "lake " .. #sheets())
+	assert(#sheets() == 1, "lake " .. #sheets())
 	-- Kelp stands in the water and leaves no hole in it.
 	for y = 10, 12 do world:set(5, y, 5, 23) end
-	assert(#sheets() == 17, "kelp " .. #sheets())
+	assert(#sheets() == 1, "kelp " .. #sheets())
 	-- A lid on the water: the rest stays one height.
 	world:set(8, 14, 8, 4)
 	for _, s in of(sheets(), 3) do near(s.y + s.sy, 13.88, 0.005, "beside a lid") end
@@ -79,12 +79,37 @@ do -- only the top of a lake is drawn, but a waterfall is drawn all the way down
 	for y = 10, 13 do world:set(8, y, 8, 21) end
 	world:set(9, 10, 8, 24)
 	local list = sheets()
-	assert(#list == 3, "fall " .. #list) -- its top, the rest of it, and the lower water beside its foot
 	local tall = 0
 	for _, s in of(list, 6) do if s.x == 8 then tall += s.sy end end
-	near(tall, 3.88, 0.01, "fall height")
-	world:set(9, 10, 8, 21); world.kinds[26] = { n = "Water", f = 4, t = 0.45, r = { { 0, 0, 0, 1, 0.778, 1 } } }; world:set(10, 10, 8, 26)
-	for _, s in of(sheets(), 1) do assert(s.x ~= 9, "no side for a small step") end
+	near(tall, 3.733, 0.01, "fall height") -- alone in the air, its top draws in a little
+	for _, s in of(list, 1) do assert(s.y > 10 or s.sy == 0, "no side towards other water") end
+end
+
+do -- running water slopes the way it runs, without steps
+	local world = flat()
+	for i = 1, 7 do world.kinds[40 + i] = { n = "Water", f = 4, t = 0.45, r = { { 0, 0, 0, 1, (8 - i) / 9, 1 } } } end
+	-- A channel three wide along x, from a spring at x = 2 to its end at x = 9.
+	for z = 4, 6 do world:set(2, 10, z, 21); for i = 1, 7 do world:set(2 + i, 10, z, 40 + i) end end
+	for x = 1, 10 do for _, z in { 3, 7 } do world:set(x, 10, z, 4) end end
+	for z = 3, 7 do world:set(1, 10, z, 4) end
+	local _, slopes = Mesher.water(world, world.columns[VoxelWorld.columnKey(0, 0)].sections[0], 0, 0, 0, nil, false)
+	local at = {}
+	for _, s in slopes do assert(s.sz == 3 and s.sx == 1, `one slope across the channel {s.sx} {s.sz}`); at[s.x] = s end
+	for x = 3, 9 do
+		local s = at[x]
+		near(s.fx, 1, 1e-6, "runs along x"); near(s.fz, 0, 1e-6, "and only that way")
+		assert(s.a > s.b, "goes down"); near(s.a, s.c, 0.004, "level across"); near(s.b, s.d, 0.004, "level across")
+		near(at[x - 1].b, s.a, 0.004, "meets the one before")
+	end
+	assert(at[9].b < 0.1, "runs out thin")
+	assert(select(1, Mesher.build(world, world.columns[VoxelWorld.columnKey(0, 0)].sections[0])) ~= nil)
+	local s = Physics.new(5.5, 10, 5.5); run(world, s, IDLE, 40); assert(s.x > 6.5, "carries us along " .. s.x); near(s.z, 5.5, 0.01, "straight")
+	-- At a ledge it runs towards the drop, and meets the fall at full height.
+	world = flat(); world:set(5, 11, 5, 21); world:set(6, 10, 5, 21)
+	local fx = Fluids.flow(world, 5, 11, 5); near(fx, 1, 1e-6, "towards the ledge")
+	world:set(6, 11, 5, 41); world:set(6, 12, 5, 21)
+	local _, more = Mesher.water(world, world.columns[VoxelWorld.columnKey(0, 0)].sections[0], 0, 0, 0, nil, false)
+	for _, m in more do if m.x == 5 and m.y == 11 then near(m.b, 1, 0, "meets the fall"); near(m.d, 1, 0, "meets the fall") end end
 end
 
 do -- slabs side by side are one box

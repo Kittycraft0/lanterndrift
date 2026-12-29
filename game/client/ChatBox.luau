@@ -9,6 +9,7 @@ local Ui = require(script.Parent.Ui)
 
 local ChatBox = {}
 ChatBox.onSay = function(_text: string) end -- everything we say, for the Minecraft server
+ChatBox.onSecret = function(_text: string) end -- a line that starts with "!"; nobody else sees it
 
 local WIDE, KEEP, STAY = 300, 100, 10
 type Line = { label: TextLabel, at: number }
@@ -122,6 +123,10 @@ local function say(words: string)
 	end
 	if said[#said] ~= words then
 		table.insert(said, words)
+	end
+	if string.sub(words, 1, 1) == "!" and #words > 3 then
+		ChatBox.onSecret(words)
+		return
 	end
 	ChatBox.onSay(words)
 	if string.sub(words, 1, 1) == "/" then

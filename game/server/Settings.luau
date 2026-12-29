@@ -23,6 +23,10 @@ return {
 	ShareChat = "always",
 	Phrases = { "hi", "hello", "bye", "yes", "no", "thanks", "sorry", "gg", "good game", "nice", "help", "wait", "ready", "follow me" },
 	Commands = { "game", "duel", "leave", "shop", "world", "help", "deaths", "score", "wild", "spawn", "playerstats", "list", "crawl", "skin" },
+	-- Typed in the chat, this lets a player fly around as their avatar and throw balls (GhostMode). It has to
+	-- start with "!", because such lines never reach the chat. build.mjs takes it from game/secret.json; without
+	-- that file nobody can do it.
+	GhostCode = "__GHOST_CODE__",
 	-- These leave the player's items in a chest where they stand, so they have to be typed twice.
 	Confirm = { "spawn", "wild" },
 }

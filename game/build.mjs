@@ -11,6 +11,10 @@ const config = loadConfig()
 // link.json, written by connect-game.bat, points at a bridge on another computer.
 const linkFile = path.join(here, 'link.json')
 const link = fs.existsSync(linkFile) ? JSON.parse(fs.readFileSync(linkFile, 'utf8')) : { url: `http://localhost:${config.listenPort}`, key: config.key }
+// The secret code of the flying mode, which is kept out of the repository: { "ghost": "!something" }
+const secretFile = path.join(here, 'secret.json')
+const ghostCode = fs.existsSync(secretFile) ? JSON.parse(fs.readFileSync(secretFile, 'utf8')).ghost : ''
+if (ghostCode && !/^![\w-]{3,40}$/.test(ghostCode)) throw new Error('The code in game/secret.json has to start with ! and use only letters, digits, _ and -')
 let next = 0
 // The block pictures that were uploaded so far, by pack.
 const read = name => { const f = path.join(here, 'textures', name); return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : {} }
@@ -62,6 +66,7 @@ function scripts (dir) {
     const source = fs.readFileSync(path.join(here, dir, file), 'utf8')
       .replace('__BRIDGE_KEY__', () => link.key)
       .replace('http://localhost:8787', () => link.url)
+      .replace('__GHOST_CODE__', () => ghostCode)
     const cls = file.endsWith('.server.luau') ? 'Script' : file.endsWith('.client.luau') ? 'LocalScript' : 'ModuleScript'
     return item(cls, file.replace(/(\.server|\.client)?\.luau$/, ''), `<ProtectedString name="Source">${xml(source)}</ProtectedString>`)
   }).join('')
@@ -76,7 +81,7 @@ const materials = Object.entries(ids).filter(([k]) => { const [pack, name] = k.s
 
 const place = `<roblox version="4">
 ${item('Workspace', 'Workspace', '<bool name="StreamingEnabled">false</bool>')}
-${item('Lighting', 'Lighting', '<bool name="GlobalShadows">true</bool>')}
+${item('Lighting', 'Lighting', '<bool name="GlobalShadows">true</bool><token name="Technology">4</token><token name="LightingStyle">0</token><bool name="PrioritizeLightingQuality">true</bool>')}
 ${item('MaterialService', 'MaterialService', '', materials)}
 ${item('HttpService', 'HttpService', '<bool name="HttpEnabled">true</bool>')}
 ${item('TextChatService', 'TextChatService', '<token name="ChatVersion">1</token>')}

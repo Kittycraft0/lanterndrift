@@ -73,6 +73,13 @@ In Minecraft, a Roblox player called `Bob` shows up as `rb_Bob`.
 In the options, crouching and running can be set to stay on after one press. They are kept between visits by
 `game/server/OptionStore.luau`.
 
+### Leaving your body
+
+Put `{ "ghost": "!yourcode" }` in `game/secret.json` and build. Typing that code in chat lets you fly around as your own
+Roblox avatar, apart from your Minecraft body, and throw balls that bounce off blocks, creatures and people. The code
+never reaches the chat; typing it again takes you back. It happens in Roblox only, except that a ball gives a player a
+small push. Without that file the mode is off.
+
 ## Settings: `bridge/config.json`
 
 | Setting | Meaning |
