@@ -1,0 +1,12 @@
+node_modules/
+engine-*/
+logs/
+backups/
+STOP
+# live state, rewritten every few seconds
+memory/status.json
+memory/telemetry.json
+# world memory the bot rewrites constantly: a git checkout must never roll it back (snapshot in backups/)
+memory/*.json
+memory/bots/
+arena/

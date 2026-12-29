@@ -1,0 +1,52 @@
+--!strict
+-- What the player can choose for themselves. Kept by the server between visits.
+local Options = {}
+
+Options.sneak = "hold" -- or "toggle"
+Options.sprint = "hold" -- or "toggle"
+Options.turn = 1 -- how fast the mouse turns us
+Options.fov = 72
+Options.far = 4 -- chunks drawn at most; the bridge sends 4
+Options.volume = 1
+Options.bob = true
+Options.hints = true
+Options.pack = "refined"
+
+local NAMES = { "sneak", "sprint", "turn", "fov", "far", "volume", "bob", "hints", "pack" }
+Options.onChange = function(_name: string) end
+Options.save = function(_all: { [string]: any }) end
+
+local waiting = false
+function Options.set(name: string, value: any)
+	local all = Options :: any
+	if all[name] == value then
+		return
+	end
+	all[name] = value
+	Options.onChange(name)
+	if waiting then
+		return
+	end
+	waiting = true
+	task.delay(3, function()
+		waiting = false
+		local out = {}
+		for _, key in NAMES do
+			out[key] = all[key]
+		end
+		Options.save(out)
+	end)
+end
+
+-- What the server had kept.
+function Options.load(kept: { [string]: any })
+	local all = Options :: any
+	for _, key in NAMES do
+		if type(kept[key]) == type(all[key]) and kept[key] ~= all[key] then
+			all[key] = kept[key]
+			Options.onChange(key)
+		end
+	end
+end
+
+return Options

@@ -1,0 +1,13 @@
+# Distance from world spawn (in blocks) for /wild teleports
+min-radius: 1000
+max-radius: 10000
+
+# Maximum random chunk attempts before giving up on /wild
+max-attempts: 40
+
+# Reset health, hunger, fire/freeze, air, and potion effects on /spawn and /wild
+spawn-reset-vitals: true
+wild-reset-vitals: true
+
+# Optional world name; leave empty to use the player's overworld (or the default overworld if in Nether/End)
+target-world: ""

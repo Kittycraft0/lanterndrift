@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bot decision map</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Pixelify+Sans:wght@500;600&display=swap">
+<style>
+/* Ores in deepslate: each kind of decision is one ore. Full-bleed canvas, controls in the corners, details on the right. */
+:root { color-scheme: dark; --slate: #13151a; --slab: #1e2128; --seam: #343945; --text: #e9ebf0; --dust: #9aa3b2; --diamond: #4fe3e0; --press: #373c49;
+  --display: "Pixelify Sans", "Trebuchet MS", sans-serif; --ui: "IBM Plex Sans", "Segoe UI", sans-serif; --code: "IBM Plex Mono", Consolas, monospace; }
+* { box-sizing: border-box; }
+html { background: var(--slate) !important; padding: 0 !important; }
+body { margin: 0; min-height: 760px; background: var(--slate); color: var(--text); font: 14px/1.45 var(--ui); overflow: hidden; }
+#app { position: fixed; inset: 0; background: var(--slate); overflow: hidden; }
+canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#over { cursor: grab; touch-action: none; }
+#over.hit { cursor: pointer; }
+#over.drag { cursor: grabbing; }
+.box { position: absolute; background: color-mix(in srgb, var(--slab) 92%, transparent); border: 1px solid var(--seam); border-radius: 6px; }
+#head { left: 16px; top: 16px; padding: 10px 14px 12px; max-width: min(340px, calc(100% - 32px)); pointer-events: none; }
+h1 { font: 600 24px/1.1 var(--display); margin: 0 0 4px; }
+#stats { color: var(--dust); font-size: 13px; font-variant-numeric: tabular-nums; }
+#tools { right: 16px; top: 16px; display: flex; flex-wrap: wrap; gap: 8px; padding: 8px; max-width: calc(100% - 32px); }
+button, input { font: 500 13px/1 var(--ui); color: var(--text); background: #2a2e38; border: 1px solid var(--seam); border-radius: 4px; height: 32px; padding: 0 11px; }
+button { cursor: pointer; white-space: nowrap; }
+button:hover { background: var(--press); }
+#wire[aria-pressed="true"] { background: var(--diamond); border-color: var(--diamond); color: #0c2527; }
+:focus-visible { outline: 2px solid var(--diamond); outline-offset: 2px; }
+#over:focus-visible { outline-offset: -2px; }
+#find { width: 190px; }
+#hits { position: absolute; top: 52px; left: 0; right: 0; max-height: 340px; overflow: auto; margin: 0; padding: 4px; list-style: none; display: none; background: var(--slab); z-index: 4; }
+#hits button { display: block; width: 100%; height: auto; padding: 7px 8px; text-align: left; border: 0; background: none; white-space: normal; line-height: 1.35; overflow-wrap: anywhere; }
+#hits button:hover, #hits button:focus { background: var(--press); }
+#hits small { color: var(--dust); display: block; font-weight: 400; margin-top: 2px; }
+#hits li.none { padding: 8px; color: var(--dust); }
+#legend { left: 16px; bottom: 84px; padding: 6px; display: grid; gap: 1px; }
+#legend button { height: 24px; border: 0; background: none; padding: 0 8px; text-align: left; font-weight: 400; display: flex; align-items: center; gap: 8px; }
+#legend button:hover { background: var(--press); }
+#legend button[aria-pressed="true"] { background: var(--press); font-weight: 600; }
+#legend i { width: 10px; height: 10px; flex: none; }
+#legend span { margin-left: auto; padding-left: 12px; color: var(--dust); font-variant-numeric: tabular-nums; }
+#play { left: 16px; right: 16px; bottom: 16px; height: 56px; padding: 0 12px; display: flex; align-items: center; gap: 12px; }
+#now { flex: 1 1 0; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 13px; }
+#now b { font-weight: 600; }
+#now em { font-style: normal; color: var(--dust); }
+#ticks { flex: 0 1 380px; height: 28px; display: flex; align-items: flex-end; gap: 1px; }
+#ticks button { flex: 1 1 0; min-width: 0; padding: 0; border: 0; border-radius: 1px; height: 14px; background: #35d17c; opacity: .55; }
+#ticks button.bad { background: #f5a142; }
+#ticks button.dead { background: #ff4b3e; height: 26px; }
+#ticks button.on { opacity: 1; height: 28px; box-shadow: 0 0 0 1px #fff; }
+#panel { right: 16px; top: 78px; bottom: 88px; width: 372px; max-width: calc(100% - 32px); padding: 14px 16px; overflow: auto; display: none; background: var(--slab); }
+#panel.open { display: block; }
+#panel h2 { font: 600 13px/1.3 var(--ui); margin: 16px 0 5px; color: var(--dust); }
+#panel pre { font: 13px/1.5 var(--code); white-space: pre-wrap; overflow-wrap: anywhere; margin: 10px 0 0; }
+#panel p { margin: 0; overflow-wrap: anywhere; }
+.chip { display: inline-block; padding: 2px 8px; border-radius: 3px; color: #111; font-weight: 600; font-size: 12px; }
+.where { color: var(--dust); font: 12px var(--code); margin-left: 8px; }
+#panel ol { margin: 0; padding: 0; list-style: none; }
+#panel li button { width: 100%; height: auto; padding: 5px 8px; border: 0; border-left: 3px solid var(--c); border-radius: 0; background: none; text-align: left; font: 12px/1.4 var(--code); white-space: normal; overflow-wrap: anywhere; }
+#panel li button:hover { background: var(--press); }
+#shut { float: right; width: 30px; padding: 0; }
+@media (max-width: 860px) {
+  #legend, #ticks { display: none; }
+  #tools { top: auto; bottom: 84px; left: 16px; }
+  #hits { top: auto; bottom: 52px; }
+  #panel { top: 45%; bottom: 84px; left: 16px; width: auto; z-index: 3; }
+  #find { flex: 1 1 140px; }
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <canvas id="base"></canvas><canvas id="over" tabindex="0" role="application" aria-label="Decision map. Drag to move, scroll to zoom, click a node for details."></canvas>
+  <div class="box" id="head"><h1>Bot decision map</h1><div id="stats"></div></div>
+  <div class="box" id="tools"><input id="find" type="search" placeholder="Find: lava, creeper, bread" aria-label="Find a decision" autocomplete="off"><button id="lay">Mind map</button><button id="wire" aria-pressed="true">Wires</button><button id="all">Show all</button><ul class="box" id="hits"></ul></div>
+  <div class="box" id="legend"></div>
+  <aside class="box" id="panel" aria-label="Details"></aside>
+  <div class="box" id="play"><button id="go">Replay</button><div id="now"></div><div id="ticks"></div></div>
+</div>
+<script>
+(() => {
+const D = /*DATA*/null;
+const $ = (id) => document.getElementById(id), N = D.n, COUNT = N.length, T = D.tops, M = D.mods, TAU = Math.PI * 2, K = D.kinds, str = (i) => (i < 0 ? '' : D.strs[i]);
+const COLOR = { fn: '#f2f4f8', if: '#f5c542', else: '#c08a2c', loop: '#b07cf2', step: '#4fe3e0', call: '#4a7dff', do: '#c9b4a4', return: '#7d8794', stop: '#ff4b3e', case: '#f5c542', catch: '#e08a5b', tool: '#35d17c', timer: '#ff8ad1' };
+const WORD = { fn: 'Routine', if: 'Question', else: 'Otherwise', loop: 'Repeat', step: 'Planned step', call: 'Uses a routine', do: 'Action', return: 'Finished', stop: 'Gives up', case: 'Case', catch: 'If it fails', tool: 'Tool', timer: 'Timer' };
+const f32 = () => new Float32Array(COUNT), i32 = () => new Int32Array(COUNT);
+const kind = new Uint8Array(COUNT), par = i32(), home = i32(), goes = i32(), bx = f32(), by = f32(), mx = f32(), my = f32(), X = f32(), Y = f32(), ang = f32(), rad = f32();
+const kids = Array.from({ length: COUNT }, () => []), users = new Map(), counts = {};
+N.forEach((n, i) => {
+  const t = T[n[2]]; kind[i] = n[0]; par[i] = n[1]; home[i] = n[2]; goes[i] = n[7];
+  bx[i] = t[2] + n[8]; by[i] = t[3] + n[9]; mx[i] = t[5] + n[10]; my[i] = t[6] + n[11]; ang[i] = Math.atan2(n[9], n[8]); rad[i] = Math.hypot(n[8], n[9]);
+  if (n[1] >= 0) kids[n[1]].push(i);
+  if (n[7] >= 0) { if (!users.has(n[7])) users.set(n[7], []); users.get(n[7]).push(i); }
+  counts[K[n[0]]] = (counts[K[n[0]]] || 0) + 1;
+});
+const inHome = new Int32Array(T.length); for (const t of home) inHome[t]++;
+const HUE = ['#ff5fa2', '#4fe3e0', '#ff6a3d', '#5b7cff', '#c77dff', '#ffd23f', '#3ddc84', '#a8e05f'], tint = M.map((_, i) => HUE[i] || '#7f9cff'); // wires take the colour of the file they leave
+const wires = []; for (let i = 0; i < COUNT; i++) if (goes[i] >= 0 && home[goes[i]] !== home[i]) wires.push(i);
+const num = (n) => n.toLocaleString('en');
+$('stats').textContent = `${num(COUNT)} nodes, ${num(counts.if || 0)} questions, ${T.length} routines, ${num(wires.length)} wires. Read from the code ${D.made}.`;
+
+const base = $('base'), over = $('over'), g = base.getContext('2d'), o = over.getContext('2d'), cam = { x: 0, y: 0, z: 0.01 }, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W = 0, H = 0, dpr = 1, mix = 0, want = 0, dirty = true, showWires = true, only = -1, hover = -1, sel = -1, fly = null, lit = null, follow = false;
+const ease = (t) => (t < .5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
+function place() { const e = ease(mix); for (let i = 0; i < COUNT; i++) { X[i] = bx[i] + (mx[i] - bx[i]) * e; Y[i] = by[i] + (my[i] - by[i]) * e; } dirty = true; }
+function topBox(t) {
+  if (!want) { const [, , x, y, r] = T[t]; return [x - r, y - r, x + r, y + r]; }
+  let a = 1e9, b = 1e9, c = -1e9, d = -1e9; for (let i = T[t][0]; i < COUNT && home[i] === t; i++) { a = Math.min(a, mx[i]); b = Math.min(b, my[i]); c = Math.max(c, mx[i] + 380); d = Math.max(d, my[i]); }
+  return [a - 60, b - 60, c, d + 60];
+}
+const modBox = (m) => (want ? [m.mx, m.my - 900, m.mx + m.mw, m.my + m.mh] : [m.x - m.r, m.y - m.r, m.x + m.r, m.y + m.r]);
+const join = (l) => l.reduce((a, b) => [Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.max(a[2], b[2]), Math.max(a[3], b[3])]);
+function to(x, y, z, ms = 900) { z = Math.max(0.003, Math.min(3, z)); if (!ms || calm) { Object.assign(cam, { x, y, z }); dirty = true; fly = null; } else fly = { x0: cam.x, y0: cam.y, z0: cam.z, x, y, z, t0: performance.now(), ms }; }
+function toBox(b, ms = 900, pad = 0.92) { to((b[0] + b[2]) / 2, (b[1] + b[3]) / 2, Math.min(W / (b[2] - b[0]), (H - 60) / (b[3] - b[1])) * pad, ms); }
+const toAll = (ms) => toBox(join(M.map(modBox)), ms, 0.98);
+const toNode = (i) => { const x = want ? mx[i] + 150 : bx[i] + Math.cos(ang[i]) * 120, y = want ? my[i] : by[i] + Math.sin(ang[i]) * 120; to(x + (W > 860 ? 150 : 0), y, Math.max(cam.z, 1.05), 1100); };
+
+const sx = (x) => (x - cam.x) * cam.z + W / 2, sy = (y) => (y - cam.y) * cam.z + H / 2;
+function edge(c, i, p) { // parent to child, in screen units
+  const x1 = sx(X[p]), y1 = sy(Y[p]), x2 = sx(X[i]), y2 = sy(Y[i]); c.moveTo(x1, y1);
+  if (mix > 0 && mix < 1) c.lineTo(x2, y2);
+  else if (mix) { const m = (x1 + x2) / 2; c.bezierCurveTo(m, y1, m, y2, x2, y2); }
+  else { const t = T[home[i]], r = (rad[p] + rad[i]) / 2, a = rad[p] < 1 ? ang[i] : ang[p]; c.bezierCurveTo(sx(t[2] + Math.cos(a) * r), sy(t[3] + Math.sin(a) * r), sx(t[2] + Math.cos(ang[i]) * r), sy(t[3] + Math.sin(ang[i]) * r), x2, y2); }
+}
+const bend = (x1, y1, x2, y2) => [(x1 + x2) / 2 + (y2 - y1) * .18, (y1 + y2) / 2 - (x2 - x1) * .18];
+function wire(c, i, j = goes[i]) { const [q, r] = bend(X[i], Y[i], X[j], Y[j]); c.moveTo(sx(X[i]), sy(Y[i])); c.quadraticCurveTo(sx(q), sy(r), sx(X[j]), sy(Y[j])); }
+const short = (i, n) => { const s = str(N[i][4]); return s.length > n ? s.slice(0, n - 1) + '…' : s; };
+const label = (i) => { const k = K[kind[i]]; return k === 'if' ? short(i, 44) + '?' : k === 'stop' ? 'give up: ' + short(i, 36) : k === 'call' ? '→ ' + str(N[goes[i]][4]).slice(0, 40) : short(i, 46); };
+
+function draw() {
+  g.setTransform(dpr, 0, 0, dpr, 0, 0); g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; g.fillStyle = '#13151a'; g.fillRect(0, 0, W, H);
+  const z = cam.z, x0 = cam.x - W / 2 / z, x1 = cam.x + W / 2 / z, y0 = cam.y - H / 2 / z, y1 = cam.y + H / 2 / z, near = z > 0.55 && (mix === 0 || mix === 1);
+  let s = 60; while (s * z < 26) s *= 4; // the canvas's dots
+  g.fillStyle = '#262a33'; for (let x = Math.floor(x0 / s) * s; x < x1; x += s) for (let y = Math.floor(y0 / s) * s; y < y1; y += s) g.fillRect(sx(x), sy(y), 1.5, 1.5);
+  g.globalCompositeOperation = 'lighter';
+  if (showWires) { g.lineWidth = z < .05 ? .8 : 1; g.globalAlpha = Math.max(.09, .2 - z * .4) * (only >= 0 && K[only] !== 'call' ? .25 : 1); // one by one, so that they add up to light where many run together
+    for (const i of wires) { const j = goes[i], q = Math.hypot(X[i] - X[j], Y[i] - Y[j]) * .2; if (Math.min(X[i], X[j]) - q > x1 || Math.max(X[i], X[j]) + q < x0 || Math.min(Y[i], Y[j]) - q > y1 || Math.max(Y[i], Y[j]) + q < y0) continue; g.strokeStyle = tint[T[home[i]][1]]; g.beginPath(); wire(g, i); g.stroke(); } }
+  const vis = [], pad = 420, see = new Uint8Array(COUNT); for (let i = 0; i < COUNT; i++) if (X[i] > x0 - pad && X[i] < x1 + pad && Y[i] > y0 - pad && Y[i] < y1 + pad) { see[i] = 1; vis.push(i); }
+  const paths = K.map(() => null), lines = vis.length < COUNT ? vis.concat(vis.flatMap((i) => kids[i].filter((c) => !see[c]))) : vis;
+  for (const i of lines) if (par[i] >= 0) edge(paths[kind[i]] ||= new Path2D(), i, par[i]);
+  g.lineWidth = Math.max(.55, Math.min(2.2, z * 2)); paths.forEach((p, k) => { if (!p) return; g.globalAlpha = Math.min(1, (only < 0 ? 1 : only === k ? 1.8 : .1) * Math.min(.62, .5 + z * .3)); g.strokeStyle = COLOR[K[k]]; g.stroke(p); });
+  g.globalCompositeOperation = 'source-over';
+  const r = Math.max(.9, Math.min(6, z * 6));
+  for (let k = 0; k < K.length; k++) {
+    g.fillStyle = COLOR[K[k]]; g.globalAlpha = only < 0 || only === k ? 1 : .15; g.beginPath(); const q = only === k ? Math.max(1.8, r) : r;
+    for (const i of vis) if (kind[i] === k) { const x = sx(X[i]), y = sy(Y[i]); if (q < 1.6) g.rect(x - q, y - q, q * 2, q * 2); else { g.moveTo(x + q, y); g.arc(x, y, q, 0, TAU); } }
+    g.fill();
+  }
+  g.globalAlpha = 1; if (near) for (const i of vis) if (par[i] >= 0 || mix === 1) write(g, i, only < 0 || only === kind[i] ? 1 : .3);
+  g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round'; // routine names, then file names from afar
+  if (mix === 0) for (let t = 0; t < T.length; t++) { const [i, , x, y, R] = T[t], q = R * z, px = sx(x), py = sy(y); if ((q < 34 && !(inHome[t] > 150 && q > 20)) || px < -200 || px > W + 200 || py < -40 || py > H + 40) continue; title(str(N[i][4]), px, py - (z > .3 ? 26 : 0), Math.max(11, Math.min(26, q * .13)), 'IBM Plex Sans'); }
+  const far = Math.max(0, Math.min(1, (.05 - z) / .03));
+  if (far > 0) { g.globalAlpha = far; for (const m of M) { const b = modBox(m), q = Math.min((b[2] - b[0]) * z * .13, 34); if (q >= 8) title(m.t, sx((b[0] + b[2]) / 2), want ? sy(b[1]) + q * .4 : sy((b[1] + b[3]) / 2), q, 'Pixelify Sans'); } g.globalAlpha = 1; }
+}
+function title(s, x, y, size, face) { g.font = `600 ${size}px "${face}", sans-serif`; g.lineWidth = size * .32; g.strokeStyle = 'rgba(13,15,19,.82)'; g.strokeText(s, x, y); g.fillStyle = '#fff'; g.fillText(s, x, y); }
+function write(c, i, alpha = 1) {
+  const k = K[kind[i]], s = label(i); c.save(); c.globalAlpha = alpha; c.translate(sx(X[i]), sy(Y[i])); c.scale(cam.z, cam.z); c.font = `${/^(fn|step|tool)$/.test(k) ? 600 : 400} 11px "IBM Plex Sans", sans-serif`; c.textBaseline = 'middle';
+  if (mix === 1) { const w = c.measureText(s).width + 20; c.fillStyle = '#1e2128'; c.strokeStyle = COLOR[k]; c.lineWidth = 1.2; c.beginPath(); c.roundRect(0, -11, w, 22, k === 'if' ? 11 : 4); c.fill(); c.stroke(); c.textAlign = 'left'; c.fillStyle = k === 'return' ? '#aab3bf' : '#e9ebf0'; c.fillText(s, 10, .5); }
+  else { const left = Math.cos(ang[i]) < 0, x = left ? -10 : 10; c.rotate(ang[i] + (left ? Math.PI : 0)); c.textAlign = left ? 'right' : 'left'; c.lineWidth = 3.5; c.lineJoin = 'round'; c.strokeStyle = '#13151a'; c.strokeText(s, x, 0); c.fillStyle = COLOR[k]; c.fillText(s, x, 0); }
+  c.restore();
+}
+
+// ---- the moving layer: pulses along the wires, what is pointed at, the replay ----
+const some = () => wires[Math.random() * wires.length | 0], pulses = Array.from({ length: calm || !wires.length ? 0 : 260 }, () => ({ w: some(), t: Math.random(), v: .12 + Math.random() * .35 }));
+const pathOf = (i) => { const l = []; for (let q = i; q >= 0; q = par[q]) l.push(q); return l.reverse(); };
+function glow(l, col, w) { o.strokeStyle = col; o.lineCap = 'round'; for (const [a, b] of [[w * 3, .22], [w, 1]]) { o.lineWidth = a; o.globalAlpha = b; o.beginPath(); for (const i of l) if (par[i] >= 0) edge(o, i, par[i]); o.stroke(); } o.globalAlpha = 1; }
+function flare(t, col, a) { o.globalAlpha = Math.max(0, Math.min(1, a)); o.strokeStyle = col; o.lineWidth = Math.max(1.2, cam.z * 2); o.beginPath(); for (let i = T[t][0] + 1; i < COUNT && home[i] === t; i++) edge(o, i, par[i]); o.stroke(); o.globalAlpha = 1; }
+function drawOver(now, dt) {
+  o.setTransform(dpr, 0, 0, dpr, 0, 0); o.clearRect(0, 0, W, H);
+  if (showWires && (mix === 0 || mix === 1)) {
+    o.fillStyle = '#ffffff'; o.globalAlpha = .85;
+    for (const p of pulses) { p.t += p.v * dt; if (p.t >= 1) { p.t = 0; p.w = some(); } const i = p.w, j = goes[i], [q, r] = bend(X[i], Y[i], X[j], Y[j]), t = p.t, u = 1 - t, x = sx(u * u * X[i] + 2 * u * t * q + t * t * X[j]), y = sy(u * u * Y[i] + 2 * u * t * r + t * t * Y[j]); if (x > 0 && x < W && y > 0 && y < H) o.fillRect(x - 1.2, y - 1.2, 2.4, 2.4); }
+    o.globalAlpha = 1;
+  }
+  if (lit) {
+    const a = Math.min(1, (now - lit.t0) / 900), l = lit.path, end = l[l.length - 1], col = lit.ok === 0 ? '#ff7a4a' : '#4fe3e0';
+    if (lit.to >= 0 && a > .45) { flare(home[lit.to], col, (a - .45) * 1.1 + (calm ? 0 : Math.sin(now / 240) * .18)); if (l.length) { o.strokeStyle = col; o.lineWidth = 3; o.beginPath(); wire(o, end, lit.to); o.stroke(); } }
+    if (l.length) { glow(l.slice(0, Math.max(2, Math.ceil(l.length * Math.min(1, a * 1.6)))), '#ffffff', 2.6); if (a > .5) tag(end, label(end), col); }
+  }
+  if (sel >= 0) { glow(pathOf(sel), '#ffffff', 2); o.strokeStyle = '#4fe3e0'; o.lineWidth = 1.6; o.beginPath(); if (goes[sel] >= 0) wire(o, sel); for (const u of users.get(sel) || []) wire(o, u); o.stroke(); o.lineWidth = 2; o.beginPath(); o.arc(sx(X[sel]), sy(Y[sel]), Math.max(7, cam.z * 11), 0, TAU); o.stroke(); }
+  if (hover >= 0 && hover !== sel) { glow(pathOf(hover), COLOR[K[kind[hover]]], 1.6); if (cam.z <= .55) tag(hover, (par[hover] < 0 ? '' : str(N[T[home[hover]][0]][4]) + ': ') + label(hover), COLOR[K[kind[hover]]]); }
+}
+function tag(i, s, col) { o.font = '500 13px "IBM Plex Sans", sans-serif'; const w = o.measureText(s).width + 16, x = Math.max(6, Math.min(W - w - 6, sx(X[i]) + 12)), y = Math.max(20, sy(Y[i]) - 18); o.fillStyle = '#1e2128'; o.strokeStyle = col; o.lineWidth = 1; o.beginPath(); o.roundRect(x, y - 13, w, 26, 4); o.fill(); o.stroke(); o.fillStyle = '#e9ebf0'; o.textBaseline = 'middle'; o.textAlign = 'left'; o.fillText(s, x + 8, y); }
+let last = performance.now(); const drawn = { x: 0, y: 0, z: 1, at: -1e9, cost: 0 };
+function frame(now) {
+  const dt = Math.max(0, Math.min(.05, (now - last) / 1000)); last = now;
+  if (fly) { const t = Math.max(0, Math.min(1, (now - fly.t0) / fly.ms)), e = ease(t), z = fly.z0 * (fly.z / fly.z0) ** e, k = Math.abs(fly.z / fly.z0 - 1) < 1e-3 ? e : (1 / fly.z0 - 1 / z) / (1 / fly.z0 - 1 / fly.z); cam.z = z; cam.x = fly.x0 + (fly.x - fly.x0) * k; cam.y = fly.y0 + (fly.y - fly.y0) * k; dirty = true; if (t >= 1) fly = null; }
+  if (mix !== want) { mix = calm ? want : Math.max(0, Math.min(1, mix + (want ? 1 : -1) * dt / 1.4)); place(); }
+  // Between full drawings the last picture is slid and scaled, so dragging stays smooth on a slow machine.
+  if (dirty) {
+    if (now - drawn.at > drawn.cost * 1.6 || (mix > 0 && mix < 1)) { const q = performance.now(); dirty = false; draw(); base.style.transform = ''; Object.assign(drawn, { x: cam.x, y: cam.y, z: cam.z, at: now, cost: performance.now() - q }); }
+    else base.style.transform = `translate(${(drawn.x - cam.x) * cam.z}px, ${(drawn.y - cam.y) * cam.z}px) scale(${cam.z / drawn.z})`;
+  }
+  drawOver(now, dt); requestAnimationFrame(frame);
+}
+
+// ---- hands on ----
+function at(px, py) {
+  const x = (px - W / 2) / cam.z + cam.x, y = (py - H / 2) / cam.z + cam.y, near = cam.z > .55, lim = 12 / cam.z; let best = -1, bd = lim;
+  for (let i = 0; i < COUNT; i++) {
+    const dx = x - X[i], dy = y - Y[i]; if (Math.abs(dx) > 300 + lim || Math.abs(dy) > 300 + lim) continue; let d = Math.hypot(dx, dy);
+    if (near && want) { if (dx >= 0 && dx < 290 && Math.abs(dy) < 11) d = Math.min(d, 3 + dx * .001); }
+    else if (near && rad[i] > 1) { const c = Math.cos(ang[i]), s = Math.sin(ang[i]), a = dx * c + dy * s, q = Math.abs(dy * c - dx * s); if (a > 0 && a < 250 && q < 8) d = Math.min(d, 2 + q); }
+    if (d < bd) { bd = d; best = i; }
+  }
+  return best;
+}
+const fingers = new Map(); let moved = 0, pinch = 0;
+function zoom(px, py, k) { const z = Math.max(.003, Math.min(3, cam.z * k)), x = (px - W / 2) / cam.z + cam.x, y = (py - H / 2) / cam.z + cam.y; cam.x = x - (px - W / 2) / z; cam.y = y - (py - H / 2) / z; cam.z = z; dirty = true; }
+over.addEventListener('pointerdown', (e) => { over.setPointerCapture(e.pointerId); fingers.set(e.pointerId, [e.offsetX, e.offsetY]); moved = 0; pinch = 0; fly = null; follow = false; over.classList.add('drag'); $('hits').style.display = 'none'; });
+over.addEventListener('pointermove', (e) => {
+  const f = fingers.get(e.pointerId); if (!f) { hover = at(e.offsetX, e.offsetY); over.classList.toggle('hit', hover >= 0); return; }
+  const dx = e.offsetX - f[0], dy = e.offsetY - f[1]; f[0] = e.offsetX; f[1] = e.offsetY; moved += Math.abs(dx) + Math.abs(dy); cam.x -= dx / cam.z / fingers.size; cam.y -= dy / cam.z / fingers.size;
+  if (fingers.size === 2) { const [a, b] = [...fingers.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pinch) zoom((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, d / pinch); pinch = d; }
+  dirty = true;
+});
+const up = (e) => { if (fingers.delete(e.pointerId) && !fingers.size) { over.classList.remove('drag'); if (e.type === 'pointerup' && moved < 5) { const h = at(e.offsetX, e.offsetY); if (h >= 0) details(h); else shut(); } } pinch = 0; };
+over.addEventListener('pointerup', up); over.addEventListener('pointercancel', up); over.addEventListener('pointerleave', () => { hover = -1; });
+over.addEventListener('wheel', (e) => { e.preventDefault(); fly = null; follow = false; zoom(e.offsetX, e.offsetY, Math.exp(-e.deltaY * (e.deltaMode ? .05 : .0016))); }, { passive: false });
+over.addEventListener('dblclick', (e) => { const h = at(e.offsetX, e.offsetY); if (h >= 0) toBox(topBox(home[h])); });
+over.addEventListener('keydown', (e) => { const s = 80 / cam.z, k = { ArrowLeft: [-s, 0], ArrowRight: [s, 0], ArrowUp: [0, -s], ArrowDown: [0, s] }[e.key]; if (k) { cam.x += k[0]; cam.y += k[1]; dirty = true; e.preventDefault(); } if (e.key === '+' || e.key === '=') zoom(W / 2, H / 2, 1.3); if (e.key === '-') zoom(W / 2, H / 2, 1 / 1.3); if (e.key === 'Escape') shut(); });
+
+// ---- details ----
+const el = (t, s, c) => { const e = document.createElement(t); if (s !== undefined) e.textContent = s; if (c) e.className = c; return e; };
+function list(p, head, ids) { if (!ids.length) return; p.append(el('h2', head)); const l = el('ol'); for (const i of ids) { const li = el('li'), b = el('button', label(i)); b.style.setProperty('--c', COLOR[K[kind[i]]]); b.onclick = () => { details(i); toNode(i); }; li.append(b); l.append(li); } p.append(l); }
+function details(i) {
+  sel = i; const p = $('panel'), n = N[i], k = K[kind[i]], m = M[T[n[2]][1]], x = el('button', '×'), chip = el('span', WORD[k], 'chip'); p.replaceChildren(); p.scrollTop = 0;
+  x.id = 'shut'; x.setAttribute('aria-label', 'Close details'); x.onclick = shut; chip.style.background = COLOR[k]; p.append(x, chip, el('span', `${m.f.split('/').pop()}:${n[3]}`, 'where'), el('pre', str(n[4]) + (k === 'if' ? ' ?' : '')));
+  if (n[5] >= 0) p.append(el('h2', k === 'step' ? 'Reason it gives' : 'What it is for'), el('p', str(n[5])));
+  if (n[6] >= 0) p.append(el('h2', 'Note in the code'), el('p', str(n[6])));
+  const s = D.stat[i]; if (s && s[0]) p.append(el('h2', 'So far'), el('p', `Ran ${num(s[0])} times and worked ${Math.round(s[1] / s[0] * 100)}% of the time. ${(s[2] / 60).toFixed(1)} hours in all.`));
+  if (goes[i] >= 0) list(p, 'Goes to', [goes[i]]);
+  list(p, 'How it gets here', pathOf(i).slice(0, -1)); list(p, 'Then', kids[i].slice(0, 30)); const u = users.get(i) || []; list(p, `Used from ${u.length} place${u.length === 1 ? '' : 's'}`, u.slice(0, 25).map((q) => T[home[q]][0]).filter((q, j, l) => l.indexOf(q) === j));
+  p.classList.add('open');
+}
+function shut() { sel = -1; $('panel').classList.remove('open'); }
+
+// ---- controls ----
+$('lay').onclick = () => { want = want ? 0 : 1; $('lay').textContent = want ? 'Bursts' : 'Mind map'; hover = -1; if (sel >= 0) toNode(sel); else toAll(1400); };
+$('wire').onclick = () => { showWires = !showWires; $('wire').setAttribute('aria-pressed', showWires); dirty = true; };
+$('all').onclick = () => { follow = false; toAll(); };
+for (const k of ['fn', 'if', 'else', 'loop', 'step', 'tool', 'call', 'do', 'return', 'stop', 'catch', 'timer']) {
+  if (!counts[k]) continue; const b = el('button'), i = el('i'), v = K.indexOf(k); i.style.background = COLOR[k]; b.append(i, WORD[k], el('span', num(counts[k]))); b.setAttribute('aria-pressed', 'false');
+  b.onclick = () => { only = only === v ? -1 : v; for (const q of $('legend').children) q.setAttribute('aria-pressed', q === b && only >= 0); dirty = true; }; $('legend').append(b);
+}
+$('find').oninput = () => {
+  const q = $('find').value.trim().toLowerCase(), l = $('hits'), f = []; l.replaceChildren(); if (q.length < 2) { l.style.display = 'none'; return; }
+  for (let i = 0; i < COUNT; i++) { const p = str(N[i][4]).toLowerCase().indexOf(q); if (p >= 0) f.push([i, (kind[i] ? 100 : 0) + p]); else if (str(N[i][6]).toLowerCase().includes(q) || str(N[i][5]).toLowerCase().includes(q)) f.push([i, 900]); }
+  f.sort((a, b) => a[1] - b[1]);
+  for (const [i] of f.slice(0, 40)) { const li = el('li'), b = el('button', label(i)); b.append(el('small', `${WORD[K[kind[i]]]} in ${str(N[T[home[i]][0]][4])}, ${M[T[home[i]][1]].t}`)); b.onclick = () => { l.style.display = 'none'; follow = false; details(i); toNode(i); }; li.append(b); l.append(li); }
+  if (!f.length) l.append(el('li', 'Nothing in the code matches that.', 'none')); l.style.display = 'block';
+};
+$('find').onkeydown = (e) => { if (e.key === 'Enter') $('hits').querySelector('button')?.click(); if (e.key === 'Escape') $('hits').style.display = 'none'; };
+
+// ---- replay of the runner's log ----
+const TR = D.trail; let turn = -1, timer = 0;
+const reaches = (i) => { let f = -1; const w = (q) => { if (goes[q] >= 0 && par[goes[q]] < 0 && (f < 0 || inHome[home[goes[q]]] > inHome[home[f]])) f = goes[q]; kids[q].forEach(w); }; if (i >= 0) w(i); return f; };
+function show(k) {
+  turn = k; const r = TR[k], t = reaches(r.tool), n = $('now'); lit = { path: r.n >= 0 ? pathOf(r.n) : [], to: t, ok: r.ok, t0: performance.now() }; [...$('ticks').children].forEach((b, i) => b.classList.toggle('on', i === k));
+  n.replaceChildren(el('em', r.at + ' '), el('b', r.name + (r.args && r.args !== '{}' ? ' ' + r.args : '')), r.why ? ' because: ' + r.why + '. ' : ' ', el('em', r.died ? 'Died: ' + r.died : r.res ? `${r.ok ? 'Worked' : 'Failed'} after ${r.s}s: ${r.res}` : '')); n.title = n.textContent;
+  if (follow) { const l = []; if (r.n >= 0) l.push(topBox(home[r.n])); if (t >= 0) l.push(topBox(home[t])); if (l.length) toBox(join(l), 1000, .74); }
+}
+function halt() { clearInterval(timer); timer = 0; $('go').textContent = 'Replay'; }
+$('go').onclick = () => { if (timer) return halt(); if (!TR.length) return; follow = true; shut(); $('go').textContent = 'Pause'; show(turn < 0 || turn >= TR.length - 1 ? 0 : turn + 1); timer = setInterval(() => (turn >= TR.length - 1 ? halt() : show(turn + 1)), 2800); };
+TR.forEach((r, i) => { const b = el('button', undefined, r.died ? 'dead' : r.ok === 0 ? 'bad' : ''); b.title = `${r.at} ${r.name}${r.died ? ', died' : ''}`; b.setAttribute('aria-label', b.title); b.onclick = () => { halt(); follow = true; show(i); }; $('ticks').append(b); });
+$('now').append(TR.length ? `Watch ${D.runner}'s last ${TR.length} decisions light up the map (${TR[0].at} to ${TR[TR.length - 1].at} UTC).` : 'No log to replay.');
+
+let first = true;
+const size = () => { const r = $('app').getBoundingClientRect(); W = r.width; H = r.height; dpr = Math.min(2, devicePixelRatio || 1); for (const c of [base, over]) { c.width = W * dpr; c.height = H * dpr; } dirty = true; if (first && W && H) { first = false; toAll(0); } };
+new ResizeObserver(size).observe($('app')); place(); size(); document.fonts?.ready.then(() => { dirty = true; });
+{ const q = new URLSearchParams(location.hash.slice(1)); if (q.has('map')) { want = mix = 1; $('lay').textContent = 'Bursts'; place(); toAll(0); } if (q.has('step') && TR.length) { follow = true; show(Math.min(TR.length - 1, +q.get('step'))); lit.t0 -= 2000; if (fly) to(fly.x, fly.y, fly.z, 0); } if (q.has('at')) { const i = N.findIndex((n) => str(n[4]) === q.get('at')); if (i >= 0) { details(i); to(want ? mx[i] + 500 : bx[i], want ? my[i] : by[i], +q.get('z') || .8, 0); } } }
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

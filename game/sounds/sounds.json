@@ -1,0 +1,1588 @@
+{
+  "step.stone": [
+    {
+      "sheet": 1,
+      "from": 16.3,
+      "to": 16.57
+    },
+    {
+      "sheet": 1,
+      "from": 16.82,
+      "to": 17.0
+    },
+    {
+      "sheet": 1,
+      "from": 17.25,
+      "to": 17.43
+    }
+  ],
+  "dig.stone": [
+    {
+      "sheet": 1,
+      "from": 17.68,
+      "to": 17.72
+    },
+    {
+      "sheet": 1,
+      "from": 17.97,
+      "to": 18.03
+    },
+    {
+      "sheet": 1,
+      "from": 18.28,
+      "to": 18.32
+    }
+  ],
+  "break.stone": [
+    {
+      "sheet": 1,
+      "from": 18.57,
+      "to": 18.78
+    },
+    {
+      "sheet": 1,
+      "from": 19.03,
+      "to": 19.29
+    }
+  ],
+  "place.stone": [
+    {
+      "sheet": 1,
+      "from": 19.54,
+      "to": 19.6
+    },
+    {
+      "sheet": 1,
+      "from": 19.85,
+      "to": 19.89
+    }
+  ],
+  "step.wood": [
+    {
+      "sheet": 1,
+      "from": 20.14,
+      "to": 20.25
+    },
+    {
+      "sheet": 1,
+      "from": 20.5,
+      "to": 20.58
+    }
+  ],
+  "dig.wood": [
+    {
+      "sheet": 1,
+      "from": 20.83,
+      "to": 21.09
+    },
+    {
+      "sheet": 1,
+      "from": 21.34,
+      "to": 21.53
+    },
+    {
+      "sheet": 1,
+      "from": 21.78,
+      "to": 22.03
+    }
+  ],
+  "break.wood": [
+    {
+      "sheet": 1,
+      "from": 18.57,
+      "to": 18.78
+    },
+    {
+      "sheet": 1,
+      "from": 19.03,
+      "to": 19.29
+    }
+  ],
+  "place.wood": [
+    {
+      "sheet": 1,
+      "from": 19.54,
+      "to": 19.6
+    },
+    {
+      "sheet": 1,
+      "from": 19.85,
+      "to": 19.89
+    }
+  ],
+  "step.grass": [
+    {
+      "sheet": 1,
+      "from": 22.28,
+      "to": 22.94
+    },
+    {
+      "sheet": 1,
+      "from": 23.19,
+      "to": 23.82
+    },
+    {
+      "sheet": 1,
+      "from": 24.07,
+      "to": 24.7
+    }
+  ],
+  "dig.grass": [
+    {
+      "sheet": 1,
+      "from": 24.95,
+      "to": 25.27
+    },
+    {
+      "sheet": 1,
+      "from": 25.52,
+      "to": 25.8
+    }
+  ],
+  "break.grass": [
+    {
+      "sheet": 1,
+      "from": 22.28,
+      "to": 22.94
+    },
+    {
+      "sheet": 1,
+      "from": 18.57,
+      "to": 18.78
+    }
+  ],
+  "place.grass": [
+    {
+      "sheet": 1,
+      "from": 26.05,
+      "to": 26.26
+    },
+    {
+      "sheet": 1,
+      "from": 26.51,
+      "to": 26.71
+    }
+  ],
+  "step.gravel": [
+    {
+      "sheet": 1,
+      "from": 26.96,
+      "to": 27.23
+    },
+    {
+      "sheet": 1,
+      "from": 27.48,
+      "to": 27.99
+    },
+    {
+      "sheet": 1,
+      "from": 28.24,
+      "to": 28.54
+    },
+    {
+      "sheet": 1,
+      "from": 28.79,
+      "to": 29.15
+    }
+  ],
+  "dig.gravel": [
+    {
+      "sheet": 1,
+      "from": 29.4,
+      "to": 29.63
+    },
+    {
+      "sheet": 1,
+      "from": 29.88,
+      "to": 30.13
+    }
+  ],
+  "break.gravel": [
+    {
+      "sheet": 1,
+      "from": 30.38,
+      "to": 30.64
+    },
+    {
+      "sheet": 1,
+      "from": 30.89,
+      "to": 31.16
+    }
+  ],
+  "place.gravel": [
+    {
+      "sheet": 1,
+      "from": 26.05,
+      "to": 26.26
+    },
+    {
+      "sheet": 1,
+      "from": 26.51,
+      "to": 26.71
+    }
+  ],
+  "step.sand": [
+    {
+      "sheet": 1,
+      "from": 31.41,
+      "to": 31.69
+    },
+    {
+      "sheet": 1,
+      "from": 31.94,
+      "to": 32.21
+    },
+    {
+      "sheet": 1,
+      "from": 32.46,
+      "to": 32.73
+    }
+  ],
+  "dig.sand": [
+    {
+      "sheet": 1,
+      "from": 24.95,
+      "to": 25.27
+    },
+    {
+      "sheet": 1,
+      "from": 31.41,
+      "to": 31.69
+    }
+  ],
+  "break.sand": [
+    {
+      "sheet": 1,
+      "from": 31.94,
+      "to": 32.21
+    },
+    {
+      "sheet": 1,
+      "from": 32.46,
+      "to": 32.73
+    }
+  ],
+  "place.sand": [
+    {
+      "sheet": 1,
+      "from": 26.05,
+      "to": 26.26
+    },
+    {
+      "sheet": 1,
+      "from": 26.51,
+      "to": 26.71
+    }
+  ],
+  "step.snow": [
+    {
+      "sheet": 1,
+      "from": 32.98,
+      "to": 33.24
+    },
+    {
+      "sheet": 1,
+      "from": 33.49,
+      "to": 33.86
+    },
+    {
+      "sheet": 1,
+      "from": 34.11,
+      "to": 34.43
+    },
+    {
+      "sheet": 1,
+      "from": 34.68,
+      "to": 34.94
+    }
+  ],
+  "dig.snow": [
+    {
+      "sheet": 1,
+      "from": 32.98,
+      "to": 33.24
+    },
+    {
+      "sheet": 1,
+      "from": 35.19,
+      "to": 35.5
+    }
+  ],
+  "break.snow": [
+    {
+      "sheet": 1,
+      "from": 33.49,
+      "to": 33.86
+    },
+    {
+      "sheet": 1,
+      "from": 34.11,
+      "to": 34.43
+    }
+  ],
+  "place.snow": [
+    {
+      "sheet": 1,
+      "from": 26.05,
+      "to": 26.26
+    },
+    {
+      "sheet": 1,
+      "from": 26.51,
+      "to": 26.71
+    }
+  ],
+  "step.wool": [
+    {
+      "sheet": 1,
+      "from": 35.75,
+      "to": 36.16
+    },
+    {
+      "sheet": 1,
+      "from": 36.41,
+      "to": 36.84
+    },
+    {
+      "sheet": 1,
+      "from": 37.09,
+      "to": 37.47
+    },
+    {
+      "sheet": 1,
+      "from": 37.72,
+      "to": 38.05
+    }
+  ],
+  "dig.wool": [
+    {
+      "sheet": 1,
+      "from": 35.75,
+      "to": 36.16
+    },
+    {
+      "sheet": 1,
+      "from": 36.41,
+      "to": 36.84
+    }
+  ],
+  "break.wool": [
+    {
+      "sheet": 1,
+      "from": 37.09,
+      "to": 37.47
+    },
+    {
+      "sheet": 1,
+      "from": 37.72,
+      "to": 38.05
+    }
+  ],
+  "place.wool": [
+    {
+      "sheet": 1,
+      "from": 35.75,
+      "to": 36.16
+    },
+    {
+      "sheet": 1,
+      "from": 37.09,
+      "to": 37.47
+    }
+  ],
+  "step.glass": [
+    {
+      "sheet": 1,
+      "from": 38.3,
+      "to": 38.5
+    },
+    {
+      "sheet": 1,
+      "from": 38.75,
+      "to": 38.93
+    }
+  ],
+  "dig.glass": [
+    {
+      "sheet": 1,
+      "from": 17.68,
+      "to": 17.72
+    },
+    {
+      "sheet": 1,
+      "from": 17.97,
+      "to": 18.03
+    },
+    {
+      "sheet": 1,
+      "from": 18.28,
+      "to": 18.32
+    }
+  ],
+  "break.glass": [
+    {
+      "sheet": 1,
+      "from": 39.18,
+      "to": 39.61
+    },
+    {
+      "sheet": 1,
+      "from": 39.86,
+      "to": 40.58
+    }
+  ],
+  "place.glass": [
+    {
+      "sheet": 1,
+      "from": 19.54,
+      "to": 19.6
+    },
+    {
+      "sheet": 1,
+      "from": 19.85,
+      "to": 19.89
+    }
+  ],
+  "step.metal": [
+    {
+      "sheet": 1,
+      "from": 40.83,
+      "to": 41.07
+    },
+    {
+      "sheet": 1,
+      "from": 41.32,
+      "to": 41.49
+    },
+    {
+      "sheet": 1,
+      "from": 41.74,
+      "to": 41.96
+    }
+  ],
+  "dig.metal": [
+    {
+      "sheet": 1,
+      "from": 42.21,
+      "to": 42.37
+    },
+    {
+      "sheet": 1,
+      "from": 40.83,
+      "to": 41.07
+    }
+  ],
+  "break.metal": [
+    {
+      "sheet": 1,
+      "from": 42.62,
+      "to": 42.84
+    },
+    {
+      "sheet": 1,
+      "from": 43.09,
+      "to": 43.59
+    }
+  ],
+  "place.metal": [
+    {
+      "sheet": 1,
+      "from": 43.84,
+      "to": 44.06
+    },
+    {
+      "sheet": 1,
+      "from": 44.31,
+      "to": 44.81
+    }
+  ],
+  "step.dirt": [
+    {
+      "sheet": 1,
+      "from": 45.06,
+      "to": 45.54
+    },
+    {
+      "sheet": 1,
+      "from": 45.79,
+      "to": 46.33
+    }
+  ],
+  "dig.dirt": [
+    {
+      "sheet": 1,
+      "from": 24.95,
+      "to": 25.27
+    },
+    {
+      "sheet": 1,
+      "from": 46.58,
+      "to": 46.69
+    }
+  ],
+  "break.dirt": [
+    {
+      "sheet": 1,
+      "from": 18.57,
+      "to": 18.78
+    },
+    {
+      "sheet": 1,
+      "from": 19.03,
+      "to": 19.29
+    }
+  ],
+  "place.dirt": [
+    {
+      "sheet": 1,
+      "from": 26.05,
+      "to": 26.26
+    },
+    {
+      "sheet": 1,
+      "from": 26.51,
+      "to": 26.71
+    }
+  ],
+  "step.leaves": [
+    {
+      "sheet": 1,
+      "from": 22.28,
+      "to": 22.94
+    },
+    {
+      "sheet": 1,
+      "from": 23.19,
+      "to": 23.82
+    },
+    {
+      "sheet": 1,
+      "from": 24.07,
+      "to": 24.7
+    }
+  ],
+  "dig.leaves": [
+    {
+      "sheet": 1,
+      "from": 25.52,
+      "to": 25.8
+    },
+    {
+      "sheet": 1,
+      "from": 23.19,
+      "to": 23.82
+    }
+  ],
+  "break.leaves": [
+    {
+      "sheet": 1,
+      "from": 22.28,
+      "to": 22.94
+    },
+    {
+      "sheet": 1,
+      "from": 24.07,
+      "to": 24.7
+    }
+  ],
+  "place.leaves": [
+    {
+      "sheet": 1,
+      "from": 26.05,
+      "to": 26.26
+    },
+    {
+      "sheet": 1,
+      "from": 26.51,
+      "to": 26.71
+    }
+  ],
+  "player.hurt": [
+    {
+      "sheet": 1,
+      "from": 46.94,
+      "to": 47.1
+    },
+    {
+      "sheet": 1,
+      "from": 47.35,
+      "to": 47.52
+    }
+  ],
+  "player.fall_small": [
+    {
+      "sheet": 1,
+      "from": 47.77,
+      "to": 48.01
+    }
+  ],
+  "player.fall_big": [
+    {
+      "sheet": 1,
+      "from": 48.26,
+      "to": 48.54
+    }
+  ],
+  "player.eat": [
+    {
+      "sheet": 1,
+      "from": 48.79,
+      "to": 49.0
+    },
+    {
+      "sheet": 1,
+      "from": 49.25,
+      "to": 49.44
+    }
+  ],
+  "player.burp": [
+    {
+      "sheet": 1,
+      "from": 15.75,
+      "to": 16.05
+    }
+  ],
+  "player.drink": [
+    {
+      "sheet": 1,
+      "from": 49.69,
+      "to": 50.07
+    }
+  ],
+  "player.swim": [
+    {
+      "sheet": 1,
+      "from": 50.32,
+      "to": 52.19
+    },
+    {
+      "sheet": 1,
+      "from": 52.44,
+      "to": 54.35
+    }
+  ],
+  "player.splash": [
+    {
+      "sheet": 1,
+      "from": 54.6,
+      "to": 55.3
+    },
+    {
+      "sheet": 1,
+      "from": 55.55,
+      "to": 57.65
+    }
+  ],
+  "player.attack": [
+    {
+      "sheet": 1,
+      "from": 57.9,
+      "to": 58.03
+    },
+    {
+      "sheet": 1,
+      "from": 15.28,
+      "to": 15.5
+    }
+  ],
+  "item.pickup": [
+    {
+      "sheet": 1,
+      "from": 0.25,
+      "to": 0.32
+    },
+    {
+      "sheet": 1,
+      "from": 0.57,
+      "to": 0.64
+    }
+  ],
+  "item.break": [
+    {
+      "sheet": 1,
+      "from": 58.28,
+      "to": 58.39
+    },
+    {
+      "sheet": 1,
+      "from": 58.64,
+      "to": 58.97
+    }
+  ],
+  "xp.orb": [
+    {
+      "sheet": 1,
+      "from": 0.89,
+      "to": 1.17
+    },
+    {
+      "sheet": 1,
+      "from": 1.42,
+      "to": 1.7
+    }
+  ],
+  "xp.levelup": [
+    {
+      "sheet": 1,
+      "from": 1.95,
+      "to": 3.1
+    }
+  ],
+  "bow.shoot": [
+    {
+      "sheet": 1,
+      "from": 59.22,
+      "to": 59.34
+    }
+  ],
+  "bow.hit": [
+    {
+      "sheet": 1,
+      "from": 59.59,
+      "to": 59.71
+    },
+    {
+      "sheet": 1,
+      "from": 59.96,
+      "to": 60.46
+    }
+  ],
+  "ui.click": [
+    {
+      "sheet": 1,
+      "from": 3.35,
+      "to": 3.39
+    },
+    {
+      "sheet": 1,
+      "from": 3.64,
+      "to": 3.68
+    }
+  ],
+  "chest.open": [
+    {
+      "sheet": 1,
+      "from": 60.71,
+      "to": 61.21
+    }
+  ],
+  "chest.close": [
+    {
+      "sheet": 1,
+      "from": 61.46,
+      "to": 62.0
+    }
+  ],
+  "door.open": [
+    {
+      "sheet": 1,
+      "from": 62.25,
+      "to": 62.63
+    },
+    {
+      "sheet": 1,
+      "from": 62.88,
+      "to": 63.03
+    }
+  ],
+  "door.close": [
+    {
+      "sheet": 1,
+      "from": 63.28,
+      "to": 63.84
+    },
+    {
+      "sheet": 1,
+      "from": 64.09,
+      "to": 64.63
+    }
+  ],
+  "trapdoor.open": [
+    {
+      "sheet": 1,
+      "from": 62.25,
+      "to": 62.63
+    },
+    {
+      "sheet": 1,
+      "from": 64.88,
+      "to": 65.33
+    }
+  ],
+  "trapdoor.close": [
+    {
+      "sheet": 1,
+      "from": 63.28,
+      "to": 63.84
+    },
+    {
+      "sheet": 1,
+      "from": 65.58,
+      "to": 66.07
+    }
+  ],
+  "gate.open": [
+    {
+      "sheet": 1,
+      "from": 66.32,
+      "to": 66.82
+    }
+  ],
+  "gate.close": [
+    {
+      "sheet": 1,
+      "from": 67.07,
+      "to": 67.56
+    }
+  ],
+  "lever": [
+    {
+      "sheet": 1,
+      "from": 67.81,
+      "to": 67.87
+    }
+  ],
+  "button": [
+    {
+      "sheet": 1,
+      "from": 68.12,
+      "to": 68.17
+    },
+    {
+      "sheet": 1,
+      "from": 68.42,
+      "to": 68.55
+    }
+  ],
+  "fire.loop": [
+    {
+      "sheet": 1,
+      "from": 68.8,
+      "to": 72.62
+    }
+  ],
+  "fire.extinguish": [
+    {
+      "sheet": 1,
+      "from": 72.87,
+      "to": 73.8
+    },
+    {
+      "sheet": 1,
+      "from": 74.05,
+      "to": 74.7
+    }
+  ],
+  "water.loop": [
+    {
+      "sheet": 1,
+      "from": 74.95,
+      "to": 78.68
+    }
+  ],
+  "lava.loop": [
+    {
+      "sheet": 1,
+      "from": 78.93,
+      "to": 84.65
+    }
+  ],
+  "lava.pop": [
+    {
+      "sheet": 1,
+      "from": 84.9,
+      "to": 85.83
+    },
+    {
+      "sheet": 1,
+      "from": 86.08,
+      "to": 87.01
+    }
+  ],
+  "portal.loop": [
+    {
+      "sheet": 1,
+      "from": 3.93,
+      "to": 9.93
+    }
+  ],
+  "explode": [
+    {
+      "sheet": 1,
+      "from": 87.26,
+      "to": 88.42
+    }
+  ],
+  "fuse": [
+    {
+      "sheet": 1,
+      "from": 88.67,
+      "to": 91.55
+    },
+    {
+      "sheet": 1,
+      "from": 91.8,
+      "to": 92.81
+    }
+  ],
+  "anvil.land": [
+    {
+      "sheet": 1,
+      "from": 10.18,
+      "to": 11.33
+    },
+    {
+      "sheet": 1,
+      "from": 11.58,
+      "to": 12.73
+    }
+  ],
+  "bell": [
+    {
+      "sheet": 1,
+      "from": 93.06,
+      "to": 95.97
+    }
+  ],
+  "thunder": [
+    {
+      "sheet": 1,
+      "from": 96.22,
+      "to": 99.13
+    },
+    {
+      "sheet": 1,
+      "from": 99.38,
+      "to": 102.28
+    }
+  ],
+  "rain.loop": [
+    {
+      "sheet": 1,
+      "from": 102.53,
+      "to": 109.03
+    }
+  ],
+  "note.harp": [
+    {
+      "sheet": 1,
+      "from": 12.98,
+      "to": 13.88
+    },
+    {
+      "sheet": 1,
+      "from": 14.13,
+      "to": 15.03
+    }
+  ],
+  "mob.cow.say": [
+    {
+      "sheet": 1,
+      "from": 109.28,
+      "to": 110.88
+    }
+  ],
+  "mob.cow.hurt": [
+    {
+      "sheet": 1,
+      "from": 111.13,
+      "to": 111.54
+    },
+    {
+      "sheet": 1,
+      "from": 111.79,
+      "to": 112.17
+    }
+  ],
+  "mob.cow.death": [
+    {
+      "sheet": 1,
+      "from": 112.42,
+      "to": 112.88
+    }
+  ],
+  "mob.pig.say": [
+    {
+      "sheet": 1,
+      "from": 113.13,
+      "to": 113.74
+    }
+  ],
+  "mob.pig.hurt": [
+    {
+      "sheet": 1,
+      "from": 113.99,
+      "to": 114.56
+    },
+    {
+      "sheet": 1,
+      "from": 114.81,
+      "to": 115.63
+    }
+  ],
+  "mob.pig.death": [
+    {
+      "sheet": 1,
+      "from": 115.88,
+      "to": 116.75
+    }
+  ],
+  "mob.sheep.say": [
+    {
+      "sheet": 1,
+      "from": 117.0,
+      "to": 117.79
+    },
+    {
+      "sheet": 1,
+      "from": 118.04,
+      "to": 119.33
+    }
+  ],
+  "mob.sheep.hurt": [
+    {
+      "sheet": 1,
+      "from": 119.58,
+      "to": 120.87
+    },
+    {
+      "sheet": 1,
+      "from": 121.12,
+      "to": 122.31
+    }
+  ],
+  "mob.sheep.death": [
+    {
+      "sheet": 1,
+      "from": 122.56,
+      "to": 123.32
+    }
+  ],
+  "mob.chicken.say": [
+    {
+      "sheet": 1,
+      "from": 123.57,
+      "to": 124.21
+    },
+    {
+      "sheet": 1,
+      "from": 124.46,
+      "to": 125.34
+    }
+  ],
+  "mob.chicken.hurt": [
+    {
+      "sheet": 1,
+      "from": 125.59,
+      "to": 126.05
+    },
+    {
+      "sheet": 1,
+      "from": 126.3,
+      "to": 126.72
+    }
+  ],
+  "mob.chicken.death": [
+    {
+      "sheet": 1,
+      "from": 126.97,
+      "to": 127.48
+    }
+  ],
+  "mob.wolf.say": [
+    {
+      "sheet": 1,
+      "from": 127.73,
+      "to": 128.07
+    },
+    {
+      "sheet": 1,
+      "from": 128.32,
+      "to": 128.67
+    }
+  ],
+  "mob.wolf.hurt": [
+    {
+      "sheet": 1,
+      "from": 128.92,
+      "to": 129.23
+    },
+    {
+      "sheet": 1,
+      "from": 129.48,
+      "to": 129.75
+    },
+    {
+      "sheet": 1,
+      "from": 130.0,
+      "to": 130.37
+    }
+  ],
+  "mob.wolf.death": [
+    {
+      "sheet": 1,
+      "from": 130.62,
+      "to": 131.14
+    }
+  ],
+  "mob.cat.say": [
+    {
+      "sheet": 1,
+      "from": 131.39,
+      "to": 131.96
+    },
+    {
+      "sheet": 1,
+      "from": 132.21,
+      "to": 133.77
+    }
+  ],
+  "mob.cat.hurt": [
+    {
+      "sheet": 1,
+      "from": 134.02,
+      "to": 134.36
+    },
+    {
+      "sheet": 1,
+      "from": 134.61,
+      "to": 135.25
+    }
+  ],
+  "mob.cat.death": [
+    {
+      "sheet": 1,
+      "from": 134.02,
+      "to": 134.36
+    }
+  ],
+  "mob.horse.say": [
+    {
+      "sheet": 1,
+      "from": 135.5,
+      "to": 136.41
+    },
+    {
+      "sheet": 1,
+      "from": 136.66,
+      "to": 137.66
+    }
+  ],
+  "mob.horse.hurt": [
+    {
+      "sheet": 1,
+      "from": 137.91,
+      "to": 138.34
+    },
+    {
+      "sheet": 1,
+      "from": 138.59,
+      "to": 138.99
+    }
+  ],
+  "mob.horse.death": [
+    {
+      "sheet": 1,
+      "from": 139.24,
+      "to": 140.06
+    }
+  ],
+  "mob.villager.say": [
+    {
+      "sheet": 1,
+      "from": 140.31,
+      "to": 140.5
+    },
+    {
+      "sheet": 1,
+      "from": 140.75,
+      "to": 140.85
+    }
+  ],
+  "mob.villager.hurt": [
+    {
+      "sheet": 1,
+      "from": 141.1,
+      "to": 141.38
+    },
+    {
+      "sheet": 1,
+      "from": 141.63,
+      "to": 141.87
+    }
+  ],
+  "mob.villager.death": [
+    {
+      "sheet": 1,
+      "from": 142.12,
+      "to": 142.39
+    }
+  ],
+  "mob.zombie.say": [
+    {
+      "sheet": 1,
+      "from": 142.64,
+      "to": 144.06
+    }
+  ],
+  "mob.zombie.hurt": [
+    {
+      "sheet": 1,
+      "from": 144.31,
+      "to": 144.89
+    },
+    {
+      "sheet": 1,
+      "from": 145.14,
+      "to": 145.67
+    }
+  ],
+  "mob.zombie.death": [
+    {
+      "sheet": 1,
+      "from": 145.92,
+      "to": 146.53
+    }
+  ],
+  "mob.skeleton.say": [
+    {
+      "sheet": 1,
+      "from": 146.78,
+      "to": 147.31
+    },
+    {
+      "sheet": 1,
+      "from": 147.56,
+      "to": 148.5
+    }
+  ],
+  "mob.skeleton.hurt": [
+    {
+      "sheet": 1,
+      "from": 148.75,
+      "to": 149.19
+    },
+    {
+      "sheet": 1,
+      "from": 149.44,
+      "to": 149.84
+    }
+  ],
+  "mob.skeleton.death": [
+    {
+      "sheet": 1,
+      "from": 150.09,
+      "to": 151.04
+    }
+  ],
+  "mob.spider.say": [
+    {
+      "sheet": 1,
+      "from": 151.29,
+      "to": 151.98
+    },
+    {
+      "sheet": 1,
+      "from": 152.23,
+      "to": 152.93
+    }
+  ],
+  "mob.spider.hurt": [
+    {
+      "sheet": 1,
+      "from": 153.18,
+      "to": 153.8
+    },
+    {
+      "sheet": 1,
+      "from": 154.05,
+      "to": 154.47
+    },
+    {
+      "sheet": 1,
+      "from": 154.72,
+      "to": 155.26
+    }
+  ],
+  "mob.spider.death": [
+    {
+      "sheet": 1,
+      "from": 155.51,
+      "to": 156.53
+    }
+  ],
+  "mob.creeper.say": [
+    {
+      "sheet": 1,
+      "from": 88.67,
+      "to": 91.55
+    }
+  ],
+  "mob.creeper.hurt": [
+    {
+      "sheet": 1,
+      "from": 156.78,
+      "to": 157.27
+    },
+    {
+      "sheet": 1,
+      "from": 157.52,
+      "to": 157.98
+    }
+  ],
+  "mob.creeper.death": [
+    {
+      "sheet": 1,
+      "from": 158.23,
+      "to": 158.73
+    }
+  ],
+  "mob.enderman.say": [
+    {
+      "sheet": 1,
+      "from": 158.98,
+      "to": 159.41
+    }
+  ],
+  "mob.enderman.hurt": [
+    {
+      "sheet": 1,
+      "from": 159.66,
+      "to": 159.98
+    },
+    {
+      "sheet": 1,
+      "from": 160.23,
+      "to": 160.66
+    },
+    {
+      "sheet": 1,
+      "from": 160.91,
+      "to": 161.49
+    }
+  ],
+  "mob.enderman.death": [
+    {
+      "sheet": 1,
+      "from": 161.74,
+      "to": 163.79
+    }
+  ],
+  "mob.slime.say": [
+    {
+      "sheet": 1,
+      "from": 164.04,
+      "to": 164.21
+    },
+    {
+      "sheet": 1,
+      "from": 164.46,
+      "to": 164.65
+    }
+  ],
+  "mob.slime.hurt": [
+    {
+      "sheet": 1,
+      "from": 164.9,
+      "to": 165.07
+    },
+    {
+      "sheet": 1,
+      "from": 165.32,
+      "to": 165.48
+    }
+  ],
+  "mob.slime.death": [
+    {
+      "sheet": 1,
+      "from": 165.73,
+      "to": 166.15
+    }
+  ],
+  "mob.squid.say": [
+    {
+      "sheet": 1,
+      "from": 166.4,
+      "to": 166.47
+    },
+    {
+      "sheet": 1,
+      "from": 166.72,
+      "to": 166.94
+    }
+  ],
+  "mob.squid.hurt": [
+    {
+      "sheet": 1,
+      "from": 167.19,
+      "to": 167.6
+    },
+    {
+      "sheet": 1,
+      "from": 167.85,
+      "to": 168.31
+    }
+  ],
+  "mob.squid.death": [
+    {
+      "sheet": 1,
+      "from": 168.56,
+      "to": 169.03
+    }
+  ],
+  "mob.bat.say": [
+    {
+      "sheet": 1,
+      "from": 169.28,
+      "to": 169.44
+    }
+  ],
+  "mob.bat.hurt": [
+    {
+      "sheet": 1,
+      "from": 169.69,
+      "to": 169.79
+    },
+    {
+      "sheet": 1,
+      "from": 170.04,
+      "to": 170.14
+    },
+    {
+      "sheet": 1,
+      "from": 170.39,
+      "to": 170.53
+    }
+  ],
+  "mob.bat.death": [
+    {
+      "sheet": 1,
+      "from": 170.78,
+      "to": 171.0
+    }
+  ],
+  "mob.ghast.say": [
+    {
+      "sheet": 1,
+      "from": 171.25,
+      "to": 172.01
+    },
+    {
+      "sheet": 1,
+      "from": 172.26,
+      "to": 172.92
+    }
+  ],
+  "mob.ghast.hurt": [
+    {
+      "sheet": 1,
+      "from": 173.17,
+      "to": 173.86
+    },
+    {
+      "sheet": 1,
+      "from": 174.11,
+      "to": 174.97
+    }
+  ],
+  "mob.ghast.death": [
+    {
+      "sheet": 1,
+      "from": 175.22,
+      "to": 177.0
+    }
+  ],
+  "mob.blaze.say": [
+    {
+      "sheet": 1,
+      "from": 177.25,
+      "to": 179.47
+    }
+  ],
+  "mob.blaze.hurt": [
+    {
+      "sheet": 1,
+      "from": 179.72,
+      "to": 180.18
+    },
+    {
+      "sheet": 1,
+      "from": 180.43,
+      "to": 180.86
+    }
+  ],
+  "mob.blaze.death": [
+    {
+      "sheet": 1,
+      "from": 181.11,
+      "to": 182.59
+    }
+  ],
+  "mob.witch.say": [
+    {
+      "sheet": 1,
+      "from": 182.84,
+      "to": 184.82
+    },
+    {
+      "sheet": 1,
+      "from": 185.07,
+      "to": 187.47
+    }
+  ],
+  "mob.witch.hurt": [
+    {
+      "sheet": 1,
+      "from": 187.72,
+      "to": 188.31
+    },
+    {
+      "sheet": 1,
+      "from": 188.56,
+      "to": 189.15
+    }
+  ],
+  "mob.witch.death": [
+    {
+      "sheet": 1,
+      "from": 189.4,
+      "to": 190.17
+    }
+  ],
+  "mob.iron_golem.say": [
+    {
+      "sheet": 1,
+      "from": 190.42,
+      "to": 191.42
+    },
+    {
+      "sheet": 1,
+      "from": 191.67,
+      "to": 192.45
+    }
+  ],
+  "mob.iron_golem.hurt": [
+    {
+      "sheet": 1,
+      "from": 192.7,
+      "to": 193.18
+    },
+    {
+      "sheet": 1,
+      "from": 193.43,
+      "to": 193.98
+    },
+    {
+      "sheet": 1,
+      "from": 194.23,
+      "to": 195.15
+    }
+  ],
+  "mob.iron_golem.death": [
+    {
+      "sheet": 1,
+      "from": 195.4,
+      "to": 195.86
+    }
+  ]
+}

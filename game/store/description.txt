@@ -1,0 +1,13 @@
+A cosy block world shared by two games. You play here on Roblox, your friends can play on a Minecraft Java server, and everyone walks, builds and chats in the same place, live.
+
+⛏️ Mine, craft, build and explore
+🏮 See other players, their skins and what they build as it happens
+🎨 Pick your textures, sounds and graphics in the menu (M)
+
+CONTROLS
+WASD move · Space jump · Shift sneak · Ctrl sprint · E inventory · T chat · F5 camera
+
+IS IT SAFE?
+Yes. The game never sees or asks for your IP address, password, email or real name. It sends the Minecraft server only what it needs to put you in the world: your Roblox username, what you do in the game and what you type in chat. Other players can see those, so don't share personal things. Chat goes through extra filters. The code is open source.
+
+Fan project, not made by or connected with Mojang, Microsoft or Roblox. Textures and sounds come from openly licensed packs; credits are in the menu.

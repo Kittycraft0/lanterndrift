@@ -1,0 +1,11 @@
+// Out of the middle of a lake and on overland, on natural land: does it get anywhere? node tests/shared/lake_walk.js [seconds] [dx] [dz] [--at x,y,z] [--log]
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+(async () => {
+  const A = await require('./arena').open('guard'), SECS = Number(process.argv[2]) || 90, DX = Number(process.argv[3] ?? -150), DZ = Number(process.argv[4] ?? -120), NAME = 'LakeBot', LOUD = process.argv.includes('--log'); A.now = 'land';
+  const at = process.argv.includes('--at') ? process.argv[process.argv.indexOf('--at') + 1].split(',').map(Number) : [1731, 62.4, 1825], [X, Y, Z] = at; await A.cmd('gamerule spawn_mobs false'); await A.cmd(`forceload add ${X - 32} ${Z - 32} ${X + 32} ${Z + 32}`); await sleep(3000);
+  if (process.argv.includes('--at')) await A.cmd(`fill ${X} ${Y} ${Z} ${X} ${Y + 1} ${Z} air`); const { body, bot } = await A.join(NAME, { world: 'land', at: [X + 0.5, Y, Z + 0.5], log: (s) => { if (LOUD) console.log('   [body] ' + s.slice(0, 190)); } }); await A.raw(`clear ${NAME}`); for (const g of ['diamond_pickaxe', 'iron_sword', 'bread 48', 'torch 12', 'cobblestone 64', 'cobblestone 64']) await A.raw(`give ${NAME} ${g}`); await sleep(1000);
+  const t0 = Date.now(), S = () => Math.round((Date.now() - t0) / 1000), sk = require('../../worlds/minecraft/skills')(body, (s) => { if (LOUD) console.log(`   ${S()}s ${s.slice(0, 200)}`); }, { lives: 1 }, () => {}, { botName: NAME }); bot.tod = () => 3000;
+  const goal = { x: X + DX, z: Z + DZ }, d = () => Math.round(Math.hypot(body.pos.x - goal.x, body.pos.z - goal.z)), a = d(), eye = setInterval(() => console.log(`   ${S()}s at ${body.pos.floored()} (${d()} to go) ${bot.entity.isInWater ? 'in water' : 'dry'}`), 10000);
+  await Promise.race([sk.goTo(goal.x, undefined, goal.z).catch((e) => console.log('  ', e.message)), sleep(SECS * 1000)]); clearInterval(eye);
+  const ok = d() < a * 0.4; console.log(`${ok ? 'OK  ' : 'FAIL'} ${a} -> ${d()} blocks to go in ${S()} s, health ${Math.round(bot.health)}`); await A.cmd(`forceload remove ${X - 32} ${Z - 32} ${X + 32} ${Z + 32}`); await A.close(); process.exit(ok ? 0 : 1);
+})().catch((e) => { console.log('failed', e); process.exit(3); });

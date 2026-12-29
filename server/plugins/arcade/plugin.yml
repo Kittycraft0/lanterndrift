@@ -1,0 +1,25 @@
+name: Arcade
+version: '1.0'
+main: Arcade
+api-version: '1.21'
+description: Minigames with portals, waiting rooms and maps made fresh for every match
+depend: [Multiverse-Core, ServerTools]
+softdepend: [FunKit, Multiverse-Inventories]
+commands:
+  game:
+    description: Play a minigame.
+    usage: /game [join GAME | leave | invite PLAYER GAME | list | top]
+    aliases: [games, minigame]
+  duel:
+    description: Challenge a player.
+    usage: /duel PLAYER [game], /duel accept [player], /duel deny [player]
+  leave:
+    description: Leave the minigame you are in.
+    usage: /leave
+  shop:
+    description: The BedWars shop.
+    usage: /shop [item]
+permissions:
+  arcade.force:
+    description: Put players into games, start and stop games.
+    default: op

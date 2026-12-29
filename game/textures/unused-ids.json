@@ -1,0 +1,2498 @@
+{
+"icons/fried_0": {
+"id": 134555055779380,
+"hash": "a0314fc99fa4"
+},
+"icons/fried_0_back": {
+"id": 86164217462684,
+"hash": "ebc6ee412a84"
+},
+"icons/fried_1_back": {
+"id": 104115200240780,
+"hash": "629badbb72a0"
+},
+"icons/fried_1": {
+"id": 138133028963570,
+"hash": "301cfecdfa23"
+},
+"icons/fried_2": {
+"id": 137818827643173,
+"hash": "9945bec37435"
+},
+"icons/fried_2_back": {
+"id": 118994189754451,
+"hash": "3f10f5e76ebb"
+},
+"icons/fried_3_back": {
+"id": 134749195538459,
+"hash": "e80d737b5a6b"
+},
+"icons/fried_4": {
+"id": 95330680377835,
+"hash": "a8c08a1ab5e1"
+},
+"icons/fried_3": {
+"id": 109467084108775,
+"hash": "3f84aafed7b1"
+},
+"icons/fried_4_back": {
+"id": 125977164851645,
+"hash": "ee34fbc90352"
+},
+"fried/andesite": {
+"id": 74791886552028,
+"hash": "8c83ceb80836"
+},
+"icons/fried_6": {
+"id": 105317899673396,
+"hash": "86be64ba32b4"
+},
+"icons/fried_6_back": {
+"id": 110929660938344,
+"hash": "59bfa79ed0c5"
+},
+"fried/azure_bluet": {
+"id": 127993898828146,
+"hash": "e187808df23a"
+},
+"icons/fried_5": {
+"id": 138652396288552,
+"hash": "66073cda3122"
+},
+"icons/fried_5_back": {
+"id": 117200327094833,
+"hash": "802718e1c933"
+},
+"fried/birch_leaves": {
+"id": 84349791280003,
+"hash": "cbd487cbe52d"
+},
+"fried/birch_log": {
+"id": 80543290496953,
+"hash": "d289610506f3"
+},
+"fried/birch_log_top": {
+"id": 99918558636193,
+"hash": "9e34e42b554c"
+},
+"fried/birch_planks": {
+"id": 133185853868235,
+"hash": "0a865f7d6711"
+},
+"fried/birch_sapling": {
+"id": 98912611095261,
+"hash": "1004f63cb24c"
+},
+"fried/bush": {
+"id": 124079170035830,
+"hash": "b2bb8c1ebc99"
+},
+"fried/chain_command_block_back": {
+"id": 137297460247035,
+"hash": "baa8d52cda1a"
+},
+"fried/chain_command_block_conditional": {
+"id": 135448117041179,
+"hash": "e08a618d9774"
+},
+"fried/chain_command_block_front": {
+"id": 87804491947886,
+"hash": "8661f5b8e73e"
+},
+"fried/chain_command_block_side": {
+"id": 72434729594464,
+"hash": "6e3391ec0aab"
+},
+"fried/chest_front": {
+"id": 77125632882858,
+"hash": "05b58910d5c3"
+},
+"fried/chest_side": {
+"id": 81598136159612,
+"hash": "87cc1d36dc8b"
+},
+"fried/chest_top": {
+"id": 100734577373856,
+"hash": "02821e84f33b"
+},
+"fried/clay": {
+"id": 136444119678766,
+"hash": "e1470c56b205"
+},
+"fried/coal_ore": {
+"id": 125987590180451,
+"hash": "57f87dc63234"
+},
+"fried/cobbled_deepslate": {
+"id": 93047519445682,
+"hash": "f823a9a471e6"
+},
+"fried/cobblestone": {
+"id": 133895386116749,
+"hash": "8069855b2ec6"
+},
+"fried/copper_ore": {
+"id": 102065370991445,
+"hash": "3a5c88219ad1"
+},
+"fried/crafting_table_front": {
+"id": 72750431826516,
+"hash": "ec54be780b68"
+},
+"fried/cornflower": {
+"id": 83184397154990,
+"hash": "ede89e2124e3"
+},
+"fried/crafting_table_side": {
+"id": 90734074651235,
+"hash": "2255b7a5f86f"
+},
+"fried/crafting_table_top": {
+"id": 80735381050879,
+"hash": "fc9d38195607"
+},
+"fried/dandelion": {
+"id": 97700762181627,
+"hash": "a47b69352a5f"
+},
+"fried/deepslate": {
+"id": 100489113864432,
+"hash": "f5c44f6ae60a"
+},
+"fried/deepslate_copper_ore": {
+"id": 77446928152099,
+"hash": "5e7844010e45"
+},
+"fried/deepslate_gold_ore": {
+"id": 71002898437588,
+"hash": "eac439723244"
+},
+"fried/deepslate_iron_ore": {
+"id": 108803088211515,
+"hash": "51398c0ddaaa"
+},
+"fried/deepslate_lapis_ore": {
+"id": 79414937402842,
+"hash": "50e9c2bdaa03"
+},
+"fried/deepslate_top": {
+"id": 110843550167811,
+"hash": "a52a0dbd12f7"
+},
+"fried/diorite": {
+"id": 117716937231383,
+"hash": "676397c27401"
+},
+"fried/dirt": {
+"id": 132430182497346,
+"hash": "f4aede8ad173"
+},
+"fried/farmland": {
+"id": 139375511942811,
+"hash": "90dfd3a8c12f"
+},
+"fried/farmland_moist": {
+"id": 91622112349569,
+"hash": "ecb91fd46ac3"
+},
+"fried/furnace_front": {
+"id": 89295096980509,
+"hash": "63e059aef326"
+},
+"fried/furnace_front_on": {
+"id": 123389204629753,
+"hash": "97d3d4b2a4b3"
+},
+"fried/furnace_side": {
+"id": 115737712917336,
+"hash": "2540d0826dde"
+},
+"fried/furnace_top": {
+"id": 96324071665538,
+"hash": "3d4b0cf0b7bc"
+},
+"fried/glass": {
+"id": 122492019893825,
+"hash": "3996fcb79186"
+},
+"fried/glow_lichen": {
+"id": 137181468558796,
+"hash": "39c57d2bd343"
+},
+"fried/granite": {
+"id": 102321523939968,
+"hash": "bdbcf8bfda64"
+},
+"fried/grass_block_side": {
+"id": 72017768634659,
+"hash": "60590b28b1a2"
+},
+"fried/grass_block_snow": {
+"id": 92377972752619,
+"hash": "16ed14d85433"
+},
+"fried/gold_ore": {
+"id": 128970078425988,
+"hash": "502ee38113db"
+},
+"fried/gravel": {
+"id": 103281586625977,
+"hash": "1f5a31fda650"
+},
+"fried/grass_block_top": {
+"id": 130760402047421,
+"hash": "1752e825a845"
+},
+"fried/iron_ore": {
+"id": 114426096786812,
+"hash": "940298381799"
+},
+"fried/kelp": {
+"id": 96316141361512,
+"hash": "fd8c13d0d477"
+},
+"fried/kelp_plant": {
+"id": 106828511864619,
+"hash": "43f164062944"
+},
+"fried/lapis_ore": {
+"id": 136808860312158,
+"hash": "23b7a0d500f9"
+},
+"fried/lava_still": {
+"id": 106199890571730,
+"hash": "4a6c4e0e104c"
+},
+"fried/leaf_litter": {
+"id": 100903044946721,
+"hash": "f642d9d4bf7e"
+},
+"fried/lever": {
+"id": 79374582350437,
+"hash": "0b5214613b38"
+},
+"fried/magma": {
+"id": 92096074555654,
+"hash": "bdb9b6c9b6dc"
+},
+"fried/netherrack": {
+"id": 102928913538712,
+"hash": "167bcf70eace"
+},
+"fried/oak_leaves": {
+"id": 84654245558404,
+"hash": "179cb98ef8d1"
+},
+"fried/oak_log": {
+"id": 108722601632149,
+"hash": "291c7d43aa25"
+},
+"fried/oak_log_top": {
+"id": 124004034132560,
+"hash": "b831f6fb4216"
+},
+"fried/oak_planks": {
+"id": 136912341288889,
+"hash": "bccd36a85432"
+},
+"fried/oak_sapling": {
+"id": 112689563460011,
+"hash": "85d34c1a72bb"
+},
+"fried/observer_back": {
+"id": 81409725660790,
+"hash": "e7d2bb61ea46"
+},
+"fried/observer_front": {
+"id": 98686534890243,
+"hash": "f4c6e3528a86"
+},
+"fried/observer_back_on": {
+"id": 138713125812929,
+"hash": "cc1a04c349a6"
+},
+"fried/observer_side": {
+"id": 136138851625750,
+"hash": "7a8b19b768d6"
+},
+"fried/observer_top": {
+"id": 115497927385359,
+"hash": "d33813128bf9"
+},
+"fried/obsidian": {
+"id": 73738192816010,
+"hash": "4e3b70cbb392"
+},
+"fried/oxeye_daisy": {
+"id": 116279028712212,
+"hash": "f3699f4e7031"
+},
+"fried/peony_bottom": {
+"id": 134965414180634,
+"hash": "24a6cab3d8a3"
+},
+"fried/peony_top": {
+"id": 131051557884954,
+"hash": "f8dc5bf427a1"
+},
+"fried/pumpkin_side": {
+"id": 140020198658615,
+"hash": "22f2481047a4"
+},
+"fried/pumpkin_top": {
+"id": 74411129829830,
+"hash": "ba746defae6f"
+},
+"fried/raw_copper_block": {
+"id": 130500893054139,
+"hash": "907796969792"
+},
+"fried/redstone_dust_dot": {
+"id": 94846990077900,
+"hash": "bdde81c05fc6"
+},
+"fried/redstone_torch": {
+"id": 85606161823543,
+"hash": "bf7738187e00"
+},
+"fried/redstone_torch_off": {
+"id": 108592015968253,
+"hash": "85d2897113de"
+},
+"fried/repeater": {
+"id": 80165229587267,
+"hash": "eb50cc2e4d98"
+},
+"fried/repeating_command_block_back": {
+"id": 81861270360070,
+"hash": "9dd8865914b2"
+},
+"fried/repeater_on": {
+"id": 131440781611395,
+"hash": "6aa58f0718d7"
+},
+"fried/repeating_command_block_conditional": {
+"id": 135792342701513,
+"hash": "ba971989102b"
+},
+"fried/repeating_command_block_front": {
+"id": 87265690564351,
+"hash": "821c729ee585"
+},
+"fried/repeating_command_block_side": {
+"id": 105391261912031,
+"hash": "9e43fdb5084b"
+},
+"fried/sand": {
+"id": 129463953072906,
+"hash": "a73fc1d9df14"
+},
+"fried/sandstone": {
+"id": 130557971095336,
+"hash": "d68a52094ac8"
+},
+"fried/sandstone_bottom": {
+"id": 123993411559067,
+"hash": "57ddf2ec68d5"
+},
+"fried/sandstone_top": {
+"id": 89533909645376,
+"hash": "02c093a3cb58"
+},
+"fried/seagrass": {
+"id": 140479152251150,
+"hash": "652ec0ee46e3"
+},
+"fried/slime_block": {
+"id": 94057585821551,
+"hash": "4df4614157b4"
+},
+"fried/smooth_stone": {
+"id": 81367926770670,
+"hash": "ed6173d617a3"
+},
+"fried/soul_sand": {
+"id": 117158883615912,
+"hash": "64e810bc20dc"
+},
+"fried/spruce_leaves": {
+"id": 125323921675164,
+"hash": "2a79fa339b43"
+},
+"fried/soul_soil": {
+"id": 91145195017721,
+"hash": "96330c4a0a4d"
+},
+"fried/spruce_log_top": {
+"id": 138214899056777,
+"hash": "cd10f7fe6bba"
+},
+"fried/spruce_log": {
+"id": 78304408336795,
+"hash": "fbc3283d75e7"
+},
+"fried/spruce_planks": {
+"id": 99659883009237,
+"hash": "9e4f3248be2f"
+},
+"fried/spruce_sapling": {
+"id": 90211007688535,
+"hash": "ef78cc4daa13"
+},
+"fried/stone": {
+"id": 97150299024351,
+"hash": "bbfabbbcb9b4"
+},
+"fried/tall_seagrass_bottom": {
+"id": 98427145674508,
+"hash": "2b0c521304dd"
+},
+"fried/tall_seagrass_top": {
+"id": 96772170599576,
+"hash": "55dd7ba59261"
+},
+"fried/torch": {
+"id": 86964630557743,
+"hash": "0136af8b343d"
+},
+"fried/tuff": {
+"id": 128233673212343,
+"hash": "b4717bd1e985"
+},
+"fried/water_still": {
+"id": 91688706301769,
+"hash": "83f9ccb2ec21"
+},
+"fried/wheat_stage1": {
+"id": 132267287966358,
+"hash": "aff9db82dc60"
+},
+"fried/wheat_stage0": {
+"id": 114897256957282,
+"hash": "c4a73c282862"
+},
+"fried/wheat_stage2": {
+"id": 138931741561700,
+"hash": "083e2cfc2e4f"
+},
+"fried/wheat_stage3": {
+"id": 139769965264134,
+"hash": "4e60a84e6a88"
+},
+"fried/wheat_stage4": {
+"id": 77422261171906,
+"hash": "b3f0e116b0fc"
+},
+"fried/wheat_stage5": {
+"id": 128141578477961,
+"hash": "c648856f6fa7"
+},
+"fried/wheat_stage6": {
+"id": 90957203240045,
+"hash": "621d8860eadd"
+},
+"fried/wheat_stage7": {
+"id": 84359150644666,
+"hash": "ce11625867f5"
+},
+"fried/acacia_door_bottom": {
+"id": 91579030406414,
+"hash": "11d5a3d507ea"
+},
+"fried/acacia_door_top": {
+"id": 136813909096512,
+"hash": "9af3f8e696ad"
+},
+"fried/acacia_leaves": {
+"id": 136610079376022,
+"hash": "2d52ddedc998"
+},
+"fried/acacia_log": {
+"id": 89057196791753,
+"hash": "f8c67ca813fb"
+},
+"fried/acacia_log_top": {
+"id": 132177156023773,
+"hash": "4bc70971315a"
+},
+"fried/acacia_planks": {
+"id": 139978589762058,
+"hash": "61db495a4e45"
+},
+"fried/acacia_sapling": {
+"id": 111439233128194,
+"hash": "b790d09eee72"
+},
+"fried/acacia_trapdoor": {
+"id": 84268582273733,
+"hash": "cba2000f02d3"
+},
+"fried/activator_rail": {
+"id": 106720748881923,
+"hash": "2ab6272a6c12"
+},
+"fried/activator_rail_on": {
+"id": 111965691875464,
+"hash": "6a172e5bc66b"
+},
+"fried/allium": {
+"id": 118610515882419,
+"hash": "d35222fad1d7"
+},
+"fried/amethyst_block": {
+"id": 105095541651880,
+"hash": "8bc4c40042bd"
+},
+"fried/amethyst_cluster": {
+"id": 117173269628152,
+"hash": "610f7f629b38"
+},
+"fried/ancient_debris_side": {
+"id": 101760522116352,
+"hash": "35176d9a2355"
+},
+"fried/ancient_debris_top": {
+"id": 106932348417347,
+"hash": "66d334739063"
+},
+"fried/anvil": {
+"id": 88497157126207,
+"hash": "6e7600ee29fb"
+},
+"fried/anvil_top": {
+"id": 87855126065938,
+"hash": "19ae577227c1"
+},
+"fried/attached_pumpkin_stem": {
+"id": 84969014105968,
+"hash": "824d4fcdc41a"
+},
+"fried/attached_melon_stem": {
+"id": 73115867941546,
+"hash": "bfffb58ad071"
+},
+"fried/azalea_leaves": {
+"id": 73169168418310,
+"hash": "6954b98e0069"
+},
+"fried/azalea_plant": {
+"id": 133911405206405,
+"hash": "7d5e45b7ebc2"
+},
+"fried/azalea_top": {
+"id": 90180147604763,
+"hash": "82f21e154016"
+},
+"fried/bamboo_block": {
+"id": 138332452154888,
+"hash": "fa0b0f58848f"
+},
+"fried/bamboo_block_top": {
+"id": 94622022428268,
+"hash": "58ca9ea988ad"
+},
+"fried/bamboo_door_bottom": {
+"id": 100588268210732,
+"hash": "ce4f764dddc6"
+},
+"fried/bamboo_door_top": {
+"id": 87265905664090,
+"hash": "1c6437a03318"
+},
+"fried/bamboo_fence": {
+"id": 123365561270882,
+"hash": "dac0da373676"
+},
+"fried/bamboo_fence_gate": {
+"id": 106272725415460,
+"hash": "aa18aac60cb7"
+},
+"fried/bamboo_mosaic": {
+"id": 71991988588999,
+"hash": "a065f3b34fad"
+},
+"fried/bamboo_singleleaf": {
+"id": 89328398190909,
+"hash": "74fb1b9d4a53"
+},
+"fried/bamboo_stage0": {
+"id": 127606518437381,
+"hash": "18561e13e9a5"
+},
+"fried/bamboo_stalk": {
+"id": 89884337127252,
+"hash": "563a483553c8"
+},
+"fried/bamboo_trapdoor": {
+"id": 79017033821275,
+"hash": "05764cbac940"
+},
+"fried/bamboo_planks": {
+"id": 116943468443877,
+"hash": "1ad337ace41a"
+},
+"fried/barrel_bottom": {
+"id": 137449799602299,
+"hash": "9a220e7e5ccc"
+},
+"fried/barrel_side": {
+"id": 130531421199481,
+"hash": "c137538f3918"
+},
+"fried/barrel_top": {
+"id": 75440574579452,
+"hash": "ed56d45995de"
+},
+"fried/barrel_top_open": {
+"id": 90221859102019,
+"hash": "b8f4927e1dc4"
+},
+"fried/basalt_side": {
+"id": 129197449272682,
+"hash": "6ab36cb920e2"
+},
+"fried/basalt_top": {
+"id": 85401199235870,
+"hash": "d7a0ec5048ac"
+},
+"fried/bedrock": {
+"id": 117968932783105,
+"hash": "ec28a355ed50"
+},
+"fried/bed_down": {
+"id": 82600116192756,
+"hash": "f9123a3e07e1"
+},
+"fried/beehive_end": {
+"id": 120597399748002,
+"hash": "885ca6ddc5eb"
+},
+"fried/beehive_front": {
+"id": 129987888554335,
+"hash": "372886057745"
+},
+"fried/beehive_front_honey": {
+"id": 85461487322224,
+"hash": "77e2eceab614"
+},
+"fried/beehive_side": {
+"id": 120208990381850,
+"hash": "148ea0bec544"
+},
+"fried/beetroots_stage0": {
+"id": 74893885003520,
+"hash": "b29a5a140b92"
+},
+"fried/beetroots_stage1": {
+"id": 70553068322692,
+"hash": "1f6521989082"
+},
+"fried/beetroots_stage2": {
+"id": 73100720017072,
+"hash": "ca5b18d16b7d"
+},
+"fried/beetroots_stage3": {
+"id": 139285999475558,
+"hash": "46b54a617751"
+},
+"fried/bee_nest_bottom": {
+"id": 80477948506437,
+"hash": "7910b524b654"
+},
+"fried/bee_nest_front": {
+"id": 133425608376569,
+"hash": "213c9a91a366"
+},
+"fried/bee_nest_front_honey": {
+"id": 96768556158219,
+"hash": "204e2336cc82"
+},
+"fried/bee_nest_side": {
+"id": 96937152802491,
+"hash": "373bb5946464"
+},
+"fried/bee_nest_top": {
+"id": 93911243390508,
+"hash": "ba02d50c639f"
+},
+"fried/big_dripleaf_side": {
+"id": 134400583679120,
+"hash": "d0169a66990c"
+},
+"fried/big_dripleaf_stem": {
+"id": 86311339160153,
+"hash": "0202be3c0bd9"
+},
+"fried/big_dripleaf_top": {
+"id": 78559335157518,
+"hash": "a7cb034722cf"
+},
+"fried/birch_door_bottom": {
+"id": 90592754792669,
+"hash": "d479ed5f1c59"
+},
+"fried/birch_door_top": {
+"id": 128530546059578,
+"hash": "bf8940f7f98f"
+},
+"fried/birch_trapdoor": {
+"id": 121123179706545,
+"hash": "4a1f5c85a968"
+},
+"fried/blackstone": {
+"id": 122920540907599,
+"hash": "759dabea2ee7"
+},
+"fried/blackstone_top": {
+"id": 136829448600516,
+"hash": "49b2be017384"
+},
+"fried/black_bed_foot_0": {
+"id": 85205697546599,
+"hash": "0580569c5284"
+},
+"fried/black_bed_foot_180": {
+"id": 132803147285477,
+"hash": "f4517c057468"
+},
+"fried/black_bed_foot_270": {
+"id": 128759515162583,
+"hash": "19da2416c137"
+},
+"fried/black_bed_foot_90": {
+"id": 118074661808023,
+"hash": "71e48aed424b"
+},
+"fried/black_bed_head_0": {
+"id": 132800254240018,
+"hash": "7a79ebebcbef"
+},
+"fried/black_bed_head_180": {
+"id": 117169944164069,
+"hash": "177fdf25b24e"
+},
+"fried/black_bed_head_270": {
+"id": 91606798590855,
+"hash": "9d1a9dad45b5"
+},
+"fried/black_bed_head_90": {
+"id": 124952591310863,
+"hash": "74e24e69d281"
+},
+"fried/black_bed_side": {
+"id": 73085557088640,
+"hash": "e3a126ce41bb"
+},
+"fried/black_candle": {
+"id": 107138138839281,
+"hash": "e90280825b3f"
+},
+"fried/black_candle_lit": {
+"id": 114148110692228,
+"hash": "6a65f0a245a9"
+},
+"fried/black_concrete": {
+"id": 111848262074582,
+"hash": "164d683960a7"
+},
+"fried/black_concrete_powder": {
+"id": 99868073531318,
+"hash": "9f67cdc8ee14"
+},
+"fried/black_glazed_terracotta": {
+"id": 78342045567864,
+"hash": "61e94e5d2831"
+},
+"fried/black_shulker_box": {
+"id": 74881158866637,
+"hash": "5912c46a546c"
+},
+"fried/black_stained_glass": {
+"id": 115504519347280,
+"hash": "f0c82862a3e4"
+},
+"fried/black_stained_glass_pane_top": {
+"id": 118157109988979,
+"hash": "b472df8c3a07"
+},
+"fried/black_terracotta": {
+"id": 113158408057956,
+"hash": "a742cb6491b0"
+},
+"fried/black_wool": {
+"id": 130433182339901,
+"hash": "785495f8cfe3"
+},
+"fried/blast_furnace_front": {
+"id": 95678023861846,
+"hash": "197c1ee6a5f8"
+},
+"fried/blast_furnace_front_on": {
+"id": 134502317762129,
+"hash": "6ef625178f3a"
+},
+"fried/blast_furnace_side": {
+"id": 98377893469644,
+"hash": "cb1709672871"
+},
+"fried/blast_furnace_top": {
+"id": 131359635345227,
+"hash": "a7e0c31deab5"
+},
+"fried/blue_bed_foot_180": {
+"id": 117969550537607,
+"hash": "1ea0bf5c4b67"
+},
+"fried/blue_bed_foot_270": {
+"id": 114355302306473,
+"hash": "73f3c194ab54"
+},
+"fried/blue_bed_foot_0": {
+"id": 79295012955894,
+"hash": "f7ff0ba14c52"
+},
+"fried/blue_bed_head_270": {
+"id": 70999196000289,
+"hash": "231826b0ab8b"
+},
+"fried/blue_bed_foot_90": {
+"id": 82643182722338,
+"hash": "61bb69e9066b"
+},
+"fried/blue_bed_head_180": {
+"id": 120794713416903,
+"hash": "e6ea994a6344"
+},
+"fried/blue_bed_head_0": {
+"id": 122499677570776,
+"hash": "46fe6ab91f32"
+},
+"fried/blue_candle": {
+"id": 97792964262425,
+"hash": "afa6b19cd8db"
+},
+"fried/blue_bed_head_90": {
+"id": 118549447660760,
+"hash": "57c7fe3e92ca"
+},
+"fried/blue_candle_lit": {
+"id": 122409771429323,
+"hash": "f0337de28090"
+},
+"fried/blue_concrete": {
+"id": 106248808951704,
+"hash": "9059004dace2"
+},
+"fried/blue_bed_side": {
+"id": 115282073359041,
+"hash": "9520a9a9ad1b"
+},
+"fried/blue_concrete_powder": {
+"id": 74930577009208,
+"hash": "79bd0cb01a9e"
+},
+"fried/blue_orchid": {
+"id": 72676360996868,
+"hash": "db8b2d39c5fb"
+},
+"fried/blue_shulker_box": {
+"id": 103075783921078,
+"hash": "60ed508dd0d5"
+},
+"fried/blue_glazed_terracotta": {
+"id": 99425804905182,
+"hash": "8ad6197ba691"
+},
+"fried/blue_ice": {
+"id": 136068081048222,
+"hash": "abc214c10c9c"
+},
+"fried/blue_stained_glass": {
+"id": 130238944747017,
+"hash": "d63c2c32a22d"
+},
+"fried/blue_stained_glass_pane_top": {
+"id": 81196793894058,
+"hash": "8b8d42048418"
+},
+"fried/blue_wool": {
+"id": 139920372984859,
+"hash": "053447cf7c1c"
+},
+"fried/bone_block_side": {
+"id": 119449969793249,
+"hash": "da5de940c463"
+},
+"fried/blue_terracotta": {
+"id": 92818924580695,
+"hash": "c05509991569"
+},
+"fried/bone_block_top": {
+"id": 119763736410729,
+"hash": "1821cedec2ac"
+},
+"fried/brain_coral": {
+"id": 108868141160113,
+"hash": "c67722fb19e1"
+},
+"fried/brain_coral_fan": {
+"id": 106504044440064,
+"hash": "1bf7ff7e449f"
+},
+"fried/brain_coral_block": {
+"id": 93232301855594,
+"hash": "097819789c26"
+},
+"fried/bookshelf": {
+"id": 109944962243302,
+"hash": "e6b447354821"
+},
+"fried/brewing_stand": {
+"id": 120622365375817,
+"hash": "8a130205ea5f"
+},
+"fried/bricks": {
+"id": 91933679796723,
+"hash": "7d5c9367a2ed"
+},
+"fried/brewing_stand_base": {
+"id": 95678050586969,
+"hash": "a69a67878453"
+},
+"fried/brown_bed_foot_0": {
+"id": 92492131699068,
+"hash": "475351cdd5fd"
+},
+"fried/brown_bed_foot_180": {
+"id": 87742669234331,
+"hash": "e1ab301d9b6f"
+},
+"fried/brown_bed_foot_270": {
+"id": 107343143421736,
+"hash": "88ea8c75cb01"
+},
+"fried/brown_bed_head_0": {
+"id": 140265805563370,
+"hash": "31decc14591d"
+},
+"fried/brown_bed_head_270": {
+"id": 82161086154053,
+"hash": "ee947efb7d11"
+},
+"fried/brown_bed_head_180": {
+"id": 137460197580630,
+"hash": "92fe5c46f1fb"
+},
+"fried/brown_bed_foot_90": {
+"id": 131117810033007,
+"hash": "281edb5a555c"
+},
+"fried/brown_bed_head_90": {
+"id": 92444943749888,
+"hash": "9f876a0b65f9"
+},
+"fried/brown_bed_side": {
+"id": 117634774091543,
+"hash": "fa392730317b"
+},
+"fried/brown_candle": {
+"id": 108572821517116,
+"hash": "0abe5235d519"
+},
+"fried/brown_concrete": {
+"id": 101837497918274,
+"hash": "21e39eddf5eb"
+},
+"fried/brown_candle_lit": {
+"id": 135545339998916,
+"hash": "28552b7a6f6b"
+},
+"fried/brown_mushroom": {
+"id": 98416424387643,
+"hash": "0baf8600b02d"
+},
+"fried/brown_concrete_powder": {
+"id": 125431049642736,
+"hash": "e1a55c623a4f"
+},
+"fried/brown_mushroom_block": {
+"id": 82622923949499,
+"hash": "484e3b1261e5"
+},
+"fried/brown_glazed_terracotta": {
+"id": 81834363252390,
+"hash": "65ce6f400814"
+},
+"fried/brown_shulker_box": {
+"id": 123144256268987,
+"hash": "a90962504b90"
+},
+"fried/brown_stained_glass": {
+"id": 71698396629305,
+"hash": "e429b176b508"
+},
+"fried/brown_wool": {
+"id": 121606308595689,
+"hash": "4e43e478492b"
+},
+"fried/brown_terracotta": {
+"id": 87831222780629,
+"hash": "9f8da42ad265"
+},
+"fried/brown_stained_glass_pane_top": {
+"id": 90949878210026,
+"hash": "fae82ed98a33"
+},
+"fried/bubble_coral": {
+"id": 131109160568870,
+"hash": "9ef305349247"
+},
+"fried/bubble_coral_block": {
+"id": 103474610818700,
+"hash": "53928c3fd5e3"
+},
+"fried/cactus_bottom": {
+"id": 97363812771307,
+"hash": "ff1d3de13598"
+},
+"fried/budding_amethyst": {
+"id": 122992044917835,
+"hash": "1ab02f239195"
+},
+"fried/bubble_coral_fan": {
+"id": 103560026420354,
+"hash": "bd68dcdce8d3"
+},
+"fried/cactus_flower": {
+"id": 78549356215126,
+"hash": "19bd61e35402"
+},
+"fried/cactus_side": {
+"id": 91676795549979,
+"hash": "33a0291fff72"
+},
+"fried/cake_inner": {
+"id": 118538860481299,
+"hash": "57173633a015"
+},
+"fried/cake_bottom": {
+"id": 72352310054103,
+"hash": "4835395f4d6a"
+},
+"fried/cactus_top": {
+"id": 125186149968601,
+"hash": "7c4df4c524c5"
+},
+"fried/cake_side": {
+"id": 136027200464087,
+"hash": "70e032ddfc0f"
+},
+"fried/cake_top": {
+"id": 112322027581394,
+"hash": "63974d786907"
+},
+"fried/calcite": {
+"id": 71576471113346,
+"hash": "1d463fdd507d"
+},
+"fried/calibrated_sculk_sensor_amethyst": {
+"id": 92273887516378,
+"hash": "af728284e00c"
+},
+"fried/calibrated_sculk_sensor_top": {
+"id": 130985479545336,
+"hash": "b9148e55ed58"
+},
+"fried/campfire_fire": {
+"id": 102830022571879,
+"hash": "6c957a9ccc55"
+},
+"fried/campfire_log": {
+"id": 71968499274907,
+"hash": "3ac828586aba"
+},
+"fried/candle": {
+"id": 79144279313915,
+"hash": "5cb2b98bbb4b"
+},
+"fried/campfire_log_lit": {
+"id": 103256226499195,
+"hash": "58400de25233"
+},
+"fried/candle_lit": {
+"id": 116047920671508,
+"hash": "910cf97ed72b"
+},
+"fried/carrots_stage0": {
+"id": 118102441476984,
+"hash": "bad2ec52cecc"
+},
+"fried/carrots_stage1": {
+"id": 105922607270151,
+"hash": "feda52c56583"
+},
+"fried/carrots_stage2": {
+"id": 86055523035261,
+"hash": "6fa711883e19"
+},
+"fried/carrots_stage3": {
+"id": 81438955741642,
+"hash": "f0ba3e31e7d8"
+},
+"fried/cartography_table_side1": {
+"id": 78082347192108,
+"hash": "27108d9e51ab"
+},
+"fried/cartography_table_side2": {
+"id": 125360819334674,
+"hash": "db8b08c57fa8"
+},
+"fried/carved_pumpkin": {
+"id": 92147911444937,
+"hash": "62923f1e3d87"
+},
+"fried/cartography_table_top": {
+"id": 125102903553793,
+"hash": "f5b71f940e6b"
+},
+"fried/cartography_table_side3": {
+"id": 74061908987670,
+"hash": "6991e9e77248"
+},
+"fried/cauldron_inner": {
+"id": 72258278001110,
+"hash": "8c613349b01b"
+},
+"fried/cauldron_side": {
+"id": 91395550874170,
+"hash": "39956a176ffb"
+},
+"fried/cave_vines": {
+"id": 105656202927960,
+"hash": "19e29e6510ca"
+},
+"fried/cave_vines_lit": {
+"id": 77853049815507,
+"hash": "aeafbc048f3c"
+},
+"fried/cave_vines_plant": {
+"id": 110554504229870,
+"hash": "8759eee92cac"
+},
+"fried/cave_vines_plant_lit": {
+"id": 83177047271802,
+"hash": "50f4533fd041"
+},
+"fried/cherry_door_bottom": {
+"id": 87823280268450,
+"hash": "e54d32152d07"
+},
+"fried/cherry_door_top": {
+"id": 132739420804422,
+"hash": "10725759fd81"
+},
+"fried/cherry_leaves": {
+"id": 133260742865682,
+"hash": "5f23b63059c0"
+},
+"fried/cherry_log": {
+"id": 135736110933810,
+"hash": "1f55f9efaec5"
+},
+"fried/cherry_log_top": {
+"id": 77728345587764,
+"hash": "6087a19bc85c"
+},
+"fried/cherry_planks": {
+"id": 130322656169727,
+"hash": "391f9a59c1b0"
+},
+"fried/cherry_sapling": {
+"id": 86357561891643,
+"hash": "4b8ec6f622ec"
+},
+"fried/cherry_trapdoor": {
+"id": 87792788378126,
+"hash": "009fd43dc239"
+},
+"fried/chipped_anvil_top": {
+"id": 118049388007032,
+"hash": "401ad86234a6"
+},
+"fried/chiseled_bookshelf_side": {
+"id": 72922450417571,
+"hash": "6a65908fc04c"
+},
+"fried/chiseled_bookshelf_top": {
+"id": 108008745453035,
+"hash": "03b85bac6522"
+},
+"fried/chiseled_deepslate": {
+"id": 70503734405151,
+"hash": "a94711417878"
+},
+"fried/chiseled_copper": {
+"id": 73444932531617,
+"hash": "59258c7ab9c5"
+},
+"fried/chiseled_nether_bricks": {
+"id": 92881662514774,
+"hash": "bebb5cd334ce"
+},
+"fried/chiseled_cinnabar": {
+"id": 134230628420209,
+"hash": "2815ff3f6724"
+},
+"fried/chiseled_quartz_block_top": {
+"id": 131211742989461,
+"hash": "771764be34e6"
+},
+"fried/chiseled_red_sandstone": {
+"id": 74257799255910,
+"hash": "5934b50e61a9"
+},
+"fried/chiseled_quartz_block": {
+"id": 74701086016510,
+"hash": "6f6897dfa226"
+},
+"fried/chiseled_polished_blackstone": {
+"id": 116693174851977,
+"hash": "4a17a03e0de9"
+},
+"fried/chiseled_resin_bricks": {
+"id": 95910689269440,
+"hash": "33851ee320b4"
+},
+"fried/chiseled_sandstone": {
+"id": 121458524304207,
+"hash": "ca9c10ac71e2"
+},
+"fried/chiseled_sulfur": {
+"id": 97162973819101,
+"hash": "24d7f0a407d8"
+},
+"fried/chiseled_stone_bricks": {
+"id": 98107771225402,
+"hash": "264ab81af63b"
+},
+"fried/chiseled_tuff": {
+"id": 105134400057272,
+"hash": "2f1cc83eba82"
+},
+"fried/chiseled_tuff_bricks": {
+"id": 92586908532606,
+"hash": "394423497f69"
+},
+"fried/chiseled_tuff_bricks_top": {
+"id": 127319144630244,
+"hash": "2fc4a8bbc2ff"
+},
+"fried/chiseled_tuff_top": {
+"id": 110763940660246,
+"hash": "7d64cadfa5be"
+},
+"fried/chorus_flower": {
+"id": 117625875607272,
+"hash": "4eadd17e109c"
+},
+"fried/chorus_flower_dead": {
+"id": 107010513892615,
+"hash": "692d9a34d476"
+},
+"fried/chorus_plant": {
+"id": 109237554421326,
+"hash": "3760880caa49"
+},
+"fried/cinnabar": {
+"id": 77505812389393,
+"hash": "ca7bb1c2fac3"
+},
+"fried/cinnabar_bricks": {
+"id": 114366991800155,
+"hash": "f47377232378"
+},
+"fried/closed_eyeblossom": {
+"id": 125913183898213,
+"hash": "251660da6732"
+},
+"fried/coal_block": {
+"id": 99559050186919,
+"hash": "443f7fff1e8a"
+},
+"fried/coarse_dirt": {
+"id": 110626737185638,
+"hash": "59e28fa98826"
+},
+"fried/cobweb": {
+"id": 86428800779907,
+"hash": "07be0ec5546c"
+},
+"fried/cocoa_stage0": {
+"id": 140588457982841,
+"hash": "f6d2972dd045"
+},
+"fried/cocoa_stage1": {
+"id": 117569521420655,
+"hash": "5d6d664f1461"
+},
+"fried/cocoa_stage2": {
+"id": 106564424430000,
+"hash": "1e38ee02b141"
+},
+"fried/command_block_back": {
+"id": 97441238345834,
+"hash": "9540b6c25da3"
+},
+"fried/command_block_conditional": {
+"id": 112889578026359,
+"hash": "c57fa79b4c37"
+},
+"fried/command_block_front": {
+"id": 103677368267906,
+"hash": "58d3a428f8c7"
+},
+"fried/command_block_side": {
+"id": 131257778216945,
+"hash": "9255c00e44d2"
+},
+"fried/comparator": {
+"id": 92661537935931,
+"hash": "6142b9d39d0d"
+},
+"fried/comparator_on": {
+"id": 111505193978835,
+"hash": "b21fa9d712f6"
+},
+"fried/composter_bottom": {
+"id": 122527513814234,
+"hash": "a2dd6eddef16"
+},
+"fried/composter_side": {
+"id": 110327925417323,
+"hash": "b54432424955"
+},
+"fried/conduit": {
+"id": 132159998862236,
+"hash": "c9e73df92000"
+},
+"fried/copper_bars": {
+"id": 91605971568170,
+"hash": "d76bb4305245"
+},
+"fried/copper_block": {
+"id": 109143150899538,
+"hash": "41c1b8a7ec26"
+},
+"fried/copper_bulb": {
+"id": 115506796982861,
+"hash": "78471a168190"
+},
+"fried/copper_bulb_lit_powered": {
+"id": 124278080464616,
+"hash": "f5f8400a8353"
+},
+"fried/copper_bulb_lit": {
+"id": 80882815402404,
+"hash": "d1e69d5e3988"
+},
+"fried/copper_bulb_powered": {
+"id": 126388342765371,
+"hash": "fcb1905db560"
+},
+"fried/copper_chain": {
+"id": 77804293012224,
+"hash": "628d4696a5a4"
+},
+"fried/copper_chest_front": {
+"id": 91013626427895,
+"hash": "3444a256c5da"
+},
+"fried/copper_chest_top": {
+"id": 133204134625434,
+"hash": "87b79d86ec27"
+},
+"fried/copper_chest_side": {
+"id": 132166311637608,
+"hash": "614f3ddcd0b1"
+},
+"fried/copper_door_bottom": {
+"id": 82670901446510,
+"hash": "1994fb3e9f5f"
+},
+"fried/copper_grate": {
+"id": 116304802570420,
+"hash": "651fc91bcf4c"
+},
+"fried/copper_door_top": {
+"id": 102259265082776,
+"hash": "dc1aca34e2dd"
+},
+"fried/copper_lantern": {
+"id": 117583101677034,
+"hash": "b3824a5de4d3"
+},
+"fried/copper_torch": {
+"id": 121111079850146,
+"hash": "6d45881d0267"
+},
+"fried/copper_trapdoor": {
+"id": 120340456635672,
+"hash": "5db023e16d76"
+},
+"fried/cracked_deepslate_bricks": {
+"id": 78207060452256,
+"hash": "3a0094f88d1b"
+},
+"fried/cracked_deepslate_tiles": {
+"id": 89958262640514,
+"hash": "69b7376c1c3a"
+},
+"fried/cracked_polished_blackstone_bricks": {
+"id": 107029749702736,
+"hash": "0579ac986deb"
+},
+"fried/cracked_nether_bricks": {
+"id": 84060739032946,
+"hash": "775b0f26ad59"
+},
+"fried/cracked_stone_bricks": {
+"id": 130297766320176,
+"hash": "877725b28e14"
+},
+"fried/crafter_east": {
+"id": 104115797506291,
+"hash": "20f4edbb8c54"
+},
+"fried/crafter_east_crafting": {
+"id": 85072224746753,
+"hash": "010fefa3225d"
+},
+"fried/crafter_east_triggered": {
+"id": 79996403591409,
+"hash": "dc9a974e3c92"
+},
+"fried/crafter_north": {
+"id": 78736015541037,
+"hash": "c78ac5d23800"
+},
+"fried/crafter_bottom": {
+"id": 111978280007011,
+"hash": "452ccd84b42e"
+},
+"fried/crafter_north_crafting": {
+"id": 130846322226971,
+"hash": "2f4e7724fc18"
+},
+"fried/crafter_south": {
+"id": 109567645300663,
+"hash": "db86ebd4ac23"
+},
+"fried/crafter_south_triggered": {
+"id": 84566886209886,
+"hash": "ca3434decefa"
+},
+"fried/crafter_top": {
+"id": 121418274464794,
+"hash": "fa1d52f44a74"
+},
+"fried/crafter_top_crafting": {
+"id": 103236695370241,
+"hash": "63796ac3ef57"
+},
+"fried/crafter_top_triggered": {
+"id": 126812981765102,
+"hash": "f1bc9e51f1b9"
+},
+"fried/crafter_west": {
+"id": 108494852319575,
+"hash": "4c3c76f1fd33"
+},
+"fried/crafter_west_crafting": {
+"id": 113912252460713,
+"hash": "a81e6f186486"
+},
+"fried/crafter_west_triggered": {
+"id": 73002441998056,
+"hash": "fe0692ff7ca3"
+},
+"fried/creaking_heart": {
+"id": 86310037415533,
+"hash": "30bd597ddbdb"
+},
+"fried/creaking_heart_awake": {
+"id": 98604819185865,
+"hash": "0324d51f71b4"
+},
+"fried/creaking_heart_dormant": {
+"id": 124312985132305,
+"hash": "8aea44ed9b96"
+},
+"fried/creaking_heart_top_awake": {
+"id": 92605987090764,
+"hash": "8a1380d95c81"
+},
+"fried/creaking_heart_top_dormant": {
+"id": 92485754196170,
+"hash": "b2b13612c4c4"
+},
+"fried/creeper_skull_front": {
+"id": 77763484276762,
+"hash": "f38c105a3a7e"
+},
+"fried/creaking_heart_top": {
+"id": 81416592982557,
+"hash": "6de2db329fae"
+},
+"fried/creeper_skull_side": {
+"id": 129780200810202,
+"hash": "cfb8eaeabfc3"
+},
+"fried/creeper_skull_top": {
+"id": 116941585796671,
+"hash": "af1fbc62c0d5"
+},
+"fried/crimson_door_bottom": {
+"id": 116786967518555,
+"hash": "23742e2c87f4"
+},
+"fried/crimson_door_top": {
+"id": 126311468455397,
+"hash": "ef61d8d702d0"
+},
+"fried/crimson_fungus": {
+"id": 88269450814341,
+"hash": "05db00f30c94"
+},
+"fried/crimson_nylium": {
+"id": 77366430286729,
+"hash": "73a66727d9bd"
+},
+"fried/crimson_nylium_side": {
+"id": 120812474695907,
+"hash": "47fcb13896dc"
+},
+"fried/crimson_planks": {
+"id": 99329246187707,
+"hash": "90abe7dbc622"
+},
+"fried/crimson_roots": {
+"id": 72554355470071,
+"hash": "cfda914afb92"
+},
+"fried/crimson_roots_pot": {
+"id": 114240749801788,
+"hash": "ea366c4950a4"
+},
+"fried/crimson_stem": {
+"id": 121198704163224,
+"hash": "f5799ce1c41b"
+},
+"fried/crimson_stem_top": {
+"id": 78630818347806,
+"hash": "09451cddc478"
+},
+"fried/crimson_trapdoor": {
+"id": 101502862382554,
+"hash": "83cce212d366"
+},
+"fried/crying_obsidian": {
+"id": 96096654132051,
+"hash": "7a421493e912"
+},
+"fried/cut_copper": {
+"id": 129939946653529,
+"hash": "bd1ecea01065"
+},
+"fried/cut_red_sandstone": {
+"id": 131850091708690,
+"hash": "baed4f84369e"
+},
+"fried/cut_sandstone": {
+"id": 102984343905862,
+"hash": "2d1470e36609"
+},
+"fried/cyan_bed_foot_0": {
+"id": 98459457857792,
+"hash": "2cbd4bf76e2c"
+},
+"fried/cyan_bed_foot_180": {
+"id": 134444875803616,
+"hash": "292fe3530cb4"
+},
+"fried/cyan_bed_foot_270": {
+"id": 106711258251040,
+"hash": "deffc4821ec3"
+},
+"fried/cyan_bed_foot_90": {
+"id": 96724507114228,
+"hash": "0ba8b1dd2161"
+},
+"fried/cyan_bed_head_0": {
+"id": 113750954595097,
+"hash": "5d7b6e7c33bb"
+},
+"fried/cyan_bed_head_180": {
+"id": 120791727310141,
+"hash": "a99ac00deb9f"
+},
+"fried/cyan_bed_head_270": {
+"id": 114347109144825,
+"hash": "4fe2cf880c4a"
+},
+"fried/cyan_bed_head_90": {
+"id": 90820795395523,
+"hash": "e3cfcc76d011"
+},
+"fried/cyan_bed_side": {
+"id": 134788198199446,
+"hash": "d954b756a5c1"
+},
+"fried/cyan_candle": {
+"id": 137180324131942,
+"hash": "d73fef83eb2b"
+},
+"fried/cyan_candle_lit": {
+"id": 74551940880306,
+"hash": "82ea69bd265f"
+},
+"fried/cyan_concrete": {
+"id": 111133740066681,
+"hash": "a38534e0ffbd"
+},
+"fried/cyan_concrete_powder": {
+"id": 102059059089975,
+"hash": "6c314a2240b5"
+},
+"fried/cyan_glazed_terracotta": {
+"id": 90696583781925,
+"hash": "ee8438c932dc"
+},
+"fried/cyan_shulker_box": {
+"id": 132759235004231,
+"hash": "75133425c36c"
+},
+"fried/cyan_stained_glass": {
+"id": 96054796995214,
+"hash": "66c02781a760"
+},
+"fried/cyan_stained_glass_pane_top": {
+"id": 78566993374603,
+"hash": "07e16286bc47"
+},
+"fried/cyan_terracotta": {
+"id": 86133654724135,
+"hash": "6b674868ca0f"
+},
+"fried/cyan_wool": {
+"id": 110002371148984,
+"hash": "1aeb7296d310"
+},
+"fried/damaged_anvil_top": {
+"id": 121800301115753,
+"hash": "f5e3d9ea0e47"
+},
+"fried/dark_oak_door_bottom": {
+"id": 110745911810893,
+"hash": "850784834eb4"
+},
+"fried/dark_oak_door_top": {
+"id": 110541256046113,
+"hash": "80b6d5eaac40"
+},
+"fried/dark_oak_leaves": {
+"id": 140015581189200,
+"hash": "fa377a317901"
+},
+"fried/dark_oak_log": {
+"id": 93382064889702,
+"hash": "853933e2574b"
+},
+"fried/dark_oak_log_top": {
+"id": 72441380863210,
+"hash": "1fa1b8e4e1a9"
+},
+"fried/dark_oak_planks": {
+"id": 83288285838434,
+"hash": "17efdd52b448"
+},
+"fried/dark_oak_sapling": {
+"id": 122635148870333,
+"hash": "69c148a4e0ae"
+},
+"fried/dark_oak_trapdoor": {
+"id": 89127784904295,
+"hash": "f3abda241922"
+},
+"fried/dark_prismarine": {
+"id": 127139181440627,
+"hash": "f524ed4fbf7b"
+},
+"fried/daylight_detector_inverted_top": {
+"id": 104769049403925,
+"hash": "3e67578273d3"
+},
+"fried/daylight_detector_side": {
+"id": 79791299142665,
+"hash": "fbf20e6ba843"
+},
+"fried/daylight_detector_top": {
+"id": 122376552573533,
+"hash": "e1a24f0015e8"
+},
+"fried/dead_brain_coral": {
+"id": 109190629992134,
+"hash": "dd6d23c03636"
+},
+"fried/dead_brain_coral_block": {
+"id": 86263520348516,
+"hash": "f079579f298b"
+},
+"fried/dead_brain_coral_fan": {
+"id": 71445238457198,
+"hash": "7dc3e0db988b"
+},
+"fried/dead_bubble_coral": {
+"id": 125345399753687,
+"hash": "7a0ea0bdc509"
+},
+"fried/dead_bubble_coral_block": {
+"id": 116367291276980,
+"hash": "2abf72842adb"
+},
+"fried/dead_bubble_coral_fan": {
+"id": 113849330875142,
+"hash": "1ce51aa395a7"
+},
+"fried/dead_bush": {
+"id": 130715971066720,
+"hash": "35210614ac3c"
+},
+"fried/dead_fire_coral": {
+"id": 125751110755361,
+"hash": "cf0b9b36c562"
+},
+"fried/dead_fire_coral_block": {
+"id": 82729522685238,
+"hash": "2fab0c004c04"
+},
+"fried/dead_fire_coral_fan": {
+"id": 132164409864083,
+"hash": "dc7d7f5b4e7d"
+},
+"fried/dead_horn_coral": {
+"id": 81831400268771,
+"hash": "a05e374e6175"
+},
+"fried/dead_horn_coral_block": {
+"id": 116452810123742,
+"hash": "bea6bc45a1c6"
+},
+"fried/dead_horn_coral_fan": {
+"id": 121397782323983,
+"hash": "0f2defb80585"
+},
+"fried/dead_tube_coral": {
+"id": 102424359127131,
+"hash": "06e83e60adbb"
+},
+"fried/dead_tube_coral_block": {
+"id": 138154165598182,
+"hash": "8a9f61bc5283"
+},
+"fried/dead_tube_coral_fan": {
+"id": 121076190828904,
+"hash": "acedf39ba272"
+},
+"fried/deepslate_bricks": {
+"id": 111876233459872,
+"hash": "f8b8ece6aa49"
+},
+"fried/deepslate_coal_ore": {
+"id": 85144961179005,
+"hash": "ad3086b35f50"
+},
+"fried/deepslate_diamond_ore": {
+"id": 118463537382519,
+"hash": "3aa01dbfb3ec"
+},
+"fried/deepslate_emerald_ore": {
+"id": 73676805915171,
+"hash": "eeb1d30f63c9"
+},
+"fried/deepslate_redstone_ore": {
+"id": 74416975012352,
+"hash": "875dc56ce888"
+},
+"fried/deepslate_tiles": {
+"id": 125795673557212,
+"hash": "5d49c1fbda70"
+},
+"fried/destroy_stage_0": {
+"id": 90755709355793,
+"hash": "afb2b37d8236"
+},
+"fried/destroy_stage_1": {
+"id": 120714762996294,
+"hash": "5f633802e710"
+},
+"fried/destroy_stage_2": {
+"id": 76042930296639,
+"hash": "faaf32b81244"
+},
+"fried/destroy_stage_3": {
+"id": 82373742241069,
+"hash": "ded7b57bc5f4"
+},
+"fried/destroy_stage_4": {
+"id": 106936456984494,
+"hash": "b1b9b4975684"
+},
+"fried/destroy_stage_5": {
+"id": 84622027369069,
+"hash": "5550c3de59af"
+},
+"fried/destroy_stage_6": {
+"id": 131494758502924,
+"hash": "43869ccbb49c"
+},
+"fried/destroy_stage_7": {
+"id": 93201872085025,
+"hash": "db6618a5d9c4"
+},
+"fried/destroy_stage_8": {
+"id": 86600738603288,
+"hash": "bbfab40c8fa5"
+},
+"fried/destroy_stage_9": {
+"id": 85834492201379,
+"hash": "1db3f31bb29b"
+},
+"fried/detector_rail": {
+"id": 109437837605833,
+"hash": "53c2f0c57ff9"
+},
+"fried/detector_rail_on": {
+"id": 137910853923864,
+"hash": "bf0117a940ba"
+},
+"fried/diamond_block": {
+"id": 104676174151085,
+"hash": "89b08b11ab40"
+},
+"fried/diamond_ore": {
+"id": 72473276021494,
+"hash": "a433a4f5e440"
+},
+"fried/dirt_path_side": {
+"id": 88685742445276,
+"hash": "cb5e45e2b62e"
+},
+"fried/dirt_path_top": {
+"id": 80703944707460,
+"hash": "2488ec29555f"
+},
+"fried/dispenser_front": {
+"id": 128420227918327,
+"hash": "95a47c179b09"
+},
+"fried/dragon_egg": {
+"id": 77833829951917,
+"hash": "79e08296d6c9"
+},
+"fried/dispenser_front_vertical": {
+"id": 107980378226506,
+"hash": "9ed56b50fb93"
+},
+"fried/dragon_skull_front": {
+"id": 109894241892249,
+"hash": "c580f59918e3"
+},
+"fried/dragon_skull_side": {
+"id": 74171036386595,
+"hash": "7aa1dced550e"
+},
+"fried/dragon_skull_top": {
+"id": 86553276281159,
+"hash": "5e41855f8c68"
+},
+"fried/dried_kelp_bottom": {
+"id": 140336039209395,
+"hash": "22344057ab13"
+},
+"fried/dried_kelp_side": {
+"id": 130897509757058,
+"hash": "d3b06acaed16"
+},
+"fried/dried_kelp_top": {
+"id": 80088078349344,
+"hash": "78b74a01a79d"
+},
+"fried/dripstone_block": {
+"id": 110075786213653,
+"hash": "91c373381a5f"
+},
+"fried/dropper_front": {
+"id": 135903630577189,
+"hash": "e7331a6b0d21"
+},
+"fried/dropper_front_vertical": {
+"id": 102205284700257,
+"hash": "7a140e0ca69f"
+},
+"fried/emerald_block": {
+"id": 106437946622344,
+"hash": "019d04ced742"
+},
+"fried/emerald_ore": {
+"id": 124348657597701,
+"hash": "15c773c52570"
+},
+"fried/enchanting_table_bottom": {
+"id": 113283107815259,
+"hash": "404de64888e9"
+},
+"fried/enchanting_table_side": {
+"id": 117777323152354,
+"hash": "5ab50f129374"
+},
+"fried/enchanting_table_top": {
+"id": 95422968127313,
+"hash": "c5ff9291ebee"
+},
+"fried/ender_chest_front": {
+"id": 124156806266729,
+"hash": "dcd7f1e560c7"
+},
+"fried/ender_chest_side": {
+"id": 75510320774912,
+"hash": "af63f003d718"
+},
+"fried/ender_chest_top": {
+"id": 132820480590718,
+"hash": "4fc8e34c008e"
+},
+"fried/end_portal_frame_side": {
+"id": 138702798076699,
+"hash": "7edc5e894399"
+},
+"fried/end_portal_frame_top": {
+"id": 132941530976781,
+"hash": "03a76249994e"
+},
+"fried/end_rod": {
+"id": 81687254125894,
+"hash": "e8321388f09f"
+},
+"fried/end_stone": {
+"id": 98607901511132,
+"hash": "78fd93790206"
+},
+"fried/end_stone_bricks": {
+"id": 73623845760378,
+"hash": "6572dcdbd11d"
+},
+"fried/exposed_chiseled_copper": {
+"id": 76001895899626,
+"hash": "199dcb744454"
+},
+"fried/exposed_copper": {
+"id": 117882926149888,
+"hash": "84d58359307b"
+},
+"fried/exposed_copper_bars": {
+"id": 75379617946651,
+"hash": "4bd1cf39f3ca"
+},
+"fried/exposed_copper_block": {
+"id": 84756646701815,
+"hash": "507b70865464"
+},
+"fried/exposed_copper_bulb": {
+"id": 96292921857037,
+"hash": "660bb78b7dc6"
+},
+"fried/exposed_copper_bulb_lit": {
+"id": 85591868999754,
+"hash": "166b26317339"
+},
+"fried/exposed_copper_bulb_lit_powered": {
+"id": 108922631765135,
+"hash": "16d47fbe5f68"
+},
+"fried/exposed_copper_bulb_powered": {
+"id": 99126401691345,
+"hash": "77b01a13db43"
+},
+"fried/exposed_copper_chain": {
+"id": 79929343751004,
+"hash": "9aedc2200c69"
+},
+"fried/exposed_copper_chest_front": {
+"id": 92923611452369,
+"hash": "c4a665cc11e4"
+},
+"fried/exposed_copper_chest_side": {
+"id": 130449079712364,
+"hash": "e47ade3abe64"
+},
+"fried/exposed_copper_chest_top": {
+"id": 83558601269618,
+"hash": "642c08870d84"
+},
+"fried/exposed_copper_door_bottom": {
+"id": 89418623327718,
+"hash": "c53e52a4ac8a"
+},
+"fried/exposed_copper_door_top": {
+"id": 118292834234248,
+"hash": "456f93031d66"
+},
+"fried/exposed_copper_grate": {
+"id": 76970057068621,
+"hash": "e734d8661424"
+},
+"fried/exposed_copper_lantern": {
+"id": 128668165467151,
+"hash": "ef809421f848"
+},
+"fried/exposed_cut_copper": {
+"id": 91531007832433,
+"hash": "a26ffb448082"
+},
+"fried/exposed_copper_trapdoor": {
+"id": 98555014148524,
+"hash": "beda09127e4c"
+},
+"fried/exposed_lightning_rod": {
+"id": 110212594355477,
+"hash": "d8d385147f69"
+},
+"fried/fern": {
+"id": 103542227788421,
+"hash": "23f325dbff6d"
+},
+"fried/firefly_bush": {
+"id": 95789902057318,
+"hash": "face38296fc4"
+},
+"fried/fire_0": {
+"id": 79269670378475,
+"hash": "aa1fb23dc8ba"
+},
+"fried/fire_coral": {
+"id": 118715373276286,
+"hash": "f8231f670c9c"
+},
+"fried/fire_coral_block": {
+"id": 87427723204907,
+"hash": "e6b98c5d1552"
+},
+"fried/fire_coral_fan": {
+"id": 123038894397892,
+"hash": "0e2888afcf9c"
+},
+"fried/fletching_table_front": {
+"id": 76105967779801,
+"hash": "eafde226c33a"
+},
+"fried/fletching_table_side": {
+"id": 81650104037969,
+"hash": "5b675f652afb"
+},
+"fried/fletching_table_top": {
+"id": 119370234245518,
+"hash": "3ccec2bbe2e2"
+},
+"fried/flowering_azalea_leaves": {
+"id": 124376620926215,
+"hash": "d4c5302db932"
+},
+"fried/flowering_azalea_top": {
+"id": 123515697630841,
+"hash": "9bf4b465099e"
+},
+"fried/flower_pot": {
+"id": 91904965682426,
+"hash": "52737844b5c1"
+},
+"fried/frogspawn": {
+"id": 98321715998339,
+"hash": "4b88359c2aed"
+},
+"fried/frosted_ice_0": {
+"id": 130922965215512,
+"hash": "9f5fd7871594"
+},
+"fried/frosted_ice_1": {
+"id": 134635680325724,
+"hash": "2011916a9abd"
+},
+"fried/frosted_ice_2": {
+"id": 129788751579419,
+"hash": "c32cea9dffec"
+},
+"fried/frosted_ice_3": {
+"id": 76699294587847,
+"hash": "869b3a2fa4e4"
+},
+"fried/gilded_blackstone": {
+"id": 134023661083686,
+"hash": "eee4a9c28415"
+},
+"fried/glass_pane_top": {
+"id": 93286172106424,
+"hash": "561685f2faba"
+},
+"fried/glowstone": {
+"id": 97960118697233,
+"hash": "22169ef5fa4c"
+},
+"fried/glow_item_frame": {
+"id": 105010898084385,
+"hash": "0669a321e593"
+},
+"fried/golden_dandelion": {
+"id": 77468128134219,
+"hash": "08e84fd4f2f9"
+},
+"fried/gold_block": {
+"id": 113236927227854,
+"hash": "80dc2d10bfcc"
+},
+"fried/gray_bed_foot_0": {
+"id": 135262634616365,
+"hash": "c2ccf28591d5"
+},
+"fried/gray_bed_foot_180": {
+"id": 110322261324720,
+"hash": "d1c00c4b3784"
+},
+"fried/gray_bed_foot_270": {
+"id": 81810216315584,
+"hash": "609f2fb288a1"
+},
+"fried/gray_bed_foot_90": {
+"id": 83295843535265,
+"hash": "e8dcd6e77f9c"
+},
+"fried/gray_bed_head_0": {
+"id": 103868299384467,
+"hash": "cdadbac939af"
+},
+"fried/gray_bed_head_180": {
+"id": 74616900638834,
+"hash": "7050401700e9"
+},
+"fried/gray_bed_head_270": {
+"id": 80866484614038,
+"hash": "0c03298a0535"
+},
+"fried/gray_bed_head_90": {
+"id": 84097778876223,
+"hash": "0fe09cc75bb6"
+},
+"fried/gray_bed_side": {
+"id": 132929206928842,
+"hash": "387d6aadafd1"
+},
+"fried/gray_candle": {
+"id": 133964368600771,
+"hash": "ef9bd6dd6aa0"
+},
+"fried/gray_candle_lit": {
+"id": 138000950189203,
+"hash": "e578d7756425"
+},
+"fried/gray_concrete": {
+"id": 111471815788657,
+"hash": "d7a53fe40a16"
+},
+"fried/gray_concrete_powder": {
+"id": 81763179307612,
+"hash": "fd1ff261128a"
+},
+"fried/gray_glazed_terracotta": {
+"id": 114580008063142,
+"hash": "84a3adbecf57"
+},
+"fried/gray_shulker_box": {
+"id": 123709761302620,
+"hash": "9b3a579222a1"
+},
+"fried/gray_stained_glass": {
+"id": 131034825104798,
+"hash": "32a8a3b5eb3b"
+},
+"fried/gray_stained_glass_pane_top": {
+"id": 127649896624042,
+"hash": "7405464f828f"
+},
+"fried/gray_terracotta": {
+"id": 72924202891326,
+"hash": "d9fd122a6fa1"
+},
+"fried/gray_wool": {
+"id": 94490947159258,
+"hash": "05415e8f79fd"
+},
+"fried/green_bed_foot_0": {
+"id": 121453050550820,
+"hash": "c4c606e7634b"
+},
+"fried/green_bed_foot_180": {
+"id": 101544158712192,
+"hash": "6a2e0a9e152f"
+},
+"fried/green_bed_foot_270": {
+"id": 121281274851378,
+"hash": "bddd02da2ce2"
+},
+"fried/green_bed_foot_90": {
+"id": 105808621807136,
+"hash": "704bc1c72056"
+},
+"fried/green_bed_head_0": {
+"id": 125204442337656,
+"hash": "80575a161e50"
+},
+"fried/green_bed_head_180": {
+"id": 85785610051440,
+"hash": "0b07ff03f427"
+},
+"fried/green_bed_head_270": {
+"id": 79903151915328,
+"hash": "a136642194c5"
+},
+"fried/green_bed_head_90": {
+"id": 114275638902458,
+"hash": "9edf349156c0"
+},
+"fried/green_bed_side": {
+"id": 86829575661691,
+"hash": "d0e8bf0ccc0f"
+},
+"fried/green_candle": {
+"id": 132341230774565,
+"hash": "12e5f0bd4c19"
+},
+"fried/green_candle_lit": {
+"id": 106003207760707,
+"hash": "ac885adf5892"
+},
+"fried/green_concrete": {
+"id": 117501667385482,
+"hash": "6edd0aa3a206"
+},
+"fried/green_concrete_powder": {
+"id": 120419747803743,
+"hash": "9215e1047f0f"
+},
+"fried/green_shulker_box": {
+"id": 119199911773499,
+"hash": "e2cff805a317"
+},
+"fried/green_glazed_terracotta": {
+"id": 81559074831947,
+"hash": "340792aeb8ee"
+},
+"fried/green_stained_glass": {
+"id": 79712103502037,
+"hash": "ae6d4b2c2b91"
+},
+"fried/green_stained_glass_pane_top": {
+"id": 109788492570346,
+"hash": "04494a641f75"
+},
+"fried/green_terracotta": {
+"id": 104925760877275,
+"hash": "fcb4027c2c12"
+},
+"fried/green_wool": {
+"id": 133591498864055,
+"hash": "1b483cb2849b"
+},
+"fried/grindstone_round": {
+"id": 73864869697750,
+"hash": "47695ca44e5b"
+},
+"fried/grindstone_side": {
+"id": 122882090613945,
+"hash": "04eae0159efa"
+},
+"fried/hanging_roots": {
+"id": 112455066604771,
+"hash": "c9cc83453a4c"
+},
+"fried/hay_block_side": {
+"id": 75184172047578,
+"hash": "6b2a6cd7077d"
+},
+"fried/honeycomb_block": {
+"id": 137708194503586,
+"hash": "7cea537a4db3"
+},
+"fried/honey_block_bottom": {
+"id": 78941666844592,
+"hash": "0f5588529836"
+},
+"fried/hopper_inside": {
+"id": 122465608157883,
+"hash": "158b59d1100b"
+},
+"fried/hopper_outside": {
+"id": 104074544891636,
+"hash": "7987cd9f33a9"
+},
+"fried/hay_block_top": {
+"id": 125386995783829,
+"hash": "e5f527b37eca"
+},
+"fried/horn_coral": {
+"id": 94515127621200,
+"hash": "b59762b4169e"
+},
+"fried/horn_coral_block": {
+"id": 76512496285394,
+"hash": "a3a076b5e165"
+},
+"fried/horn_coral_fan": {
+"id": 120107092227922,
+"hash": "1c30bbbfe893"
+},
+"fried/ice": {
+"id": 121492242357457,
+"hash": "1cb30afd329a"
+},
+"fried/iron_bars": {
+"id": 105335938158502,
+"hash": "30714ac6b4de"
+},
+"fried/iron_block": {
+"id": 89312661001765,
+"hash": "620c72a6fe02"
+},
+"fried/iron_chain": {
+"id": 73265539678364,
+"hash": "4e55700e86b1"
+},
+"fried/iron_door_bottom": {
+"id": 92868868644617,
+"hash": "e15a896d8b55"
+},
+"fried/iron_door_top": {
+"id": 108490486155722,
+"hash": "7d89b3bec24a"
+},
+"fried/iron_trapdoor": {
+"id": 71545362533006,
+"hash": "85cbe9666baa"
+},
+"fried/item_frame": {
+"id": 136418035904604,
+"hash": "0b602482b8a2"
+},
+"fried/jack_o_lantern": {
+"id": 138415305202710,
+"hash": "199834e7222b"
+},
+"fried/jigsaw_bottom": {
+"id": 108607885292694,
+"hash": "9ec80e7e1a97"
+},
+"fried/jigsaw_lock": {
+"id": 109986758516756,
+"hash": "481a4083d139"
+},
+"fried/jigsaw_side": {
+"id": 116281338870457,
+"hash": "27e5dc79d2d9"
+},
+"fried/jigsaw_top": {
+"id": 116051716053709,
+"hash": "0d28eeecca63"
+},
+"fried/jukebox_side": {
+"id": 114880415446925,
+"hash": "958de5fd445b"
+},
+"fried/jukebox_top": {
+"id": 140504157815093,
+"hash": "0feea9998d2d"
+},
+"fried/jungle_door_bottom": {
+"id": 90521159747851,
+"hash": "c813da7f84e2"
+},
+"fried/jungle_door_top": {
+"id": 118572877148082,
+"hash": "de1e18a6df3d"
+},
+"fried/jungle_leaves": {
+"id": 140079448353706,
+"hash": "7f7df2a49d90"
+},
+"fried/jungle_log": {
+"id": 109253790166214,
+"hash": "9d446b63fabb"
+},
+"fried/jungle_planks": {
+"id": 99354287142178,
+"hash": "84d4feebe65e"
+},
+"fried/jungle_log_top": {
+"id": 70808862076375,
+"hash": "038b979cff7d"
+},
+"fried/jungle_sapling": {
+"id": 106884516086200,
+"hash": "229af3fdb80b"
+},
+"fried/jungle_trapdoor": {
+"id": 100370327219040,
+"hash": "5564424e9e98"
+},
+"fried/ladder": {
+"id": 99894789894055,
+"hash": "677757289428"
+},
+"fried/lantern": {
+"id": 96156361373682,
+"hash": "e54b1718d988"
+},
+"fried/lapis_block": {
+"id": 123791308399180,
+"hash": "5298ddb52900"
+},
+"fried/large_amethyst_bud": {
+"id": 130389229021956,
+"hash": "52eba5265520"
+},
+"fried/large_fern_bottom": {
+"id": 103238497094111,
+"hash": "0f5d8d00b1ad"
+},
+"fried/large_fern_top": {
+"id": 78141562896166,
+"hash": "0e078d1c711a"
+},
+"fried/lectern_front": {
+"id": 126291457506903,
+"hash": "5627c1b44a93"
+},
+"fried/lectern_base": {
+"id": 95860432586775,
+"hash": "da5a60a73416"
+},
+"fried/lectern_sides": {
+"id": 96193811044810,
+"hash": "36a81321b734"
+},
+"fried/lightning_rod": {
+"id": 86599820088891,
+"hash": "cc4a61f11434"
+},
+"fried/lightning_rod_on": {
+"id": 127350845918094,
+"hash": "3873307520e6"
+}
+}

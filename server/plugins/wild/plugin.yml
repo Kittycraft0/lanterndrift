@@ -1,0 +1,21 @@
+name: WildTeleport
+version: 1.5
+main: com.mcserver.wildteleport.WildTeleport
+api-version: "1.21"
+commands:
+  wild:
+    description: Leave your inventory in a chest and teleport to a random land location in the wild.
+    usage: /wild [player]
+  spawn:
+    description: Leave your inventory in a chest and respawn at world spawn as if freshly spawned.
+    usage: /spawn [player]
+permissions:
+  wild.use:
+    description: Allows using /wild (allowed by default unless explicitly negated)
+    default: true
+  wild.spawn:
+    description: Allows using /spawn (allowed by default unless explicitly negated)
+    default: true
+  wild.others:
+    description: Allows running /wild or /spawn on another player
+    default: op

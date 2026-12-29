@@ -1,0 +1,4 @@
+name: SimpleDeathChest
+version: 1.5
+main: com.mcserver.simpledeathchest.SimpleDeathChest
+api-version: "1.21"

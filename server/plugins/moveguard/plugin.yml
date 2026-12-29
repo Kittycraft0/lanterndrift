@@ -1,0 +1,5 @@
+name: MoveGuard
+version: 1.0
+main: com.mcserver.moveguard.MoveGuard
+api-version: "1.21"
+depend: [packetevents]

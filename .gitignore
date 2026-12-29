@@ -1,0 +1,30 @@
+node_modules/
+# These hold your private bridge key or Minecraft sign-ins
+bridge/config.json
+bridge/accounts/
+game/link.json
+game/publish.json
+game/publish.alt.json
+Lanterndrift.rbxlx
+Lanterndrift.rbxl
+# Between two private machines
+mailbox/
+bridge/banned.json
+# Made by build.mjs
+game/shared/TextureData.luau
+game/shared/SoundData.luau
+game/textures/ids.alt.json
+# Made by game/textures/make.py, game/sounds/make.py and game/resourcepack/make.py. The packs are under Releases.
+game/textures/png/
+game/sounds/source/
+game/resourcepack/*.zip
+game/resourcepack/fried_preview.png
+game/resourcepack/work/
+# https://github.com/lune-org/lune/releases
+game/tools/lune.exe
+game/store/*.log
+game/store/*.fast.png
+__pycache__/
+bot/memory/
+bot/logs/
+.env

@@ -1,0 +1,6 @@
+name: NoReports
+version: '1.0'
+main: NoReports
+api-version: '1.21'
+description: Keeps chat unsigned so it cannot be reported to Mojang
+depend: [packetevents]

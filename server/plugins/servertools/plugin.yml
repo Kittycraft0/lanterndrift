@@ -1,0 +1,28 @@
+name: ServerTools
+version: '2.0'
+main: ServerTools
+api-version: '1.21'
+description: This server's own commands, scores, bot rules and safe backups
+depend: [LuckPerms]
+softdepend: [DiscordSRV]
+loadbefore: [Multiverse-Core]
+commands:
+  score:
+    description: Show a player's score, or the best scores.
+    usage: /score [player|top]
+  world:
+    description: Pick a world to go to.
+    usage: /world [name]
+  deaths:
+    description: Where and how you died.
+    usage: /deaths [player] [number]
+  vanish:
+    description: Become invisible, as if you had left.
+    usage: /vanish
+    aliases: [v]
+  nobots:
+    description: Areas where bots can't change anything.
+    usage: /nobots [add NAME DISTANCE | remove NAME | mark PLAYER | unmark PLAYER]
+  rank:
+    description: See or change someone's rank.
+    usage: /rank NAME [default|elevated|operator|admin|owner]

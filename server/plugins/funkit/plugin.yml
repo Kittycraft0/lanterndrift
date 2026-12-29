@@ -1,0 +1,28 @@
+name: FunKit
+version: '1.2'
+main: FunKit
+api-version: '1.21'
+description: Ride players, turn into blocks, and see your own disguise
+depend: [packetevents]
+softdepend: [AdvancedMorph]
+commands:
+  ride:
+    description: Ride another player. Sneak to get off.
+    usage: /ride <player>
+    permission: funkit.ride
+  blockmorph:
+    description: Look like a block. Stand still to lock into place.
+    usage: /blockmorph <block|off>
+    permission: funkit.blockmorph
+  morphview:
+    description: See yourself as the block or mob you are disguised as.
+    usage: /morphview <full|flat|off>
+    permission: funkit.morphview
+  morphsize:
+    description: Choose how tall you are while disguised.
+    usage: /morphsize <auto|blocks>
+    permission: funkit.morphview
+permissions:
+  funkit.ride: {default: op}
+  funkit.blockmorph: {default: op}
+  funkit.morphview: {default: op}

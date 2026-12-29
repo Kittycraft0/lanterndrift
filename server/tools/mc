@@ -1,0 +1,13 @@
+#!/bin/bash
+# Runs a command in the Minecraft server's console and shows what the server says in the next 2 seconds.
+#   tools/mc list
+#   tools/mc say Restart in 5 minutes
+#   MC_WAIT=5 tools/mc save-all flush      wait longer for slow commands
+# No slash in front. The console has every permission.
+[ $# -gt 0 ] || { sed -n '2,6p' "$0"; exit 1; }
+LOG=$HOME/mcserver/logs/latest.log PIPE=/run/mcserver.console
+[ -p $PIPE ] && systemctl is-active -q mcserver || { echo "The server is not running."; exit 1; }
+FROM=$(( $(stat -c %s $LOG) + 1 ))
+printf '%s\n' "$*" > $PIPE
+sleep "${MC_WAIT:-2}"
+tail -c +$FROM $LOG | grep -v '\[MoveGuard\]'
