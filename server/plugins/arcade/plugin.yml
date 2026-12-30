@@ -1,5 +1,5 @@
 name: Arcade
-version: '1.0'
+version: '1.1'
 main: Arcade
 api-version: '1.21'
 description: Minigames with portals, waiting rooms and maps made fresh for every match
@@ -13,6 +13,10 @@ commands:
   duel:
     description: Challenge a player.
     usage: /duel PLAYER [game], /duel accept [player], /duel deny [player]
+  trial:
+    description: Skill trials, courses against the clock.
+    usage: /trial [COURSE [fair | open] | again | top [COURSE] | mode fair | mode open | lobby]
+    aliases: [trials]
   leave:
     description: Leave the minigame you are in.
     usage: /leave

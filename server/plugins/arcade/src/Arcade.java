@@ -86,6 +86,7 @@ public class Arcade extends JavaPlugin implements Listener {
 
     World world;
     private Hall hall;
+    private Trials trials;
     private final List<Match> matches = new ArrayList<>();
     private final Map<UUID, List<Invite>> invites = new HashMap<>();
     private final Map<UUID, Long> hurt = new HashMap<>(), portalWait = new HashMap<>();
@@ -124,7 +125,10 @@ public class Arcade extends JavaPlugin implements Listener {
         world.setPVP(true);
         getServer().getPluginManager().registerEvents(this, this);
         Bukkit.getScheduler().runTaskTimer(this, this::tick, 1, 1);
-        Bukkit.getScheduler().runTaskLater(this, () -> hall = new Hall(lobby), 5); // after ServerTools has set up that world
+        Bukkit.getScheduler().runTaskLater(this, () -> {
+            hall = new Hall(lobby);
+            trials = new Trials(this, lobby);
+        }, 5); // after ServerTools has set up that world
     }
 
     /**
@@ -165,6 +169,7 @@ public class Arcade extends JavaPlugin implements Listener {
             p.setScoreboard(Bukkit.getScoreboardManager().getMainScoreboard());
             if (p.isOnline()) sendBack(p);
         }
+        if (trials != null) trials.close();
     }
 
     private void tick() {
@@ -178,7 +183,7 @@ public class Arcade extends JavaPlugin implements Listener {
             }
         }
         matches.removeIf(m -> m.state == Match.State.GONE);
-        if (hall != null && ticks % 20 == 0) for (Kind k : Kind.values()) {
+        if (hall != null && ticks % 20 == 0) for (Kind k : Kind.GAMES) {
             int waiting = 0, playing = 0;
             for (Match m : matches) if (m.kind == k) {
                 if (m.state == Match.State.WAITING) waiting += m.members.size();
@@ -186,6 +191,7 @@ public class Arcade extends JavaPlugin implements Listener {
             }
             hall.show(k, waiting, playing);
         }
+        if (trials != null && ticks % 40 == 0) trials.everySecond();
         for (Player p : world.getPlayers()) { // nobody should be left standing in an empty arena
             if (ticks % 40 == 0 && matchOf(p) == null && !p.isOp()) sendBack(p);
         }
@@ -221,7 +227,7 @@ public class Arcade extends JavaPlugin implements Listener {
         call("FunKit", "undisguise", new Class<?>[] {Player.class}, p);
     }
 
-    private boolean isBot(Player p) {
+    boolean isBot(Player p) {
         return Boolean.TRUE.equals(call("ServerTools", "isMarkedBot", new Class<?>[] {Player.class}, p));
     }
 
@@ -310,14 +316,35 @@ public class Arcade extends JavaPlugin implements Listener {
 
     private Match create(Kind k, boolean open) {
         int slot = 0;
-        while (true) {
-            int s = slot;
-            if (matches.stream().noneMatch(m -> m.slot == s)) break;
-            slot++;
-        }
+        while (taken(slot)) slot++;
         Match m = k.create(this, slot, open);
         matches.add(m);
         return m;
+    }
+
+    void startTrial(Player p, Course c, boolean fair) {
+        String why = cannotJoin(p, false);
+        if (why != null) {
+            bad(p, you(why));
+            return;
+        }
+        int slot = 0;
+        while (taken(slot)) slot++;
+        Trial t = new Trial(this, trials, slot, c, fair);
+        matches.add(t);
+        enter(t, p);
+        // Back to the trials' own corner, rather than to the portals.
+        if (LOBBY.equals(p.getPersistentDataContainer().get(originKey, PersistentDataType.STRING))) {
+            p.getPersistentDataContainer().set(originKey, PersistentDataType.STRING, trials.lobbyPlace());
+        }
+    }
+
+    private boolean taken(int slot) {
+        return matches.stream().anyMatch(m -> m.slot == slot);
+    }
+
+    List<Match> matches() {
+        return matches;
     }
 
     private void join(Player p, Kind k) {
@@ -357,6 +384,9 @@ public class Arcade extends JavaPlugin implements Listener {
             case "duel" -> {
                 return duel(s, a);
             }
+            case "trial" -> {
+                return trials == null ? bad(s, "Not ready yet.") : trials.command(s, a);
+            }
             default -> { }
         }
         if (a.length == 0) {
@@ -388,7 +418,7 @@ public class Arcade extends JavaPlugin implements Listener {
             }
             case "list" -> {
                 if (matches.isEmpty()) return good(s, "No games are running. Games: " + names());
-                for (Match m : matches) good(s, m.kind.title + ": " + m.members.size() + " players, " + (m.state == Match.State.WAITING ? "waiting" : "playing"));
+                for (Match m : matches) good(s, m.title() + ": " + m.members.size() + (m.members.size() == 1 ? " player, " : " players, ") + (m.state == Match.State.WAITING ? "waiting" : "playing"));
                 return true;
             }
             case "top" -> {
@@ -437,14 +467,14 @@ public class Arcade extends JavaPlugin implements Listener {
     }
 
     private static String names() {
-        return String.join(", ", Arrays.stream(Kind.values()).map(Kind::id).toList());
+        return String.join(", ", Arrays.stream(Kind.GAMES).map(Kind::id).toList());
     }
 
     private boolean leave(Player p) {
         Match m = matchOf(p);
         if (m == null) return bad(p, "You are not in a game. Use /world to change worlds.");
         m.remove(p, true);
-        return good(p, "You left " + m.kind.title + ".");
+        return good(p, "You left " + m.title() + ".");
     }
 
     private Player find(CommandSender by, String name) {
@@ -563,7 +593,7 @@ public class Arcade extends JavaPlugin implements Listener {
         Map<String, Integer> all = new HashMap<>();
         if (w != null) for (String n : w.getKeys(false)) {
             int sum = 0;
-            for (Kind x : Kind.values()) if (k == null || x == k) sum += w.getInt(n + "." + x.id());
+            for (Kind x : Kind.GAMES) if (k == null || x == k) sum += w.getInt(n + "." + x.id());
             if (sum > 0) all.put(n.replace('~', '.'), sum);
         }
         s.sendMessage(Component.text("Most wins" + (k == null ? "" : " in " + k.title), NamedTextColor.GOLD));
@@ -578,7 +608,7 @@ public class Arcade extends JavaPlugin implements Listener {
         return true;
     }
 
-    private static boolean bad(CommandSender to, String text) {
+    static boolean bad(CommandSender to, String text) {
         to.sendMessage(Component.text(text, NamedTextColor.RED));
         return true;
     }
@@ -586,11 +616,13 @@ public class Arcade extends JavaPlugin implements Listener {
     @Override
     public List<String> onTabComplete(CommandSender s, Command command, String label, String[] a) {
         String typed = a[a.length - 1].toLowerCase(Locale.ROOT);
-        Stream<String> games = Arrays.stream(Kind.values()).map(Kind::id);
+        Stream<String> games = Arrays.stream(Kind.GAMES).map(Kind::id);
         Stream<String> people = Bukkit.getOnlinePlayers().stream().filter(p -> !(s instanceof Player b) || b.canSee(p)).map(Player::getName);
         boolean op = s.hasPermission("arcade.force");
         Stream<String> out = switch (command.getName()) {
             case "shop" -> a.length == 1 ? BedWars.SHOP.stream().map(BedWars.Offer::id) : Stream.<String>empty();
+            case "trial" -> trials == null ? Stream.<String>empty() : a.length == 1 ? trials.words().stream() : a.length != 2 ? Stream.<String>empty()
+                : a[0].equalsIgnoreCase("top") ? trials.courses.keySet().stream() : Stream.of("fair", "open");
             case "duel" -> a.length == 1 ? Stream.concat(Stream.of("accept", "deny"), people) : a.length == 2 ? games : Stream.<String>empty();
             case "game" -> {
                 if (a.length == 1) yield Stream.concat(Stream.of("join", "leave", "invite", "accept", "deny", "list", "top", "block"), op ? Stream.of("force", "start", "stop", "huntsize") : Stream.empty());
@@ -611,7 +643,7 @@ public class Arcade extends JavaPlugin implements Listener {
     private void menu(Player p) {
         Inventory[] box = new Inventory[1];
         box[0] = Bukkit.createInventory(new Menu(box), 9, Component.text("Pick a game"));
-        for (Kind k : Kind.values()) {
+        for (Kind k : Kind.GAMES) {
             ItemStack i = item(k.icon, k.title, 1);
             i.editMeta(m -> m.lore(List.of(Component.text(k.about, NamedTextColor.GRAY).decoration(TextDecoration.ITALIC, false))));
             box[0].setItem(k.ordinal(), i);
@@ -626,9 +658,12 @@ public class Arcade extends JavaPlugin implements Listener {
         InventoryHolder h = e.getView().getTopInventory().getHolder(false);
         if (!(e.getWhoClicked() instanceof Player p)) return;
         int slot = e.getRawSlot();
-        if (h instanceof Menu) {
+        if (h instanceof Trials.Menu t) {
             e.setCancelled(true);
-            if (slot >= 0 && slot < Kind.values().length) later(p, () -> join(p, Kind.values()[slot]));
+            trials.click(p, t, slot);
+        } else if (h instanceof Menu) {
+            e.setCancelled(true);
+            if (slot >= 0 && slot < Kind.GAMES.length) later(p, () -> join(p, Kind.GAMES[slot]));
         } else if (h instanceof BedWars.Shop s) {
             e.setCancelled(true);
             if (slot >= 0 && slot < BedWars.SHOP.size()) s.match().buy(p, BedWars.SHOP.get(slot).id());
@@ -651,7 +686,7 @@ public class Arcade extends JavaPlugin implements Listener {
     @EventHandler
     public void onDrag(InventoryDragEvent e) {
         InventoryHolder h = e.getView().getTopInventory().getHolder(false);
-        if (h instanceof Menu || h instanceof BedWars.Shop || h instanceof Hunt.Picker) e.setCancelled(true);
+        if (h instanceof Menu || h instanceof Trials.Menu || h instanceof BedWars.Shop || h instanceof Hunt.Picker) e.setCancelled(true);
     }
 
     @EventHandler
@@ -660,6 +695,16 @@ public class Arcade extends JavaPlugin implements Listener {
         Match m = matchOf(p);
         if (m == null || e.getItem() == null || e.getHand() != EquipmentSlot.HAND || !e.getAction().isRightClick()) return;
         if (m.state == Match.State.WAITING && e.getItem().getType() == Material.SLIME_BALL) later(p, () -> leave(p));
+        if (m instanceof Trial t && t.resting()) {
+            e.setCancelled(true);
+            switch (e.getItem().getType()) {
+                case LIME_DYE -> Bukkit.getScheduler().runTask(this, () -> t.again(p));
+                case CLOCK -> Bukkit.getScheduler().runTask(this, () -> trials.command(p, new String[0]));
+                case SLIME_BALL -> later(p, () -> leave(p));
+                default -> { }
+            }
+            return;
+        }
         if (m instanceof Hunt h && e.getItem().getType() == Material.CHEST) {
             e.setCancelled(true);
             h.openPicker(p);
@@ -679,7 +724,7 @@ public class Arcade extends JavaPlugin implements Listener {
         Location f = e.getFrom(), t = e.getTo();
         if (p.getWorld() == world) {
             Match m = matchOf(p);
-            if (m != null && m.state == Match.State.READY && (f.getX() != t.getX() || f.getZ() != t.getZ())) {
+            if (m != null && m.frozen() && (f.getX() != t.getX() || f.getZ() != t.getZ())) {
                 Location stay = f.clone();
                 stay.setY(t.getY());
                 stay.setYaw(t.getYaw());
@@ -687,6 +732,7 @@ public class Arcade extends JavaPlugin implements Listener {
                 e.setTo(stay);
             }
         } else if (hall != null && (f.getBlockX() != t.getBlockX() || f.getBlockZ() != t.getBlockZ())) {
+            if (trials != null) trials.plate(p, t);
             Kind k = hall.portal(t);
             if (k == null || System.currentTimeMillis() - portalWait.getOrDefault(p.getUniqueId(), 0L) < 2000) return;
             portalWait.put(p.getUniqueId(), System.currentTimeMillis());
@@ -753,6 +799,7 @@ public class Arcade extends JavaPlugin implements Listener {
             e.setCancelled(true);
             return;
         }
+        if (m instanceof Trial t) t.dugBlock(e.getPlayer(), e.getBlock());
         m.unplaced(e.getBlock());
         if (!m.dropsBlocks()) e.setDropItems(false);
         e.setExpToDrop(0);
@@ -777,6 +824,7 @@ public class Arcade extends JavaPlugin implements Listener {
             return;
         }
         m.placed(e.getBlock());
+        if (m instanceof Trial t) t.putBlock(e);
         if (e.getBlock().getType() == Material.TNT) { // lights itself
             Block b = e.getBlock();
             Bukkit.getScheduler().runTask(this, () -> {
@@ -802,6 +850,11 @@ public class Arcade extends JavaPlugin implements Listener {
     @EventHandler(ignoreCancelled = true)
     public void onFlow(org.bukkit.event.block.BlockFromToEvent e) {
         if (e.getBlock().getWorld() != world) return;
+        for (Match m : matches) if (m instanceof Trial t && t.owns(e.getBlock())) {
+            if (t.mayFlow(e.getToBlock())) t.note(e.getToBlock());
+            else e.setCancelled(true);
+            return;
+        }
         for (Match m : matches) if (m.wasPlaced(e.getBlock())) {
             if (e.getToBlock().getY() < Match.Y - 12) e.setCancelled(true);
             else m.placed(e.getToBlock());
@@ -826,6 +879,20 @@ public class Arcade extends JavaPlugin implements Listener {
             for (Match m : matches) if (m.inside(b.getLocation())) return !(m instanceof Games.SkyWars) && !m.wasPlaced(b);
             return true;
         });
+    }
+
+    /** Swings are how a recording shows clicking. */
+    @EventHandler
+    public void onSwing(org.bukkit.event.player.PlayerAnimationEvent e) {
+        if (e.getPlayer().getWorld() == world && matchOf(e.getPlayer()) instanceof Trial t) t.swing();
+    }
+
+    /** Endermen take no blocks from the courses. Sand and gravel may fall. */
+    @EventHandler(ignoreCancelled = true)
+    public void onChange(org.bukkit.event.entity.EntityChangeBlockEvent e) {
+        if (e.getBlock().getWorld() != world) return;
+        if (e.getEntity() instanceof org.bukkit.entity.Enderman) e.setCancelled(true);
+        else for (Match m : matches) if (m instanceof Trial t && t.owns(e.getBlock())) t.note(e.getBlock());
     }
 
     /** Ice, snow and fire: the maps stay as they were made. */
@@ -867,7 +934,7 @@ public class Arcade extends JavaPlugin implements Listener {
         Match m = matchOf(e.getPlayer());
         if (m == null) return;
         String c = e.getMessage().toLowerCase(Locale.ROOT).split("\\s+")[0].replaceFirst("^/([a-z0-9_-]+:)?", "");
-        if (List.of("game", "duel", "leave", "shop", "help", "msg", "tell", "w", "r", "me", "list", "score", "voicechat", "dvc", "discord", "kick", "ban", "stop").contains(c)) return;
+        if (List.of("game", "duel", "trial", "trials", "leave", "shop", "help", "msg", "tell", "w", "r", "me", "list", "score", "voicechat", "dvc", "discord", "kick", "ban", "stop").contains(c)) return;
         e.setCancelled(true);
         bad(e.getPlayer(), "Not during a game. /leave to stop playing.");
     }
@@ -887,6 +954,7 @@ public class Arcade extends JavaPlugin implements Listener {
         invites.remove(e.getPlayer().getUniqueId());
         hurt.remove(e.getPlayer().getUniqueId());
         portalWait.remove(e.getPlayer().getUniqueId());
+        if (trials != null) trials.quit(e.getPlayer());
     }
 
     /** They disconnected during a game: the match is over for them, so put them back where they came from. */

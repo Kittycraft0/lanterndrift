@@ -4,16 +4,19 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonParser;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
-import java.util.concurrent.ThreadLocalRandom;
+import java.util.WeakHashMap;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.Registry;
-import org.bukkit.enchantments.Enchantment;
+import org.bukkit.entity.Creeper;
+import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -25,15 +28,14 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.SkullMeta;
 import org.bukkit.plugin.java.JavaPlugin;
 
-/** Mobs rarely drop their head when a player kills them, and a player's head goes in their death chest. */
+/** Mobs drop their head only when a charged creeper blows them up, and a player's head goes in their death chest. */
 final class Heads implements Listener {
-    private static final double CHANCE = 0.02, PER_LOOTING = 0.005, BOSS_CHANCE = 0.1;
-    private static final Map<String, Material> VANILLA = Map.of("skeleton", Material.SKELETON_SKULL,
-        "wither_skeleton", Material.WITHER_SKELETON_SKULL, "zombie", Material.ZOMBIE_HEAD, "creeper", Material.CREEPER_HEAD,
-        "piglin", Material.PIGLIN_HEAD, "ender_dragon", Material.DRAGON_HEAD);
+    /** Minecraft itself drops these from a charged creeper. Adding ours would give two. */
+    private static final Set<String> VANILLA = Set.of("skeleton", "wither_skeleton", "zombie", "creeper", "piglin");
 
     private final Map<String, String> textures = new HashMap<>();
-    double chance = CHANCE;
+    /** One head per creeper, like in Minecraft. */
+    private final Set<Entity> used = Collections.newSetFromMap(new WeakHashMap<>());
 
     Heads(JavaPlugin plugin) {
         try (var in = new InputStreamReader(plugin.getResource("heads.json"), StandardCharsets.UTF_8)) {
@@ -43,25 +45,26 @@ final class Heads implements Listener {
         } catch (Exception e) {
             plugin.getLogger().warning("No mob heads: " + e);
         }
-        chance = Double.parseDouble(System.getProperty("servertools.headchance", "" + CHANCE));
     }
 
     @EventHandler(ignoreCancelled = true)
     public void onMobDeath(EntityDeathEvent event) {
         LivingEntity mob = event.getEntity();
-        Player killer = mob.getKiller();
-        if (mob instanceof Player || killer == null || !Worlds.isSurvival(mob.getWorld())) return;
+        if (mob instanceof Player || !Worlds.isSurvival(mob.getWorld())) return;
+        if (!(event.getDamageSource().getCausingEntity() instanceof Creeper creeper) || !creeper.isPowered() || used.contains(creeper)) return;
         String type = mob.getType().getKey().getKey();
-        boolean boss = type.equals("wither") || type.equals("warden") || type.equals("elder_guardian") || type.equals("ender_dragon");
-        double odds = boss ? Math.max(chance, BOSS_CHANCE)
-            : chance + PER_LOOTING * killer.getInventory().getItemInMainHand().getEnchantmentLevel(Enchantment.LOOTING);
-        if (ThreadLocalRandom.current().nextDouble() >= odds) return;
+        if (VANILLA.contains(type)) {
+            used.add(creeper);
+            return;
+        }
         ItemStack head = mobHead(mob, type);
-        if (head != null) event.getDrops().add(head);
+        if (head == null) return;
+        used.add(creeper);
+        event.getDrops().add(head);
     }
 
     private ItemStack mobHead(LivingEntity mob, String type) {
-        if (VANILLA.containsKey(type)) return new ItemStack(VANILLA.get(type));
+        if (type.equals("ender_dragon")) return new ItemStack(Material.DRAGON_HEAD);
         String texture = textures.get(type);
         if (texture == null) return null;
         ItemStack head = new ItemStack(Material.PLAYER_HEAD);

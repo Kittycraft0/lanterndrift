@@ -50,7 +50,7 @@ abstract class Match {
     private final Map<UUID, UUID> lastHit = new HashMap<>();
     private final Map<UUID, Long> lastHitAt = new HashMap<>();
     private final Set<Block> placed = new java.util.HashSet<>();
-    private final BossBar bar;
+    final BossBar bar;
     State state = State.WAITING;
     int seconds;      // since the state began
     int players;      // how many started
@@ -72,6 +72,25 @@ abstract class Match {
     }
 
     // ---- what each game fills in ----
+
+    String title() {
+        return kind.title;
+    }
+
+    /** Nobody may walk yet. */
+    boolean frozen() {
+        return state == State.READY;
+    }
+
+    /** Whether it begins with three, two, one. */
+    boolean countdown() {
+        return true;
+    }
+
+    void drawBar(int left) {
+        bar.name(Component.text(kind.title + "  " + left / 60 + ":" + String.format("%02d", left % 60)));
+        bar.progress(Math.clamp((float) left / limit(), 0, 1));
+    }
 
     abstract void build();
 
@@ -292,8 +311,7 @@ abstract class Match {
                     everySecond();
                     if (state != State.PLAYING) return;
                     int left = limit() - seconds;
-                    bar.name(Component.text(kind.title + "  " + left / 60 + ":" + String.format("%02d", left % 60)));
-                    bar.progress(Math.clamp((float) left / limit(), 0, 1));
+                    drawBar(left);
                     drawSidebar();
                     if (left <= 0) timeUp();
                     for (Player p : online()) if (p.getGameMode() == GameMode.SPECTATOR && !near(p)) p.teleport(maps.facingMiddle(0.5, 14, 8.5));
@@ -352,7 +370,7 @@ abstract class Match {
 
     private void begin() {
         board = Bukkit.getScoreboardManager().getNewScoreboard();
-        side = board.registerNewObjective("arcade", Criteria.DUMMY, Component.text(kind.title, NamedTextColor.GOLD));
+        side = board.registerNewObjective("arcade", Criteria.DUMMY, Component.text(title(), NamedTextColor.GOLD));
         side.setDisplaySlot(DisplaySlot.SIDEBAR);
         side.numberFormat(NumberFormat.blank());
         enter(State.READY);
@@ -369,6 +387,10 @@ abstract class Match {
         nameColors();
         drawSidebar();
         checkWinner(); // everyone else may have left while the map was made
+        if (!countdown() && state == State.READY) {
+            enter(State.PLAYING);
+            started();
+        }
     }
 
     void nameColors() {}

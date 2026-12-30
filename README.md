@@ -14,6 +14,7 @@ Unofficial. Not made by or connected with Mojang, Microsoft or Roblox. None of t
 | [`game/`](game) | The Roblox game, in Luau: drawing the block world, movement, digging, bag, chat, creatures, sounds, textures |
 | [`bridge/`](bridge) | A Node.js program next to the Minecraft server. It logs every Roblox player in as a Minecraft player and translates |
 | [`server/`](server) | Our own plugins for that server (minigames, death chests, vanish, ranks, names) and its tools |
+| [`trials/`](trials/HELPER.md) | Timed courses on the server for people and bots: the helper for bot authors, and how to add your own course |
 | [`bot/`](bot) | QwenVoyager: bots that play survival by themselves, up to the ender dragon, with a language model on the same PC |
 
 ```

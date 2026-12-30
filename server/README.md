@@ -4,7 +4,7 @@ Made for a Purpur 26.3 server behind a Velocity proxy. Every plugin is a few Jav
 
 | Plugin | What it does |
 |---|---|
-| `arcade` | Minigames: Duel, Sumo, Spleef, TNT Run, SkyWars, BedWars and Block Hunt. Every match gets a newly made map, and players return to where they were with their own items |
+| `arcade` | Minigames: Duel, Sumo, Spleef, TNT Run, SkyWars, BedWars and Block Hunt. Every match gets a newly made map, and players return to where they were with their own items. Also the skill trials: timed courses for people and bots, see [`trials`](../trials/HELPER.md) |
 | `deathchest` | Puts a dead player's items into a chest, and also items that would burn, despawn or fall into the void |
 | `funkit` | Ride players and creatures, turn into blocks, see your own disguise |
 | `moveguard` | Keeps bots with imperfect movement packets from being kicked |

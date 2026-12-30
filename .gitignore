@@ -35,3 +35,6 @@ tools/reports.json
 tools/reports-decided.json
 # Far land, read from the world
 bridge/horizon/
+# Opens the skill trials' interface
+trials/link.json
+trials/runs/

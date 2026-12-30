@@ -23,7 +23,7 @@ final class Hall {
         if (world.getBlockAt(X, Y, 0).getType().isAir()) build();
         world.setSpawnLocation(new Location(world, X, Y + 1, 0, 180, 0));
         for (TextDisplay t : world.getEntitiesByClass(TextDisplay.class)) if (t.getScoreboardTags().contains("arcade")) t.remove();
-        for (Kind k : Kind.values()) {
+        for (Kind k : Kind.GAMES) {
             sign(k);
         }
     }
@@ -38,11 +38,11 @@ final class Hall {
     }
 
     private static int x(Kind k) {
-        return X + (k.ordinal() - Kind.values().length / 2) * STEP;
+        return X + (k.ordinal() - Kind.GAMES.length / 2) * STEP;
     }
 
     private void build() {
-        int half = Kind.values().length * STEP / 2 + 3;
+        int half = Kind.GAMES.length * STEP / 2 + 3;
         for (int x = -half; x <= half; x++) for (int z = -11; z <= 9; z++) {
             boolean edge = Math.abs(x) == half || z == -11 || z == 9;
             set(x, 0, z, edge ? Material.POLISHED_DEEPSLATE : z == 0 || x == 0 ? Material.SMOOTH_QUARTZ : (x + z & 1) == 0 ? Material.POLISHED_ANDESITE : Material.STONE_BRICKS);
@@ -67,7 +67,7 @@ final class Hall {
         }
         Orientable swirl = (Orientable) Material.NETHER_PORTAL.createBlockData();
         swirl.setAxis(Axis.X);
-        for (Kind k : Kind.values()) {
+        for (Kind k : Kind.GAMES) {
             int px = x(k) - X;
             for (int dx = -2; dx <= 2; dx++) for (int y = 1; y <= 5; y++) {
                 boolean frame = Math.abs(dx) == 2 || y == 5;
@@ -86,7 +86,7 @@ final class Hall {
     /** The game whose portal this is, or null. */
     Kind portal(Location l) {
         if (l.getWorld() != world || l.getBlockZ() != -9) return null;
-        for (Kind k : Kind.values()) if (Math.abs(l.getBlockX() - x(k)) <= 1) return k;
+        for (Kind k : Kind.GAMES) if (Math.abs(l.getBlockX() - x(k)) <= 1) return k;
         return null;
     }
 

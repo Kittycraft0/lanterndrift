@@ -40,7 +40,10 @@ final class Help implements Listener {
             new Line("/shop", "the BedWars shop. /shop wool buys right away"),
             new Line("/game block barrel", "what you look like in Block Hunt"),
             new Line("/game list", "what is being played now"),
-            new Line("/game top", "who won most. /game top duel for one game"))),
+            new Line("/game top", "who won most. /game top duel for one game"),
+            new Line("/trial", "skill trials: courses against the clock. /trial river starts one"),
+            new Line("/trial again", "start over. /trial top river shows the records"),
+            new Line("/trial mode open", "anything goes, own records. /trial mode fair is the normal way"))),
         new Topic("voice", "Voice chat", "default", List.of(
             new Line("/discord link", "link your Discord account, then join the Lobby Channel there"),
             new Line("/voicechat help", "for people with the Simple Voice Chat mod"),
